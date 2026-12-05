@@ -195,7 +195,7 @@ object Form130: TForm130
     OnClick = Button1Click
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 504
     Top = 16
   end

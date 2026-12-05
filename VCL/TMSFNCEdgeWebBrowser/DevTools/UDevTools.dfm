@@ -193,11 +193,11 @@ object Form3: TForm3
       Anchors = [akTop, akRight]
       ItemIndex = 0
       TabOrder = 0
-      Text = 'Fluent Light'
+      Text = 'Modern Light'
       OnChange = DemoThemeComboChange
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+        'Modern Light'
+        'Modern Dark')
     end
   end
   object SettingsPanel: TPanel
@@ -521,7 +521,7 @@ object Form3: TForm3
     OnGetConsoleMessage = TMSFNCEdgeWebBrowser1GetConsoleMessage
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end

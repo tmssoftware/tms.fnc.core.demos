@@ -43,8 +43,8 @@ object Form2: TForm2
     object DemoThemeCombo: TComboBox
       Anchors = [akTop, akRight]
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+        'Modern Light'
+        'Modern Dark')
       ItemIndex = 0
       Position.X = 926.000000000000000000
       Position.Y = 10.000000000000000000
@@ -179,7 +179,7 @@ object Form2: TForm2
     Settings.UsePopupMenuAsContextMenu = False
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end

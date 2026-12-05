@@ -338,7 +338,7 @@ object Form1: TForm1
     StyledSettings = [Family, Size, Style]
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 504
     Top = 16
   end

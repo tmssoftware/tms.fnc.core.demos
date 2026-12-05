@@ -13,7 +13,7 @@ object Form1: TForm1
   OnCreate = WebFormCreate
   OnDestroy = WebFormDestroy
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 56
   end
@@ -50,10 +50,10 @@ object Form1: TForm1
       TabOrder = 1
       OnChange = ThemesChange
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark'
-        'Material 3 Light'
-        'Office 2019 Black')
+        'Modern Light'
+        'Modern Dark'
+        'Tonal Light'
+        'FNC Black')
     end
     object ClearCacheBtn: TWebButton
       Left = 420

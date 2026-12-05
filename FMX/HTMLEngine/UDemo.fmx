@@ -13,7 +13,7 @@ object frmHTMLDemo: TfrmHTMLDemo
   OnDestroy = FormDestroy
   OnShow = FormShow
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end
@@ -62,10 +62,10 @@ object frmHTMLDemo: TfrmHTMLDemo
       end
       object Themes: TComboBox
         Items.Strings = (
-          'Fluent Light'
-          'Fluent Dark'
-          'Material 3 Light'
-          'Office 2019 Black')
+          'Modern Light'
+          'Modern Dark'
+          'Tonal Light'
+          'FNC Black')
         ItemIndex = 0
         Position.X = 240.000000000000000000
         Position.Y = 8.000000000000000000

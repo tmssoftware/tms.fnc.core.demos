@@ -43,8 +43,8 @@ object Form3: TForm3
     object DemoThemeCombo: TComboBox
       Anchors = [akTop, akRight]
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+        'Modern Light'
+        'Modern Dark')
       ItemIndex = 0
       Position.X = 1026.000000000000000000
       Position.Y = 10.000000000000000000
@@ -223,7 +223,7 @@ object Form3: TForm3
     OnDownloadBytesReceivedChanged = TMSFNCEdgeWebBrowser1DownloadBytesReceivedChanged
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end

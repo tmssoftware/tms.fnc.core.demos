@@ -43,8 +43,8 @@ object Form130: TForm130
     object DemoThemeCombo: TComboBox
       Anchors = [akTop, akRight]
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+        'Modern Light'
+        'Modern Dark')
       ItemIndex = 0
       Position.X = 530.000000000000000000
       Position.Y = 10.000000000000000000
@@ -34663,7 +34663,7 @@ object Form130: TForm130
     Top = 304
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end

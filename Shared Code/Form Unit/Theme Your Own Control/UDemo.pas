@@ -7,7 +7,7 @@
   TTMSFNCTheme.RegisterBindings, its shape is a card (RegisterShape), its body text is drawn in a text role
   (TextRoleColor, ApplyTextRole), its status chip takes the status colours of the theme (StatusColors) and its
   icons come from TTMSFNCThemeIcons (Draw for the big one, LoadInto for a tinted SVG bitmap). Next to the cards:
-  a TTMSFNCScrollBar in the Fluent look of the theme, a TTMSFNCHint and a TTMSFNCPopup that take the theme's frame. }
+  a TTMSFNCScrollBar in the Modern look of the theme, a TTMSFNCHint and a TTMSFNCPopup that take the theme's frame. }
 
 interface
 
@@ -306,8 +306,8 @@ procedure TForm1.FormCreate(Sender: TObject);
 begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('Theme Your Own Control',
-    'A custom control that follows the theme: bindings, shape, text roles, status colours, theme icons, Fluent scroll bar, themed hint and popup',
-    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'Office 2019 White', 'Office 2019 Black',
+    'A custom control that follows the theme: bindings, shape, text roles, status colours, theme icons, Modern scroll bar, themed hint and popup',
+    ['Modern Light', 'Modern Dark', 'Workspace Light', 'Workspace Dark', 'FNC White', 'FNC Black',
      'High Contrast']);
   CreateSettings;
   CreateContent;
@@ -393,7 +393,7 @@ begin
   FScrollBar.PageSize := 20;
   FScrollBar.Value := 30;
   FScrollBar.OnValueChanged := {$IFDEF WEBLIB}@{$ENDIF}ScrollValueChanged;
-  FScrollText := FLayout.AddText(FContent, 'Value 30. Under a theme the scroll bar takes the Fluent look: a slim thumb ' +
+  FScrollText := FLayout.AddText(FContent, 'Value 30. Under a theme the scroll bar takes the Modern look: a slim thumb ' +
     'on the surface, chevrons on hover; without a theme the classic one.');
 
   FLayout.AddCaption(FContent, 'What the control gets from the theme');
@@ -465,7 +465,7 @@ end;
 
 procedure TForm1.ScrollValueChanged(Sender: TObject; Value: Double);
 begin
-  FScrollText.Text := 'Value ' + IntToStr(Round(Value)) + '. Under a theme the scroll bar takes the Fluent look: a slim ' +
+  FScrollText.Text := 'Value ' + IntToStr(Round(Value)) + '. Under a theme the scroll bar takes the Modern look: a slim ' +
     'thumb on the surface, chevrons on hover; without a theme the classic one.';
 end;
 

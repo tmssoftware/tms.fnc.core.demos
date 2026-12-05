@@ -12,7 +12,7 @@
   OnDestroy = FormDestroy
   DesignerMasterStyle = 0
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 24
     Top = 24
   end

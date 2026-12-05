@@ -17,7 +17,7 @@ object frmHTMLDemo: TfrmHTMLDemo
   PixelsPerInch = 96
   TextHeight = 15
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 56
   end
@@ -69,13 +69,13 @@ object frmHTMLDemo: TfrmHTMLDemo
       Style = csDropDownList
       ItemIndex = 0
       TabOrder = 1
-      Text = 'Fluent Light'
+      Text = 'Modern Light'
       OnChange = ThemesChange
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark'
-        'Material 3 Light'
-        'Office 2019 Black')
+        'Modern Light'
+        'Modern Dark'
+        'Tonal Light'
+        'FNC Black')
     end
     object ExportBtn: TButton
       Left = 420

@@ -59,11 +59,11 @@ object Form1: TForm1
       Anchors = [akTop, akRight]
       ItemIndex = 0
       TabOrder = 2
-      Text = 'Fluent Light'
+      Text = 'Modern Light'
       OnChange = DemoThemeComboChange
       Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+        'Modern Light'
+        'Modern Dark')
     end
   end
   object SettingsPanel: TPanel
@@ -162,7 +162,7 @@ object Form1: TForm1
     Top = 80
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
+    Theme = 'Modern Light'
     Left = 8
     Top = 8
   end

@@ -103,7 +103,7 @@ begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('DataLink CSV and JSON',
     'TTMSFNCDataLinkCSV and TTMSFNCDataLinkJSON feed a TTMSFNCDataSet: fields from the file, navigation, editing and saving back',
-    ['Fluent Light', 'Fluent Dark']);
+    ['Modern Light', 'Modern Dark']);
   FCSVFile := TPath.Combine(TPath.GetTempPath, 'fnc-products.csv');
   FJSONFile := TPath.Combine(TPath.GetTempPath, 'fnc-products.json');
   WriteSampleFiles;

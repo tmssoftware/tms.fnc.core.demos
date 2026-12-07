@@ -15,9 +15,7 @@
   itself (TDemoModel, set as the Transport of the service). Replace it with a real provider through
   Service.DefaultProfile (Provider, model, key) and the same form works with a real model.
 
-  The same unit runs in the browser (TMS WEB Core): there a real provider is reached through a proxy URL of your
-  server (the key never is in the page), and the drop zone takes the content the page hands it (DropText,
-  DropStream): the sample CSV; it has no file dialog and takes no files dropped on the page. }
+  The demo is for FMX and VCL: AI is not available in TMS WEB Core applications. }
 
 interface
 
@@ -41,25 +39,10 @@ uses
   FMX.TMSFNCAIPromptEdit, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIChoiceCards, FMX.TMSFNCAIPreviewLens,
   FMX.TMSFNCAIDropZone,
   {$ENDIF}
-
-  {$IFDEF WEBLIB}
-  SysUtils, Classes, Types, Math, Variants, Generics.Collections, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms,
-  WEBLib.Dialogs, WEBLib.StdCtrls, WEBLib.ExtCtrls,
-  WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
-  WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCTheme, WEBLib.TMSFNCAIClient, WEBLib.TMSFNCAIProvider,
-  WEBLib.TMSFNCAISettings, WEBLib.TMSFNCAIService, WEBLib.TMSFNCAIPromptEdit, WEBLib.TMSFNCAIPlanView,
-  WEBLib.TMSFNCAIChoiceCards, WEBLib.TMSFNCAIPreviewLens, WEBLib.TMSFNCAIDropZone,
-  {$ENDIF}
   TMS.TMSFNCJSONReader, TMS.TMSFNCAIOperations, TMS.TMSFNCAIRegistry, TMS.TMSFNCAIPlan, TMS.TMSFNCAIAgent,
   TMS.TMSFNCAIValues, UDemoLayout;
 
 type
-  {$IFDEF WEBLIB}
-  TDemoEdit = TWebEdit;
-  {$ELSE}
-  TDemoEdit = TEdit;
-  {$ENDIF}
-
   TDish = record
     Section: string;
     Name: string;
@@ -150,7 +133,7 @@ type
     FContent: TDemoPanel;
     FService: TTMSFNCAIService;
     FModel: ITMSFNCAITransport;
-    FGoal: TDemoEdit;
+    FGoal: TEdit;
     FPlanButton: TDemoButton;
     FCancelButton: TDemoButton;
     FStatus: TDemoText;
@@ -214,9 +197,6 @@ implementation
 {$IFDEF VCL}
 {$R *.dfm}
 {$ENDIF}
-{$IFDEF WEBLIB}
-{$R *.dfm}
-{$ENDIF}
 
 const
   StartTitle = 'Le Petit Jardin';
@@ -258,29 +238,17 @@ end;
 { numbers of the model and of the menu: with a point in every country }
 function MoneyText(AValue: Double): string;
 begin
-  {$IFDEF WEBLIB}
-  Result := FormatFloat('0.00', AValue);
-  {$ELSE}
   Result := FormatFloat('0.00', AValue, TFormatSettings.Invariant);
-  {$ENDIF}
 end;
 
 function NumberOf(const AText: string; ADefault: Double): Double;
 begin
-  {$IFDEF WEBLIB}
-  Result := StrToFloatDef(AText, ADefault);
-  {$ELSE}
   Result := StrToFloatDef(AText, ADefault, TFormatSettings.Invariant);
-  {$ENDIF}
 end;
 
 function NumberText(AValue: Double): string;
 begin
-  {$IFDEF WEBLIB}
-  Result := FloatToStr(AValue);
-  {$ELSE}
   Result := FloatToStr(AValue, TFormatSettings.Invariant);
-  {$ENDIF}
 end;
 
 function Dish(const ASection, AName: string; APrice: Double): TDish;
@@ -482,7 +450,7 @@ var
   I, S, N: Integer;
   sec: string;
 
-  { a size of the 96 DPI design in pixels of the form (FMX and WEB scale by themselves) }
+  { a size of the 96 DPI design in pixels of the form (FMX scales by itself) }
   function P(AValue: Single): Single;
   begin
     Result := AValue * k;
@@ -581,7 +549,7 @@ begin
   FToken := AToken;
   FTimer := TTimer.Create(AOwner);
   FTimer.Interval := 40;
-  FTimer.OnTimer := {$IFDEF WEBLIB}@{$ENDIF}Tick;
+  FTimer.OnTimer := Tick;
   FTimer.Enabled := True;
 end;
 
@@ -953,11 +921,11 @@ begin
   FService.Instructions := 'You design the menu card of a restaurant.';
   FService.Transport := FModel;
   FService.Active := True;
-  FService.OnProgress := {$IFDEF WEBLIB}@{$ENDIF}ServiceProgress;
-  FService.OnPlanReady := {$IFDEF WEBLIB}@{$ENDIF}ServicePlanReady;
-  FService.OnStepChanged := {$IFDEF WEBLIB}@{$ENDIF}ServiceStepChanged;
-  FService.OnFinished := {$IFDEF WEBLIB}@{$ENDIF}ServiceFinished;
-  FService.OnError := {$IFDEF WEBLIB}@{$ENDIF}ServiceError;
+  FService.OnProgress := ServiceProgress;
+  FService.OnPlanReady := ServicePlanReady;
+  FService.OnStepChanged := ServiceStepChanged;
+  FService.OnFinished := ServiceFinished;
+  FService.OnError := ServiceError;
 end;
 
 function NewPromptEdit(AOwner: TComponent; AParent: TDemoParent; AKind: TTMSFNCAIValueKind;
@@ -988,27 +956,27 @@ var
     Result := NewPromptEdit(Self, r, AKind, AContext);
     FLayout.Place(Result, daClient, 0, 0, 0, 0, 0);
     Result.Service := FService;
-    Result.OnAfterApply := {$IFDEF WEBLIB}@{$ENDIF}FieldApplied;
+    Result.OnAfterApply := FieldApplied;
   end;
 
 begin
   FSettings := FLayout.AddSettingsPanel(Self, 300);
 
   FLayout.AddCaption(FSettings, 'Ask for a change');
-  FGoal := TDemoEdit.Create(Self);
+  FGoal := TEdit.Create(Self);
   FGoal.Parent := FSettings;
   FLayout.Place(FGoal, daTop, 30, 16, 4, 16, 4);
   {$IFDEF FMX}
   FGoal.TextPrompt := 'a brunch menu, make it vegan, ...';
-  FGoal.OnKeyDown := {$IFDEF WEBLIB}@{$ENDIF}GoalKeyDown;
+  FGoal.OnKeyDown := GoalKeyDown;
   {$ELSE}
   FGoal.TextHint := 'a brunch menu, make it vegan, ...';
-  FGoal.OnKeyPress := {$IFDEF WEBLIB}@{$ENDIF}GoalKeyPress;
+  FGoal.OnKeyPress := GoalKeyPress;
   {$ENDIF}
   row := FLayout.AddBox(FSettings, daTop, 32, 16, 4, 16, 0);
-  FPlanButton := FLayout.AddButton(row, 'Plan', {$IFDEF WEBLIB}@{$ENDIF}PlanClick);
+  FPlanButton := FLayout.AddButton(row, 'Plan', PlanClick);
   FLayout.Place(FPlanButton, daLeft, 128, 0, 0, 8, 0);
-  FCancelButton := FLayout.AddButton(row, 'Cancel', {$IFDEF WEBLIB}@{$ENDIF}CancelClick);
+  FCancelButton := FLayout.AddButton(row, 'Cancel', CancelClick);
   FLayout.Place(FCancelButton, daLeft, 128, 0, 0, 0, 0);
   FStatus := FLayout.AddText(FSettings, 'Type what the menu should become and choose Plan. Nothing changes before you ' +
     'accept the plan.');
@@ -1024,16 +992,10 @@ begin
   FZone.Parent := FSettings;
   { 92 high: with 120 the sample button fell below the form }
   FLayout.Place(FZone, daTop, 92, 16, 4, 16, 4);
-  {$IFDEF WEBLIB}
-  { in a page the application hands the zone its content: the sample below }
-  FZone.Kinds := [adkCSV, adkText];
-  FZone.Text := 'Choose the sample below: its CSV text is dropped here';
-  {$ELSE}
   FZone.Kinds := [adkCSV, adkImage, adkText];
-  {$ENDIF}
-  FZone.OnGetActions := {$IFDEF WEBLIB}@{$ENDIF}ZoneActions;
-  FZone.OnActionSelected := {$IFDEF WEBLIB}@{$ENDIF}ZoneAction;
-  FLayout.Place(FLayout.AddButton(FSettings, 'Try the sample CSV', {$IFDEF WEBLIB}@{$ENDIF}SampleClick), daTop, 30, 16, 4, 16, 0);
+  FZone.OnGetActions := ZoneActions;
+  FZone.OnActionSelected := ZoneAction;
+  FLayout.Place(FLayout.AddButton(FSettings, 'Try the sample CSV', SampleClick), daTop, 30, 16, 4, 16, 0);
 end;
 
 procedure TForm1.CreateContent;
@@ -1053,27 +1015,27 @@ begin
     '#1B1A22,#E9D8A6,#5B5870,#B8860B';
   FCards.AddChoice('Editorial', 'Strong contrast, red accent, a statement line').Swatches.CommaText :=
     '#F4EFE6,#111111,#9A8F7C,#B33A2B';
-  FCards.OnChoice := {$IFDEF WEBLIB}@{$ENDIF}CardChosen;
-  FCards.OnNoneOfThese := {$IFDEF WEBLIB}@{$ENDIF}CardNone;
+  FCards.OnChoice := CardChosen;
+  FCards.OnNoneOfThese := CardNone;
   FCards.Visible := False;
 
   bar := FLayout.AddBox(FSide, daBottom, 36, 0, 8, 0, 0);
   FLens := TTMSFNCAIPreviewLens.Create(Self);
   FLens.Parent := bar;
   FLayout.Place(FLens, daLeft, 150, 0, 4, 8, 4);
-  FLens.OnBeginPreview := {$IFDEF WEBLIB}@{$ENDIF}LensBegin;
-  FLens.OnEndPreview := {$IFDEF WEBLIB}@{$ENDIF}LensEnd;
-  FUndoButton := FLayout.AddButton(bar, 'Undo', {$IFDEF WEBLIB}@{$ENDIF}UndoClick);
+  FLens.OnBeginPreview := LensBegin;
+  FLens.OnEndPreview := LensEnd;
+  FUndoButton := FLayout.AddButton(bar, 'Undo', UndoClick);
   FLayout.Place(FUndoButton, daRight, 90, 0, 2, 0, 2);
-  FApplyButton := FLayout.AddButton(bar, 'Apply all', {$IFDEF WEBLIB}@{$ENDIF}ApplyClick);
+  FApplyButton := FLayout.AddButton(bar, 'Apply all', ApplyClick);
   FLayout.Place(FApplyButton, daRight, 100, 0, 2, 8, 2);
 
   FPlanView := TTMSFNCAIPlanView.Create(Self);
   FPlanView.Parent := FSide;
   FLayout.Place(FPlanView, daClient, 0, 0, 0, 0, 0);
   FPlanView.Actions := [apvaAccept, apvaSkip, apvaUndo, apvaPreview, apvaDetails];
-  FPlanView.OnStepAction := {$IFDEF WEBLIB}@{$ENDIF}PlanStepAction;
-  FPlanView.OnStepChanged := {$IFDEF WEBLIB}@{$ENDIF}PlanStepChanged;
+  FPlanView.OnStepAction := PlanStepAction;
+  FPlanView.OnStepChanged := PlanStepChanged;
 
   FCard := TMenuCard.Create(Self);
   FCard.Parent := FContent;
@@ -1170,12 +1132,6 @@ begin
 end;
 
 procedure TForm1.SampleClick(Sender: TObject);
-{$IFDEF WEBLIB}
-begin
-  { a page has no files of its own: the text of the sample is dropped }
-  FZone.DropText(SampleCSV);
-end;
-{$ELSE}
 var
   f: string;
 begin
@@ -1183,7 +1139,6 @@ begin
   TFile.WriteAllText(f, SampleCSV, TEncoding.UTF8);
   FZone.Drop(f);
 end;
-{$ENDIF}
 
 {$IFDEF FMX}
 procedure TForm1.GoalKeyDown(Sender: TObject; var Key: Word; var KeyChar: Char; Shift: TShiftState);
@@ -1331,19 +1286,15 @@ begin
   if AAction.Name = 'import' then
   begin
     { only now does the content go to the model, as data of the request }
-    {$IFNDEF WEBLIB}
     if AContent.FileName <> '' then
       csv := TFile.ReadAllText(AContent.FileName)
     else
-    {$ENDIF}
       csv := AContent.Text;
     StartPlan('Import the dishes of ' + AContent.DisplayName, #10'The file:'#10 + csv);
   end
   else if AAction.Name = 'logo' then
   begin
-    {$IFNDEF WEBLIB}
     FCard.Logo.LoadFromFile(AContent.FileName);
-    {$ENDIF}
     FCard.Invalidate;
   end
   else if AAction.Name = 'tagline' then

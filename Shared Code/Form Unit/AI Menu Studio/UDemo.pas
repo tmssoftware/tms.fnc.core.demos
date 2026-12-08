@@ -25,22 +25,20 @@ uses
   System.IOUtils, System.Math, System.Generics.Collections, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCTheme, VCL.TMSFNCAIClient, VCL.TMSFNCAIProvider, VCL.TMSFNCAISettings, VCL.TMSFNCAIService,
+  VCL.TMSFNCTheme, VCL.TMSFNCAIClient, VCL.TMSFNCAIService,
   VCL.TMSFNCAIPromptEdit, VCL.TMSFNCAIPlanView, VCL.TMSFNCAIChoiceCards, VCL.TMSFNCAIPreviewLens,
   VCL.TMSFNCAIDropZone,
   {$ENDIF}
-
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.IOUtils, System.Math,
   System.Generics.Collections, FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.Edit,
   FMX.StdCtrls,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCTheme, FMX.TMSFNCAIClient, FMX.TMSFNCAIProvider, FMX.TMSFNCAISettings, FMX.TMSFNCAIService,
+  FMX.TMSFNCTheme, FMX.TMSFNCAIClient, FMX.TMSFNCAIService,
   FMX.TMSFNCAIPromptEdit, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIChoiceCards, FMX.TMSFNCAIPreviewLens,
   FMX.TMSFNCAIDropZone,
   {$ENDIF}
-  TMS.TMSFNCJSONReader, TMS.TMSFNCAIOperations, TMS.TMSFNCAIRegistry, TMS.TMSFNCAIPlan, TMS.TMSFNCAIAgent,
-  TMS.TMSFNCAIValues, UDemoLayout;
+  TMS.TMSFNCJSONReader, TMS.TMSFNCAIBase, TMS.TMSFNCAIAgent, UDemoLayout;
 
 type
   TDish = record

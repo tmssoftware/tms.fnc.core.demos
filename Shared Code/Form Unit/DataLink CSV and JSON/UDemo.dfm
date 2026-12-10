@@ -16,7 +16,7 @@
   PixelsPerInch = 96
   TextHeight = 15
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 24
     Top = 24
   end

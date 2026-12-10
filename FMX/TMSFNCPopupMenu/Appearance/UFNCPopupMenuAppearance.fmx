@@ -662,7 +662,7 @@ object Form1: TForm1
     TabOrder = 4
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 504
     Top = 16
   end

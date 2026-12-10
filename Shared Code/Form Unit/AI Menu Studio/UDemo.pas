@@ -854,7 +854,7 @@ begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('AI Menu Studio',
     'Ask for a change, review the plan, hold to preview, apply or undo; promptable style fields and a drop zone',
-    ['Modern Light', 'Modern Dark', 'Workspace Light', 'Workspace Dark', 'High Contrast']);
+    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'High Contrast']);
   RegisterOperations;
   CreateService;
   CreateSettings;

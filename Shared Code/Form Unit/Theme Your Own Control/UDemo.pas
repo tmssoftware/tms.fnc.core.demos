@@ -307,7 +307,7 @@ begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('Theme Your Own Control',
     'A custom control that follows the theme: bindings, shape, text roles, status colours, theme icons, Modern scroll bar, themed hint and popup',
-    ['Modern Light', 'Modern Dark', 'Workspace Light', 'Workspace Dark', 'FNC White', 'FNC Black',
+    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'Office 2019 White', 'Office 2019 Black',
      'High Contrast']);
   CreateSettings;
   CreateContent;

@@ -15,14 +15,14 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCStyles, VCL.TMSFNCStylesResources, VCL.TMSFNCScrollBar,
+  VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCStyles, VCL.TMSFNCLooks, VCL.TMSFNCScrollBar,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCStyles, FMX.TMSFNCStylesResources, FMX.TMSFNCScrollBar,
+  FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCStyles, FMX.TMSFNCLooks, FMX.TMSFNCScrollBar,
   {$ENDIF}
   UDemoLayout;
 
@@ -69,7 +69,7 @@ begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('StylesManager',
     'A styles manager whose Style names a theme, a legacy FNC style file from a resource, and AdaptToStyle next to each other',
-    ['Modern Light', 'Modern Dark', 'FNC White']);
+    ['Fluent Light', 'Fluent Dark', 'Office 2019 White']);
   FStyles := TTMSFNCStylesManager.Create(Self);
   CreateSettings;
   CreateContent;
@@ -90,7 +90,7 @@ begin
   FLayout.AddCaption(FSettings, 'Where the look comes from');
   FSourceRadios := FLayout.AddRadios(FSettings, 'Source', [
     'The application theme of the ThemeManager',
-    'Style = ''FNC Black'' (a theme)',
+    'Style = ''Office 2019 Black'' (a theme)',
     'StyleResource (a style file)',
     'A theme made from that style file'], 0, SettingChanged);
   FLayout.AddText(FSettings, 'A theme name in Style gives the form a form-scope theme over the application theme ' +
@@ -159,9 +159,9 @@ begin
       begin
         FStyles.Style := '';
         if FStyleThemeName <> '' then
-          ThemeManager.Theme := 'Modern Light';
+          ThemeManager.Theme := 'Fluent Light';
       end;
-    1: FStyles.Style := 'FNC Black';
+    1: FStyles.Style := 'Office 2019 Black';
     2:
       begin
         FStyles.Style := '';
@@ -173,7 +173,7 @@ begin
         if FStyleThemeName = '' then
         begin
           def := TTMSFNCTheme.ThemeFromStyleText(FStyles.GetStyleFromResource('TTMSFNCSTYLE_' + LegacyStyle),
-            'FNC Black (style file)');
+            'Office 2019 Black (style file)');
           FStyleThemeName := def.Name;
           TTMSFNCTheme.RegisterTheme(def);
         end;

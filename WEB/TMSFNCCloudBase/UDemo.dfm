@@ -28,13 +28,13 @@ object Form1: TForm1
     Height = 28
     ElementClassName = 'form-select'
     HeightPercent = 100.000000000000000000
-    Text = 'Modern Light'
+    Text = 'Fluent Light'
     WidthPercent = 100.000000000000000000
     OnChange = ThemeComboChange
     ItemIndex = 0
     Items.Strings = (
-      'Modern Light'
-      'Modern Dark')
+      'Fluent Light'
+      'Fluent Dark')
   end
   object WebEdit1: TWebEdit
     Left = 16
@@ -77,7 +77,7 @@ object Form1: TForm1
     WordWrap = True
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 248
     Top = 8
   end

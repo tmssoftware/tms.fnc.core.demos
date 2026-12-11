@@ -63,7 +63,7 @@ implementation
 {$R *.fmx}
 
 uses
-  FMX.TMSFNCHTMLEngineCore, FMX.TMSFNCPDFLib, FMX.TMSFNCUtils, System.IOUtils, UHTMLSamples;
+  FMX.TMSFNCHTMLEngineParts, FMX.TMSFNCPDFLib, FMX.TMSFNCUtils, System.IOUtils, UHTMLSamples;
 
 { THTMLView }
 

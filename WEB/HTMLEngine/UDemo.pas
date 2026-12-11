@@ -48,7 +48,7 @@ implementation
 {$R *.dfm}
 
 uses
-  WEBLib.TMSFNCHTMLEngineCore, UHTMLSamples;
+  WEBLib.TMSFNCHTMLEngineParts, UHTMLSamples;
 
 { THTMLView }
 

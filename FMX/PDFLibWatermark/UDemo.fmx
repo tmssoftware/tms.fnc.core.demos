@@ -43,8 +43,8 @@ object Form130: TForm130
     object DemoThemeCombo: TComboBox
       Anchors = [akTop, akRight]
       Items.Strings = (
-        'Modern Light'
-        'Modern Dark')
+        'Fluent Light'
+        'Fluent Dark')
       ItemIndex = 0
       Position.X = 466.000000000000000000
       Position.Y = 10.000000000000000000
@@ -80,7 +80,7 @@ object Form130: TForm130
     Text = 'Generates a three page report, then opens it again and draws a watermark under the content of every page with BeginPageEdit(I, pelUnderlay).'
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 8
     Top = 8
   end

@@ -59,7 +59,7 @@ implementation
 {$R *.dfm}
 
 uses
-  VCL.TMSFNCHTMLEngineCore, VCL.TMSFNCPDFLib, VCL.TMSFNCUtils, Vcl.Imaging.pngimage, System.IOUtils, UHTMLSamples;
+  VCL.TMSFNCHTMLEngineParts, VCL.TMSFNCPDFLib, VCL.TMSFNCUtils, Vcl.Imaging.pngimage, System.IOUtils, UHTMLSamples;
 
 const
   HTMLFontSize = 10;

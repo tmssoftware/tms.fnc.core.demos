@@ -25,22 +25,20 @@ uses
   System.IOUtils, System.Math, System.Generics.Collections, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
   Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCTheme, VCL.TMSFNCAIClient, VCL.TMSFNCAIProvider, VCL.TMSFNCAISettings, VCL.TMSFNCAIService,
+  VCL.TMSFNCTheme, VCL.TMSFNCAIProviders, VCL.TMSFNCAIService,
   VCL.TMSFNCAIPromptEdit, VCL.TMSFNCAIPlanView, VCL.TMSFNCAIChoiceCards, VCL.TMSFNCAIPreviewLens,
   VCL.TMSFNCAIDropZone,
   {$ENDIF}
-
   {$IFDEF FMX}
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.IOUtils, System.Math,
   System.Generics.Collections, FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.Edit,
   FMX.StdCtrls,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
-  FMX.TMSFNCTheme, FMX.TMSFNCAIClient, FMX.TMSFNCAIProvider, FMX.TMSFNCAISettings, FMX.TMSFNCAIService,
+  FMX.TMSFNCTheme, FMX.TMSFNCAIProviders, FMX.TMSFNCAIService,
   FMX.TMSFNCAIPromptEdit, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIChoiceCards, FMX.TMSFNCAIPreviewLens,
   FMX.TMSFNCAIDropZone,
   {$ENDIF}
-  TMS.TMSFNCJSONReader, TMS.TMSFNCAIOperations, TMS.TMSFNCAIRegistry, TMS.TMSFNCAIPlan, TMS.TMSFNCAIAgent,
-  TMS.TMSFNCAIValues, UDemoLayout;
+  TMS.TMSFNCJSONReader, TMS.TMSFNCAIBase, TMS.TMSFNCAIAgentParts, UDemoLayout;
 
 type
   TDish = record
@@ -856,7 +854,7 @@ begin
   FLayout := TDemoLayout.Create(Self, ThemeManager);
   FLayout.AddHeader('AI Menu Studio',
     'Ask for a change, review the plan, hold to preview, apply or undo; promptable style fields and a drop zone',
-    ['Modern Light', 'Modern Dark', 'Workspace Light', 'Workspace Dark', 'High Contrast']);
+    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'High Contrast']);
   RegisterOperations;
   CreateService;
   CreateSettings;

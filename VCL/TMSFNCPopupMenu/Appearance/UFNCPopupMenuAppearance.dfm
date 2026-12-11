@@ -859,7 +859,7 @@ object Form4: TForm4
     Top = 129
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 504
     Top = 16
   end

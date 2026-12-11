@@ -193,11 +193,11 @@ object Form2: TForm2
       Anchors = [akTop, akRight]
       ItemIndex = 0
       TabOrder = 0
-      Text = 'Modern Light'
+      Text = 'Fluent Light'
       OnChange = DemoThemeComboChange
       Items.Strings = (
-        'Modern Light'
-        'Modern Dark')
+        'Fluent Light'
+        'Fluent Dark')
     end
   end
   object SettingsPanel: TPanel
@@ -364,7 +364,7 @@ object Form2: TForm2
     Settings.UsePopupMenuAsContextMenu = False
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 8
     Top = 8
   end

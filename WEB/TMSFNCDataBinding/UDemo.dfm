@@ -81,13 +81,13 @@ object Form1: TForm1
       Anchors = [akTop, akRight]
       ElementClassName = 'form-select'
       HeightPercent = 100.000000000000000000
-      Text = 'Modern Light'
+      Text = 'Fluent Light'
       WidthPercent = 100.000000000000000000
       OnChange = ThemeComboChange
       ItemIndex = 0
       Items.Strings = (
-        'Modern Light'
-        'Modern Dark')
+        'Fluent Light'
+        'Fluent Dark')
     end
   end
   object WebListBox1: TWebListBox
@@ -134,7 +134,7 @@ object Form1: TForm1
     Top = 216
   end
   object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Modern Light'
+    Theme = 'Fluent Light'
     Left = 8
     Top = 8
   end

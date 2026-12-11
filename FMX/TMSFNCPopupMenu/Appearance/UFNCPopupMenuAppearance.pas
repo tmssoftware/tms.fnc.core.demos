@@ -49,14 +49,14 @@ procedure TForm1.SetDarkStyle;
 begin
   { the Style sub menu switches the application theme: the form, this menu and every FNC control
     follow (TTMSFNCThemeManager on the form) }
-  ThemeManager.Theme := 'Modern Dark';
+  ThemeManager.Theme := 'Fluent Dark';
 end;
 
 procedure TForm1.SetLightStyle;
 begin
   { the Style sub menu switches the application theme: the form, this menu and every FNC control
     follow (TTMSFNCThemeManager on the form) }
-  ThemeManager.Theme := 'Modern Light';
+  ThemeManager.Theme := 'Fluent Light';
 end;
 
 procedure TForm1.TMSFNCPopupMenu1Items3Items0Click(Sender: TObject);

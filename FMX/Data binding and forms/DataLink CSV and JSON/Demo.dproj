@@ -296,8 +296,8 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\DataLink CSV and JSON\UDemo.pas">
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\Data binding and forms\DataLink CSV and JSON\UDemo.pas">
             <Form>Form1</Form>
             <FormType>fmx</FormType>
         </DCCReference>

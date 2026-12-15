@@ -4,7 +4,7 @@ uses
   Vcl.Forms,
   WEBLib.Forms,
   UDemo in 'UDemo.pas' {Form1: TWebForm} {*.html},
-  UHTMLSamples in '..\..\Shared Code\Business Logic\HTML Engine\UHTMLSamples.pas';
+  UHTMLSamples in '..\..\..\Shared Code\Business Logic\HTML Engine\UHTMLSamples.pas';
 
 {$R *.res}
 

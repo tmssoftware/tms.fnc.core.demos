@@ -98,8 +98,8 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
-        <DCCReference Include="..\..\Shared Code\Form Unit\AI Menu Studio\UDemo.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\Demo Layout\UDemoLayout.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Form Unit\AI\AI Menu Studio\UDemo.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

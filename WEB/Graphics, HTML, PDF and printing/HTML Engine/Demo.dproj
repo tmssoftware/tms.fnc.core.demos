@@ -96,7 +96,7 @@
             <FormType>dfm</FormType>
             <DesignClass>TWebForm</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Shared Code\Business Logic\HTML Engine\UHTMLSamples.pas"/>
+        <DCCReference Include="..\..\..\Shared Code\Business Logic\HTML Engine\UHTMLSamples.pas"/>
         <None Include="index.html"/>
         <BuildConfiguration Include="Release">
             <Key>Cfg_2</Key>

@@ -94,8 +94,9 @@ const
     'Thompson', 'Smith', 'Baker', 'Wallace', 'Harper', 'Parson', 'Edwards',
     'Mandel', 'Stone');
 
-  Employers: array[0 .. 14] of string = ('Microsoft', 'Walmart', 'ExxonMobil', 'Volkswagen', 'Toyota',
-    'Apple', 'BP', 'Daimler', 'General Motors', 'Total', 'General Electric', 'Allianz', 'Foxconn', 'Verizon', 'Costco');
+  Employers: array[0 .. 14] of string = ('Larkhaven', 'Brightvale', 'Ferrowick', 'Northgate Foods', 'Halden Motors',
+    'Corvane Energy', 'Silverline', 'Meridian Works', 'Arcadia Freight', 'Oakridge Power', 'Bluewater Insurance',
+    'Kestrel Systems', 'Tidewell Telecom', 'Harborview Retail', 'Summit Grocers');
 
 var
   idx: Integer;

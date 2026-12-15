@@ -1,3 +1,26 @@
-# TMS FNC Core - HTML Engine (WEB)
+# TMS FNC Core - HTML Engine
 
-TTMSFNCHTMLDocument renders HTML with the CSS engine on TMS WEB Core: markup, CSS styling, tables (rowspan), lists, floats, theme colours, RTL text, inline images (data: URI), and a live cache-stats section.
+[Core demos](../../../README.md) / [Graphics, HTML, PDF and printing](../../../README.md#graphics-html-pdf-and-printing) / HTML Engine
+
+TTMSFNCHTMLDocument renders HTML with the CSS engine: markup, CSS styling, tables (rowspan), lists, floats, theme colours, RTL text (dir="rtl"), inline images (data: URI), and a live cache-stats section.
+
+## Controls
+
+`TTMSFNCGraphicsHTMLMeasurer`, `TTMSFNCGraphicsHTMLPainter`, `TTMSFNCPDFLib`
+
+## Same family: Graphics, HTML, PDF and printing
+
+- HotSpotImage (UI Pack demos)
+- HTML in the UI (UI Pack demos)
+- PDF BMI Calculator (UI Pack demos)
+- [PDF Capabilities](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Capabilities/README.md)
+- [PDF Form Fields](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md)
+- [PDF Library](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md)
+- [PDF Manipulation](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Manipulation/README.md)
+- [PDF Watermark](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md)
+- [Printer](../Printer/README.md)
+- Printing (UI Pack demos)
+- SVG Images (UI Pack demos)
+- [SVG VirtualImageList](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md)
+
+Frameworks: FMX, VCL, WEB

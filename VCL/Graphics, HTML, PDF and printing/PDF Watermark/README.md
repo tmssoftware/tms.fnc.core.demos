@@ -1,0 +1,26 @@
+# TMS FNC Core - PDF Watermark
+
+[Core demos](../../../README.md) / [Graphics, HTML, PDF and printing](../../../README.md#graphics-html-pdf-and-printing) / PDF Watermark
+
+Stamps a watermark under the content of every page of an existing PDF.
+
+## Controls
+
+`TTMSFNCPDFLib`
+
+## Same family: Graphics, HTML, PDF and printing
+
+- HotSpotImage (UI Pack demos)
+- [HTML Engine](../HTML%20Engine/README.md)
+- HTML in the UI (UI Pack demos)
+- PDF BMI Calculator (UI Pack demos)
+- [PDF Capabilities](../PDF%20Capabilities/README.md)
+- [PDF Form Fields](../PDF%20Form%20Fields/README.md)
+- [PDF Library](../PDF%20Library/README.md)
+- [PDF Manipulation](../PDF%20Manipulation/README.md)
+- [Printer](../Printer/README.md)
+- Printing (UI Pack demos)
+- SVG Images (UI Pack demos)
+- [SVG VirtualImageList](../SVG%20VirtualImageList/README.md)
+
+Frameworks: FMX, VCL

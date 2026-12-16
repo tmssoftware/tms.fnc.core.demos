@@ -1,0 +1,297 @@
+object DemoFrameForm: TDemoFrameForm
+  Left = 0
+  Top = 0
+  Caption = 'TMS FNC Core'
+  ClientHeight = 700
+  ClientWidth = 1100
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  ShowHint = True
+  DesignerMasterStyle = 0
+  object DemoHeader: TLayout
+    Align = Top
+    Position.X = 0.000000000000000000
+    Position.Y = 0.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 72.000000000000000000
+    Size.PlatformDefault = False
+    object ThemeModeCombo: TComboBox
+      Align = Right
+      Hint = 'Light, dark or the mode of the system'
+      Items.Strings = (
+        'Light'
+        'Dark'
+        'Auto')
+      ItemIndex = 2
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 972.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 112.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      OnChange = ThemeModeComboChange
+    end
+    object ThemeFamilyCombo: TComboBox
+      Align = Right
+      Hint = 'Theme family'
+      Items.Strings = (
+        'Glass'
+        'Fluent'
+        'Microsoft 365'
+        'Material 3')
+      ItemIndex = 1
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 824.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = ThemeFamilyComboChange
+    end
+    object AboutButton: TButton
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Margins.Top = 20.000000000000000000
+      Margins.Bottom = 20.000000000000000000
+      Position.X = 680.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 136.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'About this demo'
+      OnClick = AboutButtonClick
+    end
+    object DemoTexts: TLayout
+      Align = Client
+      Margins.Left = 24.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 640.000000000000000000
+      Size.Height = 72.000000000000000000
+      Size.PlatformDefault = False
+      object DemoCrumb: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Hint = 'The index of the demos'
+        Cursor = crHandPoint
+        HitTest = True
+        Margins.Top = 2.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 2.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Core'
+        OnClick = DemoCrumbClick
+      end
+      object DemoTitle: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Position.X = 0.000000000000000000
+        Position.Y = 24.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 27.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Demo'
+      end
+      object DemoDescription: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Position.X = 0.000000000000000000
+        Position.Y = 51.000000000000000000
+        Size.Width = 640.000000000000000000
+        Size.Height = 18.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'What the demo shows, in one line'
+      end
+    end
+  end
+  object SettingsPanel: TRectangle
+    Align = Left
+    Fill.Color = claWhite
+    Stroke.Color = xFFE0E0E0
+    Margins.Left = 12.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Position.X = 12.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 260.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object LastActionPanel: TLayout
+      Align = Bottom
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 10.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 542.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      object LastActionLine: TRectangle
+        Align = Top
+        Fill.Color = xFFE0E0E0
+        Stroke.Kind = None
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 1.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object LastActionCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 9.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Last action'
+      end
+      object LastActionText: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 0.000000000000000000
+        Position.Y = 31.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 33.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = True
+        Text = 'Nothing yet'
+      end
+    end
+  end
+  object DemoContent: TLayout
+    Align = Client
+    Margins.Left = 12.000000000000000000
+    Margins.Right = 12.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Position.X = 284.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object AboutPane: TRectangle
+    Anchors = [akTop, akRight, akBottom]
+    Fill.Color = claWhite
+    Stroke.Color = xFFE0E0E0
+    Position.X = 748.000000000000000000
+    Position.Y = 72.000000000000000000
+    Size.Width = 340.000000000000000000
+    Size.Height = 616.000000000000000000
+    Size.PlatformDefault = False
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    Visible = False
+    object AboutHeader: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      object AboutCloseButton: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Position.X = 240.000000000000000000
+        Position.Y = 6.000000000000000000
+        Size.Width = 72.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Close'
+        OnClick = AboutCloseButtonClick
+      end
+      object AboutTitle: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 232.000000000000000000
+        Size.Height = 44.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'About this demo'
+      end
+    end
+    object AboutReadmeButton: TButton
+      Align = Bottom
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 166.000000000000000000
+      Margins.Bottom = 10.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 574.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Open the README'
+      OnClick = AboutReadmeButtonClick
+    end
+    object AboutText: TLabel
+      Align = Client
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 12.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 62.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 500.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = ''
+    end
+  end
+  object ThemeManager: TTMSFNCThemeManager
+    Theme = 'Fluent Light'
+    FollowSystem = True
+    Left = 40
+    Top = 640
+  end
+end

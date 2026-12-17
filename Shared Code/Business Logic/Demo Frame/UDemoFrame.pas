@@ -80,9 +80,15 @@ type
     function ReadmeText(const AText: string): string;
     procedure ShowAbout(AShow: Boolean);
     procedure ShowThemeChoice;
-    procedure ThemeChanged(Sender: TObject);
   protected
     procedure DoShow; override;
+    { the theme in effect changed: the frame colours its own texts and cards; a demo that has texts or cards of its
+      own overrides it and colours them with ColorTexts and ColorCards after inherited }
+    procedure ThemeChanged(Sender: TObject); virtual;
+    { the text colour of the theme in effect, or its secondary text colour }
+    procedure ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean = False);
+    { the surface and border colours of the theme in effect }
+    procedure ColorCards(const ACards: array of TDemoCard);
   public
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
@@ -249,6 +255,35 @@ begin
   ShowThemeChoice;
 end;
 
+procedure TDemoFrameForm.ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean);
+var
+  t: TTMSFNCResolvedTheme;
+  c: TTMSFNCGraphicsColor;
+  I: Integer;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  if ASecondary then
+    c := t[ttTextSecondary]
+  else
+    c := t[ttText];
+  for I := Low(ALabels) to High(ALabels) do
+    SetTextColor(ALabels[I], c);
+end;
+
+procedure TDemoFrameForm.ColorCards(const ACards: array of TDemoCard);
+var
+  t: TTMSFNCResolvedTheme;
+  I: Integer;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  for I := Low(ACards) to High(ACards) do
+    SetCardColor(ACards[I], t[ttSurface], t[ttBorder]);
+end;
+
 procedure TDemoFrameForm.ShowThemeChoice;
 begin
   FSyncing := True;
@@ -386,6 +421,30 @@ var
     listed := False;
   end;
 
+  { a line with its markdown links as their text, so no link target shows (a path does not wrap) }
+  function LinkedLine(const ALine: string): string;
+  var
+    rest, tail: string;
+    s, m, e: Integer;
+  begin
+    Result := '';
+    rest := ALine;
+    s := Pos('[', rest);
+    m := Pos('](', rest);
+    while (s > 0) and (m > s) do
+    begin
+      tail := Copy(rest, m + 2, MaxInt);
+      e := Pos(')', tail);
+      if e = 0 then
+        Break;
+      Result := Result + PlainLine(Copy(rest, 1, s - 1)) + Copy(rest, s + 1, m - s - 1);
+      rest := Copy(tail, e + 1, MaxInt);
+      s := Pos('[', rest);
+      m := Pos('](', rest);
+    end;
+    Result := Result + PlainLine(rest);
+  end;
+
 begin
   title := DemoTitle.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF};
   res := '';
@@ -432,7 +491,10 @@ begin
         Add(PlainLine(line));
         Continue;
       end;
-      Add(PlainLine(line));
+      { a list item of another section ("Also see") is a line of its own }
+      if StartsWith(line, '- ') then
+        line := Copy(line, 3, MaxInt);
+      Add(LinkedLine(line));
     end;
     EndFamily;
   finally

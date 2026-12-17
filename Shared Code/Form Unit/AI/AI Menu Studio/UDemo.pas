@@ -15,30 +15,30 @@
   itself (TDemoModel, set as the Transport of the service). Replace it with a real provider through
   Service.DefaultProfile (Provider, model, key) and the same form works with a real model.
 
-  The demo is for FMX and VCL: AI is not available in TMS WEB Core applications. }
+  The form holds the controls; the menu card (a class of this unit) and the service with the demo model as its
+  Transport are made in code. The demo is for FMX and VCL: AI is not available in TMS WEB Core applications. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, System.UITypes,
-  System.IOUtils, System.Math, System.Generics.Collections, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
-  Vcl.StdCtrls, Vcl.ExtCtrls,
+  System.SysUtils, System.Types, System.Classes, System.UITypes, System.IOUtils, System.Math,
+  System.Generics.Collections, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCTheme, VCL.TMSFNCAIProviders, VCL.TMSFNCAIService,
   VCL.TMSFNCAIPromptEdit, VCL.TMSFNCAIPlanView, VCL.TMSFNCAIChoiceCards, VCL.TMSFNCAIPreviewLens,
   VCL.TMSFNCAIDropZone,
   {$ENDIF}
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants, System.IOUtils, System.Math,
-  System.Generics.Collections, FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs, FMX.Edit,
-  FMX.StdCtrls,
+  System.SysUtils, System.Types, System.UITypes, System.Classes, System.IOUtils, System.Math,
+  System.Generics.Collections, FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Edit, FMX.StdCtrls, FMX.Objects,
+  FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCTheme, FMX.TMSFNCAIProviders, FMX.TMSFNCAIService,
   FMX.TMSFNCAIPromptEdit, FMX.TMSFNCAIPlanView, FMX.TMSFNCAIChoiceCards, FMX.TMSFNCAIPreviewLens,
   FMX.TMSFNCAIDropZone,
   {$ENDIF}
-  TMS.TMSFNCJSONReader, TMS.TMSFNCAIBase, TMS.TMSFNCAIAgentParts, UDemoLayout;
+  TMS.TMSFNCJSONReader, TMS.TMSFNCAIBase, TMS.TMSFNCAIAgentParts, UDemoFrame;
 
 type
   TDish = record
@@ -121,65 +121,75 @@ type
     constructor Create(const AKind, ATarget, AArgsJSON, AWhy: string; ARisk: TTMSFNCAIOperationRisk);
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
+  TForm1 = class(TDemoFrameForm)
+    GoalCaption: TDemoLabel;
+    GoalEdit: TEdit;
+    PlanRow: TDemoBox;
+    PlanButton: TDemoButton;
+    CancelButton: TDemoButton;
+    StatusText: TDemoLabel;
+    StyleCaption: TDemoLabel;
+    AccentRow: TDemoBox;
+    AccentLabel: TDemoLabel;
+    AccentEdit: TTMSFNCAIPromptEdit;
+    SizeRow: TDemoBox;
+    SizeLabel: TDemoLabel;
+    SizeEdit: TTMSFNCAIPromptEdit;
+    TaglineRow: TDemoBox;
+    TaglineLabel: TDemoLabel;
+    TaglineEdit: TTMSFNCAIPromptEdit;
+    DropCaption: TDemoLabel;
+    DropZone: TTMSFNCAIDropZone;
+    SampleButton: TDemoButton;
+    SideBox: TDemoBox;
+    ChoiceCards: TTMSFNCAIChoiceCards;
+    LensBar: TDemoBox;
+    PreviewLens: TTMSFNCAIPreviewLens;
+    UndoButton: TDemoButton;
+    ApplyButton: TDemoButton;
+    PlanView: TTMSFNCAIPlanView;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure PlanButtonClick(Sender: TObject);
+    procedure CancelButtonClick(Sender: TObject);
+    procedure ApplyButtonClick(Sender: TObject);
+    procedure UndoButtonClick(Sender: TObject);
+    procedure SampleButtonClick(Sender: TObject);
+    {$IFDEF FMX}
+    procedure GoalEditKeyDown(Sender: TObject; var Key: Word; var KeyChar: Char; Shift: TShiftState);
+    {$ELSE}
+    procedure GoalEditKeyPress(Sender: TObject; var Key: Char);
+    {$ENDIF}
+    procedure PlanViewStepAction(Sender: TObject; AStep: TTMSFNCAIPlanStep; AAction: TTMSFNCAIPlanViewAction;
+      var AHandled: Boolean);
+    procedure PlanViewStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
+    procedure PreviewLensBeginPreview(Sender: TObject; var AHandled: Boolean);
+    procedure PreviewLensEndPreview(Sender: TObject);
+    procedure ChoiceCardsChoice(Sender: TObject; AChoice: TTMSFNCAIChoice);
+    procedure ChoiceCardsNoneOfThese(Sender: TObject);
+    procedure FieldApplied(Sender: TObject; const AValue: Variant);
+    procedure DropZoneGetActions(Sender: TObject; AContent: TTMSFNCAIDropContent; AActions: TTMSFNCAIDropActions);
+    procedure DropZoneActionSelected(Sender: TObject; AContent: TTMSFNCAIDropContent; AAction: TTMSFNCAIDropAction);
   private
-    FLayout: TDemoLayout;
-    FSettings: TDemoPanel;
-    FContent: TDemoPanel;
     FService: TTMSFNCAIService;
     FModel: ITMSFNCAITransport;
-    FGoal: TEdit;
-    FPlanButton: TDemoButton;
-    FCancelButton: TDemoButton;
-    FStatus: TDemoText;
-    FAccentEdit: TTMSFNCAIPromptEdit;
-    FSizeEdit: TTMSFNCAIPromptEdit;
-    FTaglineEdit: TTMSFNCAIPromptEdit;
-    FZone: TTMSFNCAIDropZone;
     FCard: TMenuCard;
-    FSide: TDemoPanel;
-    FCards: TTMSFNCAIChoiceCards;
-    FPlanView: TTMSFNCAIPlanView;
-    FLens: TTMSFNCAIPreviewLens;
-    FApplyButton: TDemoButton;
-    FUndoButton: TDemoButton;
     FVagueGoal: string;
     procedure CreateService;
-    procedure CreateSettings;
     procedure CreateContent;
     procedure RegisterOperations;
     procedure StartPlan(const AGoal, AContext: string);
     procedure UpdateButtons;
     procedure SyncFields;
-    procedure PlanClick(Sender: TObject);
-    procedure CancelClick(Sender: TObject);
-    procedure ApplyClick(Sender: TObject);
-    procedure UndoClick(Sender: TObject);
-    procedure SampleClick(Sender: TObject);
-    {$IFDEF FMX}
-    procedure GoalKeyDown(Sender: TObject; var Key: Word; var KeyChar: Char; Shift: TShiftState);
-    {$ELSE}
-    procedure GoalKeyPress(Sender: TObject; var Key: Char);
-    {$ENDIF}
+    procedure ShowStatus(const AText: string);
     procedure ServiceProgress(Sender: TObject; AState: TTMSFNCAIAgentState; AStep, AStepCount: Integer;
       const AText: string);
     procedure ServicePlanReady(Sender: TObject; APlan: TTMSFNCAIPlan);
     procedure ServiceStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
     procedure ServiceFinished(Sender: TObject);
     procedure ServiceError(Sender: TObject; const AMessage: string);
-    procedure PlanStepAction(Sender: TObject; AStep: TTMSFNCAIPlanStep; AAction: TTMSFNCAIPlanViewAction;
-      var AHandled: Boolean);
-    procedure PlanStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
-    procedure LensBegin(Sender: TObject; var AHandled: Boolean);
-    procedure LensEnd(Sender: TObject);
-    procedure CardChosen(Sender: TObject; AChoice: TTMSFNCAIChoice);
-    procedure CardNone(Sender: TObject);
-    procedure FieldApplied(Sender: TObject; const AValue: Variant);
-    procedure ZoneActions(Sender: TObject; AContent: TTMSFNCAIDropContent; AActions: TTMSFNCAIDropActions);
-    procedure ZoneAction(Sender: TObject; AContent: TTMSFNCAIDropContent; AAction: TTMSFNCAIDropAction);
+  protected
+    procedure ThemeChanged(Sender: TObject); override;
   public
     property Card: TMenuCard read FCard;
   end;
@@ -851,13 +861,8 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self, ThemeManager);
-  FLayout.AddHeader('AI Menu Studio',
-    'Ask for a change, review the plan, hold to preview, apply or undo; promptable style fields and a drop zone',
-    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'High Contrast']);
   RegisterOperations;
   CreateService;
-  CreateSettings;
   CreateContent;
   SyncFields;
   UpdateButtons;
@@ -865,11 +870,10 @@ end;
 
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-  FPlanView.Plan := nil;
+  PlanView.Plan := nil;
   FService.Cancel;
   FService.Transport := nil;
   FModel := nil;
-  FLayout.Free;
 end;
 
 { the factory the registry calls for a step of a plan with this kind }
@@ -926,127 +930,42 @@ begin
   FService.OnError := ServiceError;
 end;
 
-function NewPromptEdit(AOwner: TComponent; AParent: TDemoParent; AKind: TTMSFNCAIValueKind;
-  const AContext: string): TTMSFNCAIPromptEdit;
-begin
-  Result := TTMSFNCAIPromptEdit.Create(AOwner);
-  Result.Parent := AParent;
-  Result.ValueKind := AKind;
-  Result.Context := AContext;
-end;
-
-procedure TForm1.CreateSettings;
-var
-  row: TDemoPanel;
-
-  { a style field with its name in front (the fields alone did not say what '26' is) }
-  function StyleField(const AName: string; AKind: TTMSFNCAIValueKind; const AContext: string): TTMSFNCAIPromptEdit;
-  var
-    r: TDemoPanel;
-    n: TDemoText;
-  begin
-    r := FLayout.AddBox(FSettings, daTop, 58, 16, 4, 16, 0);
-    n := FLayout.AddText(r, AName);
-    { next to the edit line of the field; the interpretation of a phrase shows under it }
-    FLayout.Place(n, daLeft, 64, 0, 0, 8, 28);
-    n.WordWrap := False;
-    n.VerticalAlign := gtaCenter;
-    Result := NewPromptEdit(Self, r, AKind, AContext);
-    FLayout.Place(Result, daClient, 0, 0, 0, 0, 0);
-    Result.Service := FService;
-    Result.OnAfterApply := FieldApplied;
-  end;
-
-begin
-  FSettings := FLayout.AddSettingsPanel(Self, 300);
-
-  FLayout.AddCaption(FSettings, 'Ask for a change');
-  FGoal := TEdit.Create(Self);
-  FGoal.Parent := FSettings;
-  FLayout.Place(FGoal, daTop, 30, 16, 4, 16, 4);
-  {$IFDEF FMX}
-  FGoal.TextPrompt := 'a brunch menu, make it vegan, ...';
-  FGoal.OnKeyDown := GoalKeyDown;
-  {$ELSE}
-  FGoal.TextHint := 'a brunch menu, make it vegan, ...';
-  FGoal.OnKeyPress := GoalKeyPress;
-  {$ENDIF}
-  row := FLayout.AddBox(FSettings, daTop, 32, 16, 4, 16, 0);
-  FPlanButton := FLayout.AddButton(row, 'Plan', PlanClick);
-  FLayout.Place(FPlanButton, daLeft, 128, 0, 0, 8, 0);
-  FCancelButton := FLayout.AddButton(row, 'Cancel', CancelClick);
-  FLayout.Place(FCancelButton, daLeft, 128, 0, 0, 0, 0);
-  FStatus := FLayout.AddText(FSettings, 'Type what the menu should become and choose Plan. Nothing changes before you ' +
-    'accept the plan.');
-  FStatus.Height := FLayout.Size(52);
-
-  FLayout.AddCaption(FSettings, 'Style: a value or a phrase');
-  FAccentEdit := StyleField('Accent', aivkColor, 'the accent colour of the menu card');
-  FSizeEdit := StyleField('Title size', aivkSize, 'the font size of the menu title, in points');
-  FTaglineEdit := StyleField('Tagline', aivkText, 'the tagline under the name of the menu');
-
-  FLayout.AddCaption(FSettings, 'Drop a file');
-  FZone := TTMSFNCAIDropZone.Create(Self);
-  FZone.Parent := FSettings;
-  { 92 high: with 120 the sample button fell below the form }
-  FLayout.Place(FZone, daTop, 92, 16, 4, 16, 4);
-  FZone.Kinds := [adkCSV, adkImage, adkText];
-  FZone.OnGetActions := ZoneActions;
-  FZone.OnActionSelected := ZoneAction;
-  FLayout.Place(FLayout.AddButton(FSettings, 'Try the sample CSV', SampleClick), daTop, 30, 16, 4, 16, 0);
-end;
-
+{ the menu card and the choices of a vague request; the style fields ask the service }
 procedure TForm1.CreateContent;
-var
-  bar: TDemoPanel;
 begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  { the plan, the cards and the lens on the right }
-  FSide := FLayout.AddBox(FContent, daRight, 360, 16, 0, 0, 0);
-  FCards := TTMSFNCAIChoiceCards.Create(Self);
-  FCards.Parent := FSide;
-  FLayout.Place(FCards, daTop, 250, 0, 0, 0, 8);
-  FCards.AddChoice('Restrained', 'More white space, one accent, a short tagline').Swatches.CommaText :=
-    '#FDFAF3,#28241E,#DDD6C8,#8A6D3B';
-  FCards.AddChoice('Rich', 'Gold accent, a signature dish, premium prices').Swatches.CommaText :=
-    '#1B1A22,#E9D8A6,#5B5870,#B8860B';
-  FCards.AddChoice('Editorial', 'Strong contrast, red accent, a statement line').Swatches.CommaText :=
-    '#F4EFE6,#111111,#9A8F7C,#B33A2B';
-  FCards.OnChoice := CardChosen;
-  FCards.OnNoneOfThese := CardNone;
-  FCards.Visible := False;
-
-  bar := FLayout.AddBox(FSide, daBottom, 36, 0, 8, 0, 0);
-  FLens := TTMSFNCAIPreviewLens.Create(Self);
-  FLens.Parent := bar;
-  FLayout.Place(FLens, daLeft, 150, 0, 4, 8, 4);
-  FLens.OnBeginPreview := LensBegin;
-  FLens.OnEndPreview := LensEnd;
-  FUndoButton := FLayout.AddButton(bar, 'Undo', UndoClick);
-  FLayout.Place(FUndoButton, daRight, 90, 0, 2, 0, 2);
-  FApplyButton := FLayout.AddButton(bar, 'Apply all', ApplyClick);
-  FLayout.Place(FApplyButton, daRight, 100, 0, 2, 8, 2);
-
-  FPlanView := TTMSFNCAIPlanView.Create(Self);
-  FPlanView.Parent := FSide;
-  FLayout.Place(FPlanView, daClient, 0, 0, 0, 0, 0);
-  FPlanView.Actions := [apvaAccept, apvaSkip, apvaUndo, apvaPreview, apvaDetails];
-  FPlanView.OnStepAction := PlanStepAction;
-  FPlanView.OnStepChanged := PlanStepChanged;
-
   FCard := TMenuCard.Create(Self);
-  FCard.Parent := FContent;
-  FLayout.Place(FCard, daClient, 0, 0, 0, 0, 0);
+  FCard.Parent := DemoContent;
+  FCard.Align := {$IFDEF FMX}TAlignLayout.Client{$ELSE}alClient{$ENDIF};
+  ChoiceCards.AddChoice('Restrained', 'More white space, one accent, a short tagline').Swatches.CommaText :=
+    '#FDFAF3,#28241E,#DDD6C8,#8A6D3B';
+  ChoiceCards.AddChoice('Rich', 'Gold accent, a signature dish, premium prices').Swatches.CommaText :=
+    '#1B1A22,#E9D8A6,#5B5870,#B8860B';
+  ChoiceCards.AddChoice('Editorial', 'Strong contrast, red accent, a statement line').Swatches.CommaText :=
+    '#F4EFE6,#111111,#9A8F7C,#B33A2B';
+  AccentEdit.Service := FService;
+  SizeEdit.Service := FService;
+  TaglineEdit.Service := FService;
+end;
+
+procedure TForm1.ShowStatus(const AText: string);
+begin
+  StatusText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
+end;
+
+procedure TForm1.ThemeChanged(Sender: TObject);
+begin
+  inherited;
+  ColorTexts([GoalCaption, StyleCaption, DropCaption, AccentLabel, SizeLabel, TaglineLabel]);
+  ColorTexts([StatusText], True);
 end;
 
 procedure TForm1.SyncFields;
 begin
-  if not Assigned(FAccentEdit) then
+  if not Assigned(AccentEdit) then
     Exit;
-  FAccentEdit.Text := ColorToHex(FCard.Accent);
-  FSizeEdit.Text := IntToStr(FCard.TitleSize);
-  FTaglineEdit.Text := FCard.Tagline;
+  AccentEdit.Text := ColorToHex(FCard.Accent);
+  SizeEdit.Text := IntToStr(FCard.TitleSize);
+  TaglineEdit.Text := FCard.Tagline;
 end;
 
 procedure TForm1.UpdateButtons;
@@ -1056,7 +975,7 @@ var
   p: TTMSFNCAIPlan;
 begin
   busy := FService.Busy;
-  p := FPlanView.Plan;
+  p := PlanView.Plan;
   proposed := False;
   applied := False;
   if Assigned(p) then
@@ -1065,95 +984,95 @@ begin
       proposed := proposed or (p[I].Status = apsProposed);
       applied := applied or (p[I].Status = apsApplied);
     end;
-  FPlanButton.Enabled := not busy;
-  FCancelButton.Enabled := busy;
-  FApplyButton.Enabled := proposed and not busy;
-  FUndoButton.Enabled := applied and not busy;
-  FLens.Enabled := proposed and not busy;
+  PlanButton.Enabled := not busy;
+  CancelButton.Enabled := busy;
+  ApplyButton.Enabled := proposed and not busy;
+  UndoButton.Enabled := applied and not busy;
+  PreviewLens.Enabled := proposed and not busy;
 end;
 
 procedure TForm1.StartPlan(const AGoal, AContext: string);
 begin
-  FCards.Visible := False;
-  FPlanView.Plan := nil;
+  ChoiceCards.Visible := False;
+  PlanView.Plan := nil;
   FService.Plan(AGoal, FCard, 'A menu card with a name, a tagline, an accent colour and dishes in the sections ' +
     'Starters, Mains and Desserts.' + AContext);
   UpdateButtons;
 end;
 
-procedure TForm1.PlanClick(Sender: TObject);
+procedure TForm1.PlanButtonClick(Sender: TObject);
 var
   g: string;
 begin
-  g := Trim(FGoal.Text);
+  g := Trim(GoalEdit.Text);
   if g = '' then
   begin
-    FStatus.Text := 'Type what the menu should become first, for example "a brunch menu".';
+    ShowStatus('Type what the menu should become first, for example "a brunch menu".');
     Exit;
   end;
   { a request too vague to act on gets three readings to pick from first }
   if TMSFNCAIIsVagueRequest(g) then
   begin
     FVagueGoal := g;
-    FCards.Question := 'What does "' + g + '" mean for this menu?';
-    FCards.Visible := True;
-    FStatus.Text := 'Pick the reading you mean; the plan follows it.';
+    ChoiceCards.Question := 'What does "' + g + '" mean for this menu?';
+    ChoiceCards.Visible := True;
+    ShowStatus('Pick the reading you mean; the plan follows it.');
     Exit;
   end;
   StartPlan(g, '');
 end;
 
-procedure TForm1.CancelClick(Sender: TObject);
+procedure TForm1.CancelButtonClick(Sender: TObject);
 begin
   FService.Cancel;
   UpdateButtons;
 end;
 
-procedure TForm1.ApplyClick(Sender: TObject);
+procedure TForm1.ApplyButtonClick(Sender: TObject);
 begin
   FService.Apply;
-  FPlanView.Invalidate;
+  PlanView.Invalidate;
   UpdateButtons;
 end;
 
-procedure TForm1.UndoClick(Sender: TObject);
+procedure TForm1.UndoButtonClick(Sender: TObject);
 var
   I: Integer;
 begin
-  if not FService.Undo and Assigned(FPlanView.Plan) then
+  if not FService.Undo and Assigned(PlanView.Plan) then
     { steps accepted one by one in the plan view: back in the reverse order }
-    for I := FPlanView.Plan.Count - 1 downto 0 do
-      if FPlanView.Plan[I].Status = apsApplied then
-        FPlanView.PerformAction(FPlanView.Plan[I], apvaUndo);
-  FPlanView.Invalidate;
+    for I := PlanView.Plan.Count - 1 downto 0 do
+      if PlanView.Plan[I].Status = apsApplied then
+        PlanView.PerformAction(PlanView.Plan[I], apvaUndo);
+  PlanView.Invalidate;
   UpdateButtons;
 end;
 
-procedure TForm1.SampleClick(Sender: TObject);
+procedure TForm1.SampleButtonClick(Sender: TObject);
 var
   f: string;
 begin
-  f := TPath.Combine(TPath.GetTempPath, 'menu-dishes.csv');
+  f := System.IOUtils.TPath.Combine(System.IOUtils.TPath.GetTempPath, 'menu-dishes.csv');
   TFile.WriteAllText(f, SampleCSV, TEncoding.UTF8);
-  FZone.Drop(f);
+  DropZone.Drop(f);
 end;
 
 {$IFDEF FMX}
-procedure TForm1.GoalKeyDown(Sender: TObject; var Key: Word; var KeyChar: Char; Shift: TShiftState);
+procedure TForm1.GoalEditKeyDown(Sender: TObject; var Key: Word; var KeyChar: Char; Shift: TShiftState);
 begin
   if Key = vkReturn then
   begin
     Key := 0;
-    PlanClick(Sender);
+    PlanButtonClick(Sender);
   end;
 end;
 {$ELSE}
-procedure TForm1.GoalKeyPress(Sender: TObject; var Key: Char);
+procedure TForm1.GoalEditKeyPress(Sender: TObject; var Key: Char);
 begin
   if Key = #13 then
   begin
     Key := #0;
-    PlanClick(Sender);
+    PlanButtonClick(Sender);
   end;
 end;
 {$ENDIF}
@@ -1163,51 +1082,51 @@ procedure TForm1.ServiceProgress(Sender: TObject; AState: TTMSFNCAIAgentState; A
 begin
   { in words while the model answers: the text of these states is the answer as it arrives (pieces of JSON) }
   case AState of
-    aasConnecting: FStatus.Text := 'Asking the model...';
-    aasThinking, aasWriting: FStatus.Text := 'The model is answering...';
-    aasValidating: FStatus.Text := 'Checking the answer...';
+    aasConnecting: ShowStatus('Asking the model...');
+    aasThinking, aasWriting: ShowStatus('The model is answering...');
+    aasValidating: ShowStatus('Checking the answer...');
   else
     if AText <> '' then
-      FStatus.Text := AText;
+      ShowStatus(AText);
   end;
   UpdateButtons;
 end;
 
 procedure TForm1.ServicePlanReady(Sender: TObject; APlan: TTMSFNCAIPlan);
 begin
-  FPlanView.Plan := APlan;
+  PlanView.Plan := APlan;
   if APlan.Count = 0 then
-    FStatus.Text := 'Nothing to change for that. The menu takes a new name, accent colour, tagline, dishes and ' +
-      'prices: try "a brunch menu", "make it vegan", "add desserts" or "a winter menu".'
+    ShowStatus('Nothing to change for that. The menu takes a new name, accent colour, tagline, dishes and ' +
+      'prices: try "a brunch menu", "make it vegan", "add desserts" or "a winter menu".')
   else
-    FStatus.Text := IntToStr(APlan.Count) + ' steps planned. Accept the ones you want or Apply all; hold Preview ' +
-      'to see the result first.';
+    ShowStatus(IntToStr(APlan.Count) + ' steps planned. Accept the ones you want or Apply all; hold Preview ' +
+      'to see the result first.');
   UpdateButtons;
 end;
 
 procedure TForm1.ServiceStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
 begin
-  FPlanView.Invalidate;
+  PlanView.Invalidate;
   UpdateButtons;
 end;
 
 procedure TForm1.ServiceFinished(Sender: TObject);
 begin
-  FPlanView.Invalidate;
+  PlanView.Invalidate;
   UpdateButtons;
 end;
 
 procedure TForm1.ServiceError(Sender: TObject; const AMessage: string);
 begin
-  FStatus.Text := AMessage;
+  ShowStatus(AMessage);
   UpdateButtons;
 end;
 
-procedure TForm1.PlanStepAction(Sender: TObject; AStep: TTMSFNCAIPlanStep; AAction: TTMSFNCAIPlanViewAction;
+procedure TForm1.PlanViewStepAction(Sender: TObject; AStep: TTMSFNCAIPlanStep; AAction: TTMSFNCAIPlanViewAction;
   var AHandled: Boolean);
 begin
   { a step of the service's plan is applied and skipped through the agent, so one Undo of the service knows it }
-  if (FPlanView.Plan = FService.CurrentPlan) and (AAction in [apvaAccept, apvaSkip]) then
+  if (PlanView.Plan = FService.CurrentPlan) and (AAction in [apvaAccept, apvaSkip]) then
   begin
     if AAction = apvaAccept then
       FService.Agent.ApplyStep(AStep.Index)
@@ -1217,12 +1136,12 @@ begin
   end;
 end;
 
-procedure TForm1.PlanStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
+procedure TForm1.PlanViewStepChanged(Sender: TObject; AStep: TTMSFNCAIPlanStep);
 begin
   UpdateButtons;
 end;
 
-procedure TForm1.LensBegin(Sender: TObject; var AHandled: Boolean);
+procedure TForm1.PreviewLensBeginPreview(Sender: TObject; var AHandled: Boolean);
 begin
   { the whole plan on the card while the lens is held }
   FService.Agent.BeginPreview;
@@ -1231,7 +1150,7 @@ begin
   AHandled := True;
 end;
 
-procedure TForm1.LensEnd(Sender: TObject);
+procedure TForm1.PreviewLensEndPreview(Sender: TObject);
 begin
   FService.Agent.EndPreview;
   FCard.Previewing := False;
@@ -1239,17 +1158,17 @@ begin
   SyncFields;
 end;
 
-procedure TForm1.CardChosen(Sender: TObject; AChoice: TTMSFNCAIChoice);
+procedure TForm1.ChoiceCardsChoice(Sender: TObject; AChoice: TTMSFNCAIChoice);
 begin
   StartPlan(FVagueGoal + ' (' + AChoice.Title + ': ' + AChoice.Description + ')', '');
 end;
 
-procedure TForm1.CardNone(Sender: TObject);
+procedure TForm1.ChoiceCardsNoneOfThese(Sender: TObject);
 begin
-  FCards.Visible := False;
-  FStatus.Text := 'Say it in other words: what should change on the menu?';
-  if FGoal.CanFocus then
-    FGoal.SetFocus;
+  ChoiceCards.Visible := False;
+  ShowStatus('Say it in other words: what should change on the menu?');
+  if GoalEdit.CanFocus then
+    GoalEdit.SetFocus;
 end;
 
 procedure TForm1.FieldApplied(Sender: TObject; const AValue: Variant);
@@ -1258,16 +1177,16 @@ var
 begin
   { the value as the field shows it: a colour is a number, '#RRGGBB' as text }
   v := TMSFNCAIValueToText(TTMSFNCAIPromptEdit(Sender).ValueKind, AValue);
-  if Sender = FAccentEdit then
+  if Sender = AccentEdit then
     FCard.Accent := HexToColor(v)
-  else if Sender = FSizeEdit then
+  else if Sender = SizeEdit then
     FCard.TitleSize := EnsureRange(Round(NumberOf(v, FCard.TitleSize)), 12, 48)
-  else if Sender = FTaglineEdit then
+  else if Sender = TaglineEdit then
     FCard.Tagline := v;
   FCard.Invalidate;
 end;
 
-procedure TForm1.ZoneActions(Sender: TObject; AContent: TTMSFNCAIDropContent; AActions: TTMSFNCAIDropActions);
+procedure TForm1.DropZoneGetActions(Sender: TObject; AContent: TTMSFNCAIDropContent; AActions: TTMSFNCAIDropActions);
 begin
   AActions.Clear;
   case AContent.Kind of
@@ -1277,7 +1196,7 @@ begin
   end;
 end;
 
-procedure TForm1.ZoneAction(Sender: TObject; AContent: TTMSFNCAIDropContent; AAction: TTMSFNCAIDropAction);
+procedure TForm1.DropZoneActionSelected(Sender: TObject; AContent: TTMSFNCAIDropContent; AAction: TTMSFNCAIDropAction);
 var
   csv: string;
 begin

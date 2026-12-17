@@ -18,9 +18,7 @@ object DemoFrameForm: TDemoFrameForm
     Width = 1100
     Height = 72
     Align = alTop
-    BevelOuter = bvNone
     ShowCaption = False
-    ParentColor = True
     object ThemeModeCombo: TComboBox
       Left = 972
       Top = 20
@@ -94,9 +92,7 @@ object DemoFrameForm: TDemoFrameForm
       Margins.Top = 0
       Margins.Right = 0
       Margins.Bottom = 0
-      BevelOuter = bvNone
       ShowCaption = False
-      ParentColor = True
       object DemoCrumb: TLabel
         Left = 0
         Top = 2
@@ -165,10 +161,8 @@ object DemoFrameForm: TDemoFrameForm
     Margins.Top = 0
     Margins.Right = 0
     Margins.Bottom = 12
-    BevelOuter = bvNone
     ShowCaption = False
     Color = clWhite
-    ParentBackground = False
     object LastActionPanel: TPanel
       Left = 14
       Top = 542
@@ -180,19 +174,15 @@ object DemoFrameForm: TDemoFrameForm
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 10
-      BevelOuter = bvNone
       ShowCaption = False
-      ParentColor = True
       object LastActionLine: TPanel
         Left = 0
         Top = 0
         Width = 232
         Height = 1
         Align = alTop
-        BevelOuter = bvNone
         ShowCaption = False
         Color = clSilver
-        ParentBackground = False
       end
       object LastActionCaption: TLabel
         Left = 0
@@ -242,9 +232,7 @@ object DemoFrameForm: TDemoFrameForm
     Margins.Top = 0
     Margins.Right = 12
     Margins.Bottom = 12
-    BevelOuter = bvNone
     ShowCaption = False
-    ParentColor = True
   end
   object AboutPane: TPanel
     Left = 748
@@ -252,10 +240,8 @@ object DemoFrameForm: TDemoFrameForm
     Width = 340
     Height = 616
     Anchors = [akTop, akRight, akBottom]
-    BevelOuter = bvNone
     ShowCaption = False
     Color = clWhite
-    ParentBackground = False
     Visible = False
     object AboutHeader: TPanel
       Left = 14
@@ -268,9 +254,7 @@ object DemoFrameForm: TDemoFrameForm
       Margins.Top = 10
       Margins.Right = 14
       Margins.Bottom = 0
-      BevelOuter = bvNone
       ShowCaption = False
-      ParentColor = True
       object AboutCloseButton: TButton
         Left = 240
         Top = 6

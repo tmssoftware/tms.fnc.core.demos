@@ -26,6 +26,7 @@ Menu items created in code, depending on the text selected in the edit.
 - StackPanel and FlowPanel (UI Pack demos)
 - Stepper (UI Pack demos)
 - TabSet and PageControl (UI Pack demos)
+- ToolBar Customizer (UI Pack demos)
 - ToolBar Family (UI Pack demos)
 
 Frameworks: FMX, VCL

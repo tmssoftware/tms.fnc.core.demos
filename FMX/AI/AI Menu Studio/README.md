@@ -8,6 +8,15 @@ No key and no network: the service talks to an OpenAI-compatible model whose ans
 
 ## Controls
 
-`TTMSFNCJSONReader`, `TTMSFNCAIChoiceCards`, `TTMSFNCAIDropZone`, `TTMSFNCAIPlanView`, `TTMSFNCAIPreviewLens`, `TTMSFNCAIPromptEdit`, `TTMSFNCAIService`
+`TTMSFNCAIPromptEdit`, `TTMSFNCAIChoiceCards`, `TTMSFNCAIDropZone`, `TTMSFNCAIPlanView`, `TTMSFNCAIPreviewLens`, `TTMSFNCJSONReader`, `TTMSFNCAIService`
+
+## Same family: AI
+
+- AI Companion (UI Pack demos)
+- AI Data Desk (UI Pack demos)
+
+## Also see
+
+- Ask the Grid (UI Pack demos) (DataGrid)
 
 Frameworks: FMX, VCL

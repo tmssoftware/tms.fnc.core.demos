@@ -6,7 +6,7 @@ A custom TTMSFNCCustomControl that follows every theme: RegisterBindings, Regist
 
 ## Controls
 
-`TTMSFNCHint`, `TTMSFNCPopup`, `TTMSFNCScrollBar`
+`TTMSFNCPopup`, `TTMSFNCScrollBar`, `TTMSFNCHint`
 
 ## Same family: Theming and styles
 

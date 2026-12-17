@@ -26,6 +26,7 @@ Resize the window: the manager switches between three saved layouts of the contr
 - StackPanel and FlowPanel (UI Pack demos)
 - Stepper (UI Pack demos)
 - TabSet and PageControl (UI Pack demos)
+- ToolBar Customizer (UI Pack demos)
 - ToolBar Family (UI Pack demos)
 
 Frameworks: FMX, VCL

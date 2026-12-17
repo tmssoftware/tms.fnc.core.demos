@@ -54,6 +54,7 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 - StackPanel and FlowPanel (UI Pack demos)
 - Stepper (UI Pack demos)
 - TabSet and PageControl (UI Pack demos)
+- ToolBar Customizer (UI Pack demos)
 - ToolBar Family (UI Pack demos)
 
 ## Graphics, HTML, PDF and printing
@@ -78,7 +79,11 @@ HTML engine, SVG, images, PDF library and printing.
 
 FMX and VCL only; scripted demo models, no key in any demo.
 
+- AI Companion (UI Pack demos)
+- AI Data Desk (UI Pack demos)
 - [AI Menu Studio](FMX/AI/AI%20Menu%20Studio/README.md) - FMX, VCL
+
+Also listed here: Ask the Grid (UI Pack demos) (DataGrid)
 
 ## Web and cloud
 

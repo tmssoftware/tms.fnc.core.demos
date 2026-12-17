@@ -94,6 +94,7 @@ type
     procedure SetPanelLook;
     {$ENDIF}
     {$IFDEF WEBLIB}
+    procedure ColorNativeControls(AColor: TTMSFNCGraphicsColor);
     procedure ReadmeResponse(Sender: TObject; AResponse: string);
     {$ENDIF}
   protected
@@ -316,7 +317,24 @@ begin
   {$IFDEF WEBLIB}
   { a page opens no file: the README is in the About pane }
   AboutReadmeButton.Visible := False;
+  { the anchors of a page move the pane by the whole size of the page: ShowAbout places it }
+  AboutPane.Anchors := [];
   {$ENDIF}
+end;
+{$ENDIF}
+
+{$IFDEF WEBLIB}
+{ a page paints a combo box and a button in the colour of the browser: the text colour of the theme keeps their text
+  readable on a dark surface }
+procedure TDemoFrameForm.ColorNativeControls(AColor: TTMSFNCGraphicsColor);
+var
+  I: Integer;
+begin
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TDemoComboBox then
+      TDemoComboBox(Components[I]).Font.Color := AColor
+    else if Components[I] is TDemoButton then
+      TDemoButton(Components[I]).Font.Color := AColor;
 end;
 {$ENDIF}
 
@@ -350,6 +368,9 @@ begin
     SetCardColor(SettingsPanel, t[ttSurface], t[ttBorder]);
     SetCardColor(AboutPane, t[ttSurface], t[ttBorder]);
     SetCardColor(LastActionLine, t[ttDivider], t[ttDivider]);
+    {$IFDEF WEBLIB}
+    ColorNativeControls(txt);
+    {$ENDIF}
   end;
   ShowThemeChoice;
 end;
@@ -436,6 +457,10 @@ begin
   AboutPane.Visible := AShow;
   if AShow then
   begin
+    {$IFDEF WEBLIB}
+    AboutPane.SetBounds(DemoContent.Left + DemoContent.Width - AboutPane.Width, DemoContent.Top, AboutPane.Width,
+      DemoContent.Height);
+    {$ENDIF}
     AboutPane.BringToFront;
     LoadReadme;
   end;

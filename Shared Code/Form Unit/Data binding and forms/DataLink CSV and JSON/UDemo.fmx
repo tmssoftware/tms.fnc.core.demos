@@ -1,19 +1,360 @@
-﻿object Form1: TForm1
-  Left = 0
-  Top = 0
+﻿inherited Form1: TForm1
   Caption = 'TMS FNC Core - DataLink CSV and JSON'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
   DesignerMasterStyle = 0
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Data binding and forms'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'DataLink CSV and JSON'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'A CSV or JSON file feeds a TTMSFNCDataSet: fields from the file, navigation, editing, saving back'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 300.000000000000000000
+    Size.PlatformDefault = False
+    object SourceCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Source'
+    end
+    object SourceCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'CSV file (TTMSFNCDataLinkCSV)'
+        'JSON file (TTMSFNCDataLinkJSON)')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = SourceComboChange
+    end
+    object FileText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = ' '
+    end
+    object ChangesCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Changes'
+    end
+    object SaveCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'AutoSaveChanges: every post to the file'
+        'Changes stay in the dataset')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = SaveComboChange
+    end
+    object RestockButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = 'Restock the current product (+10)'
+      OnClick = RestockButtonClick
+    end
+    object AppendButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Append a product'
+      OnClick = AppendButtonClick
+    end
+    object DeleteButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Delete the current product'
+      OnClick = DeleteButtonClick
+    end
+    object ReloadButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      Text = 'Reload the file'
+      OnClick = ReloadButtonClick
+    end
+    object ChangesNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Edit, Post, Append and Delete are the TDataSet calls; the link writes the records in the format of the file.'
+    end
+    object NavigateCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Navigate'
+    end
+    object NavigateRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object FirstButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 62.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'First'
+        OnClick = FirstButtonClick
+      end
+      object PriorButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 62.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Prior'
+        OnClick = PriorButtonClick
+      end
+      object NextButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 14.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 62.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Next'
+        OnClick = NextButtonClick
+      end
+      object LastButton: TButton
+        Align = Left
+        Position.X = 14.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 62.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 3
+        Text = 'Last'
+        OnClick = LastButtonClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    object RecordsBox: TLayout
+      Align = Left
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      object RecordsCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Records of the TTMSFNCDataSet'
+      end
+      object RecordsNote: TLabel
+        Align = Bottom
+        StyledSettings = [Family]
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 564.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'The field types come from the link: a CSV file gives strings, a JSON file numbers and strings. The current record is marked.'
+      end
+      object RecordsMemo: TMemo
+        Align = Client
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 30.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 526.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+        DataDetectorTypes = []
+        ReadOnly = True
+        StyledSettings = [Style, FontColor]
+        TextSettings.Font.Family = 'Consolas'
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.WordWrap = False
+      end
+    end
+    object FileCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Position.X = 376.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 388.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'The file'
+    end
+    object FileStatus: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 8.000000000000000000
+      Position.X = 376.000000000000000000
+      Position.Y = 30.000000000000000000
+      Size.Width = 388.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = ' '
+    end
+    object FileMemo: TMemo
+      Align = Client
+      Margins.Top = 8.000000000000000000
+      Position.X = 376.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 388.000000000000000000
+      Size.Height = 556.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      StyledSettings = [Style, FontColor]
+      TextSettings.Font.Family = 'Consolas'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.WordWrap = False
+    end
   end
 end

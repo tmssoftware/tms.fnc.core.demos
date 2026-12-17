@@ -7,32 +7,32 @@
   TTMSFNCTheme.RegisterBindings, its shape is a card (RegisterShape), its body text is drawn in a text role
   (TextRoleColor, ApplyTextRole), its status chip takes the status colours of the theme (StatusColors) and its
   icons come from TTMSFNCThemeIcons (Draw for the big one, LoadInto for a tinted SVG bitmap). Next to the cards:
-  a TTMSFNCScrollBar in the Modern look of the theme, a TTMSFNCHint and a TTMSFNCPopup that take the theme's frame. }
+  a TTMSFNCScrollBar in the Modern look of the theme, a TTMSFNCHint and a TTMSFNCPopup that take the theme's frame.
+  The cards are made in code: TStatusCard is a class of this unit, which the form designer does not know. }
 
 interface
 
 uses
   {$IFDEF VCL}
-  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Types, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs,
+  System.SysUtils, System.Types, System.Classes, Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
   VCL.TMSFNCCustomComponent, VCL.TMSFNCTheme, VCL.TMSFNCThemeIcons, VCL.TMSFNCScrollBar, VCL.TMSFNCHint, VCL.TMSFNCPopup,
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics, FMX.Dialogs,
+  System.SysUtils, System.Types, System.UITypes, System.Classes, FMX.Types, FMX.Forms, FMX.Controls, FMX.Graphics,
+  FMX.StdCtrls, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCCustomControl,
   FMX.TMSFNCCustomComponent, FMX.TMSFNCTheme, FMX.TMSFNCThemeIcons, FMX.TMSFNCScrollBar, FMX.TMSFNCHint, FMX.TMSFNCPopup,
   {$ENDIF}
 
   {$IFDEF WEBLIB}
-  SysUtils, Classes, Types, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.Dialogs,
+  SysUtils, Classes, Types, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls,
   WEBLib.TMSFNCTypes, WEBLib.TMSFNCUtils, WEBLib.TMSFNCGraphics, WEBLib.TMSFNCGraphicsTypes,
   WEBLib.TMSFNCCustomControl, WEBLib.TMSFNCCustomComponent, WEBLib.TMSFNCTheme, WEBLib.TMSFNCThemeIcons,
   WEBLib.TMSFNCScrollBar, WEBLib.TMSFNCPopup,
   {$ENDIF}
-  UDemoLayout;
+  UDemoFrame;
 
 type
   { a card with an icon, a title, a status chip, a text and a progress bar; everything it draws comes from the
@@ -82,37 +82,45 @@ type
     property Progress: Integer read FProgress write SetProgress default 0;
   end;
 
-  TForm1 = class(TDemoForm)
-    ThemeManager: TTMSFNCThemeManager;
+  TForm1 = class(TDemoFrameForm)
+    RoleCaption: TDemoLabel;
+    RoleCombo: TDemoComboBox;
+    IconCaption: TDemoLabel;
+    IconCombo: TDemoComboBox;
+    ThemeCaption: TDemoLabel;
+    ThirdCombo: TDemoComboBox;
+    ScrollCombo: TDemoComboBox;
+    KeepFillButton: TDemoButton;
+    ThemeNote: TDemoLabel;
+    HintCaption: TDemoLabel;
+    HintButton: TDemoButton;
+    PopupButton: TDemoButton;
+    HintNote: TDemoLabel;
+    CardRow: TDemoBox;
+    ScrollCaption: TDemoLabel;
+    ScrollBar: TTMSFNCScrollBar;
+    ScrollText: TDemoLabel;
+    TokensCaption: TDemoLabel;
+    TokensText: TDemoLabel;
+    PopupContent: TDemoCard;
+    PopupTitle: TDemoLabel;
+    PopupText: TDemoLabel;
+    Popup: TTMSFNCPopup;
     procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
+    procedure SettingChange(Sender: TObject);
+    procedure KeepFillButtonClick(Sender: TObject);
+    procedure HintButtonClick(Sender: TObject);
+    procedure PopupButtonClick(Sender: TObject);
+    procedure ScrollBarValueChanged(Sender: TObject; Value: Double);
   private
-    FLayout: TDemoLayout;
-    FSettings: TDemoPanel;
-    FContent: TDemoPanel;
     FCards: array[0..2] of TStatusCard;
-    FRoleRadios: TArray<TDemoRadioButton>;
-    FIconRadios: TArray<TDemoRadioButton>;
-    FThemeThirdCheck: TDemoCheckBox;
-    FThemeScrollCheck: TDemoCheckBox;
-    FScrollBar: TTMSFNCScrollBar;
-    FScrollText: TDemoText;
-    FTokens: TDemoText;
-    FPopup: TTMSFNCPopup;
-    FPopupContent: TDemoPanel;
     {$IFNDEF WEBLIB}
     FHint: TTMSFNCHint;
     {$ENDIF}
-    procedure CreateSettings;
-    procedure CreateContent;
-    procedure ApplySettings;
-    procedure SettingChanged(Sender: TObject);
-    procedure KeepFillClick(Sender: TObject);
-    procedure HintClick(Sender: TObject);
-    procedure PopupClick(Sender: TObject);
-    procedure ScrollValueChanged(Sender: TObject; Value: Double);
-    procedure ThemeChanged(Sender: TObject);
-  public
+    procedure CreateCards;
+    procedure ShowTokens;
+  protected
+    procedure ThemeChanged(Sender: TObject); override;
   end;
 
 var
@@ -233,7 +241,7 @@ procedure TStatusCard.Draw(AGraphics: TTMSFNCGraphics; ARect: TRectF);
 var
   t: TTMSFNCResolvedTheme;
   r, ir, pill, bar: TRectF;
-  p, s: Single;
+  p, s, th: Single;
   bg, txt, border, trk: TTMSFNCGraphicsColor;
   scale: Single;
 begin
@@ -257,15 +265,18 @@ begin
     txt := FFont.Color;
   TTMSFNCThemeIcons.Draw(AGraphics, FIcon, ir, txt, scale, 32);
 
-  { the title in the bound title font }
+  { the title in the bound title font, its row as high as the icon or the title, whichever is higher }
   AGraphics.Font.AssignSource(FTitleFont);
-  AGraphics.DrawText(RectF(ir.Right + 12 * s, r.Top, r.Right, ir.Bottom), FTitle, False, gtaLeading, gtaCenter);
+  th := AGraphics.CalculateTextHeight(FTitle);
+  if th < ir.Bottom - ir.Top then
+    th := ir.Bottom - ir.Top;
+  AGraphics.DrawText(RectF(ir.Right + 12 * s, r.Top, r.Right, r.Top + th), FTitle, False, gtaLeading, gtaCenter);
 
   { the status chip: background, text and border of the status kind in this theme (the drop theme without one) }
   TTMSFNCTheme.StatusColors(t, FKind, bg, txt, border);
   AGraphics.Font.AssignSource(FFont);
   AGraphics.Font.Size := FFont.Size - 1;
-  pill := RectF(r.Left, ir.Bottom + 12 * s, r.Left + AGraphics.CalculateTextWidth(FStatus) + 20 * s, ir.Bottom + 34 * s);
+  pill := RectF(r.Left, r.Top + th + 12 * s, r.Left + AGraphics.CalculateTextWidth(FStatus) + 20 * s, r.Top + th + 34 * s);
   AGraphics.Fill.Kind := gfkSolid;
   AGraphics.Fill.Color := bg;
   AGraphics.Stroke.Kind := gskSolid;
@@ -304,53 +315,17 @@ end;
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FLayout := TDemoLayout.Create(Self, ThemeManager);
-  FLayout.AddHeader('Theme Your Own Control',
-    'A custom control that follows the theme: bindings, shape, text roles, status colours, theme icons, Modern scroll bar, themed hint and popup',
-    ['Fluent Light', 'Fluent Dark', 'Microsoft 365 Light', 'Microsoft 365 Dark', 'Office 2019 White', 'Office 2019 Black',
-     'High Contrast']);
-  CreateSettings;
-  CreateContent;
-  ApplySettings;
-  TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
-  ThemeChanged(nil);
-end;
-
-procedure TForm1.FormDestroy(Sender: TObject);
-begin
-  TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
-  FLayout.Free;
-end;
-
-procedure TForm1.CreateSettings;
-begin
-  FSettings := FLayout.AddSettingsPanel(Self);
-
-  FLayout.AddCaption(FSettings, 'Text role of the cards');
-  FRoleRadios := FLayout.AddRadios(FSettings, 'Role', ['Primary', 'Secondary', 'Tertiary', 'Accent'], 1,
-    {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Icon state');
-  FIconRadios := FLayout.AddRadios(FSettings, 'Icon', ['Normal', 'Hover', 'Selected', 'Disabled'], 0,
-    {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-
-  FLayout.AddCaption(FSettings, 'Theme');
-  FThemeThirdCheck := FLayout.AddCheck(FSettings, 'Theme the third card', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FThemeScrollCheck := FLayout.AddCheck(FSettings, 'Theme the scroll bar', True, {$IFDEF WEBLIB}@{$ENDIF}SettingChanged);
-  FLayout.AddButton(FSettings, 'Keep my fill on the first card', {$IFDEF WEBLIB}@{$ENDIF}KeepFillClick);
-  FLayout.AddText(FSettings, 'ThemingEnabled = False shows a control as it was dropped. KeepValues hands the fill back ' +
-    'to the developer: the theme leaves it alone from then on, also after a switch.');
-
-  FLayout.AddCaption(FSettings, 'Hint and popup');
-  {$IFNDEF WEBLIB}
-  FLayout.AddButton(FSettings, 'Show a hint at the first card', {$IFDEF WEBLIB}@{$ENDIF}HintClick);
+  CreateCards;
+  {$IFDEF WEBLIB}
+  { no TTMSFNCHint on WEB }
+  HintButton.Visible := False;
+  {$ELSE}
+  FHint := TTMSFNCHint.Create(Self);
   {$ENDIF}
-  FLayout.AddButton(FSettings, 'Open a popup', {$IFDEF WEBLIB}@{$ENDIF}PopupClick);
-  FLayout.AddText(FSettings, 'The hint window and the popup frame take the colours of the theme; hover a card for ' +
-    'its hint.');
+  SettingChange(nil);
 end;
 
-procedure TForm1.CreateContent;
+procedure TForm1.CreateCards;
 const
   Titles: array[0..2] of string = ('Build', 'Tests', 'Release');
   Statuses: array[0..2] of string = ('Passed', 'Warnings', 'Blocked');
@@ -361,18 +336,16 @@ const
     'Two tests report slow queries. The chip uses StatusColors, the icon the state colour.',
     'Waiting for the review. ThemingEnabled = False shows the control as it was dropped.');
   Progress: array[0..2] of Integer = (100, 65, 20);
+  CardWidth = 240;
+  CardGap = 16;
 var
-  row: TDemoPanel;
   I: Integer;
 begin
-  FContent := FLayout.AddContentPanel(Self);
-
-  row := FLayout.AddBox(FContent, daTop, 150, 0, 0, 0, 0);
   for I := 0 to 2 do
   begin
     FCards[I] := TStatusCard.Create(Self);
-    FCards[I].Parent := row;
-    FLayout.Place(FCards[I], daLeft, 250, 0, 0, 16, 0);
+    FCards[I].Parent := CardRow;
+    FCards[I].SetBounds(I * (CardWidth + CardGap), 0, CardWidth, CardRow.Height);
     FCards[I].Title := Titles[I];
     FCards[I].Status := Statuses[I];
     FCards[I].Kind := Kinds[I];
@@ -382,70 +355,37 @@ begin
     FCards[I].Hint := Titles[I] + ': ' + Statuses[I];
     FCards[I].ShowHint := True;
   end;
-
-  FLayout.AddCaption(FContent, 'Scroll bar');
-  FScrollBar := TTMSFNCScrollBar.Create(Self);
-  FScrollBar.Parent := FContent;
-  FLayout.Place(FScrollBar, daTop, 18, 0, 4, 16, 0);
-  FScrollBar.Kind := sbkHorizontal;
-  FScrollBar.Min := 0;
-  FScrollBar.Max := 100;
-  FScrollBar.PageSize := 20;
-  FScrollBar.Value := 30;
-  FScrollBar.OnValueChanged := {$IFDEF WEBLIB}@{$ENDIF}ScrollValueChanged;
-  FScrollText := FLayout.AddText(FContent, 'Value 30. Under a theme the scroll bar takes the Modern look: a slim thumb ' +
-    'on the surface, chevrons on hover; without a theme the classic one.');
-
-  FLayout.AddCaption(FContent, 'What the control gets from the theme');
-  FTokens := FLayout.AddText(FContent, ' ');
-  FLayout.Place(FTokens, daTop, 120, 16, 4, 16, 4);
-
-  { the content of the popup lives on the form; the popup shows it in a themed frame }
-  FPopupContent := FLayout.AddPanel(FContent, daTop, 0, 0, 0, 0, 0);
-  FPopupContent.Width := 260;
-  FPopupContent.Height := 96;
-  FLayout.AddCaption(FPopupContent, 'Themed popup', 8);
-  FLayout.AddText(FPopupContent, 'Any control can be the content; the frame, its shadow and the rounded corners ' +
-    'follow the theme of the placement control.');
-
-  FPopup := TTMSFNCPopup.Create(Self);
-  FPopup.ContentControl := FPopupContent;
-  FPopup.Placement := ppBottom;
-
-  {$IFNDEF WEBLIB}
-  FHint := TTMSFNCHint.Create(Self);
-  {$ENDIF}
 end;
 
-procedure TForm1.ApplySettings;
+procedure TForm1.SettingChange(Sender: TObject);
 const
   Roles: array[0..3] of TTMSFNCGraphicsTextRole = (gtrPrimary, gtrSecondary, gtrTertiary, gtrAccent);
   States: array[0..3] of TTMSFNCThemeIconState = (tisNormal, tisHover, tisSelected, tisDisabled);
 var
   I: Integer;
 begin
+  if not Assigned(FCards[0]) then
+    Exit;
   for I := 0 to 2 do
   begin
-    FCards[I].TextRole := Roles[TDemoLayout.RadioIndex(FRoleRadios)];
-    FCards[I].IconState := States[TDemoLayout.RadioIndex(FIconRadios)];
+    FCards[I].TextRole := Roles[RoleCombo.ItemIndex];
+    FCards[I].IconState := States[IconCombo.ItemIndex];
   end;
-  FCards[2].ThemingEnabled := TDemoLayout.Checked(FThemeThirdCheck);
-  FScrollBar.ThemingEnabled := TDemoLayout.Checked(FThemeScrollCheck);
+  FCards[2].ThemingEnabled := ThirdCombo.ItemIndex = 0;
+  ScrollBar.ThemingEnabled := ScrollCombo.ItemIndex = 0;
+  if Sender is TDemoComboBox then
+    ShowLastAction(TDemoComboBox(Sender).Items[TDemoComboBox(Sender).ItemIndex]);
 end;
 
-procedure TForm1.SettingChanged(Sender: TObject);
-begin
-  ApplySettings;
-end;
-
-procedure TForm1.KeepFillClick(Sender: TObject);
+procedure TForm1.KeepFillButtonClick(Sender: TObject);
 begin
   { demo-colors: the developer's own fill, kept under every theme }
   FCards[0].Fill.Color := MakeGraphicsColor(255, 244, 206);
   TTMSFNCTheme.KeepValues(FCards[0], ['Fill']);
+  ShowLastAction('The first card keeps its own fill');
 end;
 
-procedure TForm1.HintClick(Sender: TObject);
+procedure TForm1.HintButtonClick(Sender: TObject);
 {$IFNDEF WEBLIB}
 var
   pt: TPointF;
@@ -457,36 +397,45 @@ begin
   {$ENDIF}
 end;
 
-procedure TForm1.PopupClick(Sender: TObject);
+procedure TForm1.PopupButtonClick(Sender: TObject);
 begin
-  FPopup.PlacementControl := TControl(Sender);
-  FPopup.Popup;
+  Popup.PlacementControl := PopupButton;
+  Popup.Popup;
 end;
 
-procedure TForm1.ScrollValueChanged(Sender: TObject; Value: Double);
+procedure TForm1.ScrollBarValueChanged(Sender: TObject; Value: Double);
 begin
-  FScrollText.Text := 'Value ' + IntToStr(Round(Value)) + '. Under a theme the scroll bar takes the Modern look: a slim ' +
-    'thumb on the surface, chevrons on hover; without a theme the classic one.';
+  ShowLastAction('Scroll bar value ' + IntToStr(Round(Value)));
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);
+begin
+  inherited;
+  ColorTexts([RoleCaption, IconCaption, ThemeCaption, HintCaption, ScrollCaption, TokensCaption, TokensText,
+    PopupTitle]);
+  ColorTexts([ThemeNote, HintNote, ScrollText, PopupText], True);
+  ColorCards([PopupContent]);
+  ShowTokens;
+end;
+
+procedure TForm1.ShowTokens;
 var
   t: TTMSFNCResolvedTheme;
   s: string;
 begin
   t := ThemeOf(Self);
   if Assigned(t) then
-    s := 'Theme <b>' + TTMSFNCTheme.Current + '</b><br>' +
+    s := 'Theme ' + TTMSFNCTheme.Current + sLineBreak +
       'Surface ' + TTMSFNCGraphics.ColorToHTML(t[ttSurface]) + ', Border ' + TTMSFNCGraphics.ColorToHTML(t[ttBorder]) +
       ', Text ' + TTMSFNCGraphics.ColorToHTML(t[ttText]) + ', TextSecondary ' + TTMSFNCGraphics.ColorToHTML(t[ttTextSecondary]) +
       ', Accent ' + TTMSFNCGraphics.ColorToHTML(t[ttAccent]) + ', Success ' + TTMSFNCGraphics.ColorToHTML(t[ttSuccess]) +
-      ', Warning ' + TTMSFNCGraphics.ColorToHTML(t[ttWarning]) + ', Error ' + TTMSFNCGraphics.ColorToHTML(t[ttError]) + '<br>' +
+      ', Warning ' + TTMSFNCGraphics.ColorToHTML(t[ttWarning]) + ', Error ' + TTMSFNCGraphics.ColorToHTML(t[ttError]) + sLineBreak +
       'Card radius ' + FloatToStr(TTMSFNCTheme.ShapeRadius(TStatusCard, t)) + ' px. ' +
       'The bindings: Fill=@Surface, Stroke=@Border, Font=@Text, TitleFont=@Text, AccentColor=@Accent.'
   else
     s := 'No theme: the card paints its own Fill, Stroke, Font and AccentColor, the status chip the colours of the ' +
       'drop theme.';
-  FTokens.Text := s;
+  TokensText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := s;
 end;
 
 initialization

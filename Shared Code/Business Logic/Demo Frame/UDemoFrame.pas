@@ -8,8 +8,9 @@
   ShowLastAction for the line at the bottom of the settings. The frame gives the rest: the theme family and the
   Light / Dark / Auto mode, "About this demo" with the README of the demo and its family, and the text colours of
   the theme. Core has no FNC label, button or combo box: the frame is made of native controls, the same parts and
-  sizes as the UI Pack frame. FMX and VCL: a WEB form file needs the TWeb* classes, which publish other properties
-  than the VCL controls, so a WEB demo cannot share this form file. }
+  sizes as the UI Pack frame. VCL and WEB share the form file (the WEB classes TPanel, TLabel, TButton and TComboBox
+  have the VCL names): it holds only properties both publish, and DoShow sets the rest (bevels, borders). On WEB
+  the README is read from next to the page. }
 
 interface
 
@@ -25,6 +26,11 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCTheme;
   {$ENDIF}
 
+  {$IFDEF WEBLIB}
+  SysUtils, Classes, WEBLib.Graphics, WEBLib.Controls, WEBLib.Forms, WEBLib.StdCtrls, WEBLib.ExtCtrls, WEBLib.REST,
+  WEBLib.TMSFNCTypes, WEBLib.TMSFNCGraphicsTypes, WEBLib.TMSFNCTheme;
+  {$ENDIF}
+
 type
   {$IFDEF FMX}
   TDemoFrameBase = TForm;
@@ -34,8 +40,12 @@ type
   TDemoButton = TButton;
   TDemoComboBox = TComboBox;
   {$ENDIF}
-  {$IFDEF VCL}
+  {$IFNDEF FMX}
+  {$IFDEF WEBLIB}
+  TDemoFrameBase = TWebForm;
+  {$ELSE}
   TDemoFrameBase = TForm;
+  {$ENDIF}
   TDemoBox = TPanel;
   TDemoCard = TPanel;
   TDemoLabel = TLabel;
@@ -80,24 +90,48 @@ type
     function ReadmeText(const AText: string): string;
     procedure ShowAbout(AShow: Boolean);
     procedure ShowThemeChoice;
-    procedure ThemeChanged(Sender: TObject);
+    {$IFNDEF FMX}
+    procedure SetPanelLook;
+    {$ENDIF}
+    {$IFDEF WEBLIB}
+    procedure ReadmeResponse(Sender: TObject; AResponse: string);
+    {$ENDIF}
   protected
     procedure DoShow; override;
+    { the theme in effect changed: the frame colours its own texts and cards; a demo that has texts or cards of its
+      own overrides it and colours them with ColorTexts and ColorCards after inherited }
+    procedure ThemeChanged(Sender: TObject); virtual;
+    { the text colour of the theme in effect, or its secondary text colour }
+    procedure ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean = False);
+    { the surface and border colours of the theme in effect }
+    procedure ColorCards(const ACards: array of TDemoCard);
   public
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
     procedure ShowLastAction(const AText: string);
   end;
 
+{ helpers for a control a demo paints itself }
+
+{ the resolved theme in effect for a control: its form scope theme, else the application theme (nil without one) }
+function ThemeOf(AControl: TComponent): TTMSFNCResolvedTheme;
+
+{ a font of ASize pixels at 96 DPI for a text a demo draws itself, the same size in every framework: FMX sizes are
+  pixels and scale with the form; a VCL or WEB font size is in points (a third larger) and a VCL font does not follow
+  a form on another DPI, so there the height is set in pixels of the form that owns AControl }
+procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
+
 implementation
 
+{$IFNDEF WEBLIB}
 uses
   System.IOUtils, {$IFDEF FMX}FMX.TMSFNCUtils{$ELSE}VCL.TMSFNCUtils{$ENDIF};
+{$ENDIF}
 
 {$IFDEF FMX}
 {$R *.fmx}
 {$ENDIF}
-{$IFDEF VCL}
+{$IFNDEF FMX}
 {$R *.dfm}
 {$ENDIF}
 
@@ -108,8 +142,10 @@ const
   ModeDark = 1;
   ModeAuto = 2;
   ReadmeFile = 'README.md';
+  {$IFNDEF WEBLIB}
   { the folder of the root README: the one that holds the Shared Code folder }
   RepositoryMarker = 'Shared Code';
+  {$ENDIF}
   SiblingSeparator = ', ';
 
 resourcestring
@@ -128,6 +164,7 @@ begin
   Result := StringReplace(StringReplace(AText, '`', '', [rfReplaceAll]), '**', '', [rfReplaceAll]);
 end;
 
+{$IFNDEF WEBLIB}
 { the folder, from the folder of the executable up, that holds AName }
 function FolderWith(const AName: string): string;
 var
@@ -155,6 +192,7 @@ begin
   if dir <> '' then
     TTMSFNCUtils.OpenFile(TPath.Combine(dir, ReadmeFile));
 end;
+{$ENDIF}
 
 procedure SetTextColor(ALabel: TDemoLabel; AColor: TTMSFNCGraphicsColor);
 begin
@@ -195,12 +233,48 @@ begin
   Result := Assigned(d) and (d.Mode = tmDark);
 end;
 
+function ThemeOf(AControl: TComponent): TTMSFNCResolvedTheme;
+var
+  n: string;
+begin
+  n := TTMSFNCTheme.EffectiveThemeName(AControl);
+  if n = '' then
+    n := TTMSFNCTheme.Current;
+  if n <> '' then
+    Result := TTMSFNCTheme.Resolve(n)
+  else
+    Result := nil;
+end;
+
+procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
+{$IFDEF VCL}
+var
+  ppi: Integer;
+{$ENDIF}
+begin
+  {$IFDEF FMX}
+  AFont.Size := ASize;
+  {$ENDIF}
+  {$IFDEF VCL}
+  if Assigned(AControl) and (AControl.Owner is TCustomForm) then
+    ppi := TCustomForm(AControl.Owner).CurrentPPI
+  else if Assigned(AControl) then
+    ppi := AControl.CurrentPPI
+  else
+    ppi := 96;
+  AFont.Height := -Round(ASize * ppi / 96);
+  {$ENDIF}
+  {$IFDEF WEBLIB}
+  AFont.Height := -Round(ASize);
+  {$ENDIF}
+end;
+
 { TDemoFrameForm }
 
 destructor TDemoFrameForm.Destroy;
 begin
   if FListening then
-    TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
+    TTMSFNCTheme.RemoveChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
   inherited;
 end;
 
@@ -209,11 +283,42 @@ begin
   inherited;
   if not FListening then
   begin
-    TTMSFNCTheme.AddChangeListener(ThemeChanged);
+    {$IFNDEF FMX}
+    SetPanelLook;
+    {$ENDIF}
+    TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
     FListening := True;
   end;
   ThemeChanged(nil);
 end;
+
+{$IFNDEF FMX}
+{ the look of the panels that only one of VCL and WEB publishes, so the form file they share leaves it out: no
+  bevel or border, and the colour of the parent until ThemeChanged gives the cards theirs }
+procedure TDemoFrameForm.SetPanelLook;
+var
+  I: Integer;
+  p: TPanel;
+begin
+  for I := 0 to ComponentCount - 1 do
+    if Components[I] is TPanel then
+    begin
+      p := TPanel(Components[I]);
+      {$IFDEF WEBLIB}
+      p.BorderStyle := bsNone;
+      p.Color := clNone;
+      {$ELSE}
+      p.BevelOuter := bvNone;
+      p.ParentBackground := False;
+      p.ParentColor := True;
+      {$ENDIF}
+    end;
+  {$IFDEF WEBLIB}
+  { a page opens no file: the README is in the About pane }
+  AboutReadmeButton.Visible := False;
+  {$ENDIF}
+end;
+{$ENDIF}
 
 procedure TDemoFrameForm.ShowLastAction(const AText: string);
 begin
@@ -247,6 +352,35 @@ begin
     SetCardColor(LastActionLine, t[ttDivider], t[ttDivider]);
   end;
   ShowThemeChoice;
+end;
+
+procedure TDemoFrameForm.ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean);
+var
+  t: TTMSFNCResolvedTheme;
+  c: TTMSFNCGraphicsColor;
+  I: Integer;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  if ASecondary then
+    c := t[ttTextSecondary]
+  else
+    c := t[ttText];
+  for I := Low(ALabels) to High(ALabels) do
+    SetTextColor(ALabels[I], c);
+end;
+
+procedure TDemoFrameForm.ColorCards(const ACards: array of TDemoCard);
+var
+  t: TTMSFNCResolvedTheme;
+  I: Integer;
+begin
+  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
+  if not Assigned(t) then
+    Exit;
+  for I := Low(ACards) to High(ACards) do
+    SetCardColor(ACards[I], t[ttSurface], t[ttBorder]);
 end;
 
 procedure TDemoFrameForm.ShowThemeChoice;
@@ -310,27 +444,51 @@ end;
 { the crumb opens the index of the demos: the README at the root of the repository }
 procedure TDemoFrameForm.DemoCrumbClick(Sender: TObject);
 begin
+  {$IFNDEF WEBLIB}
   OpenReadmeIn(RepositoryMarker);
+  {$ENDIF}
 end;
 
 procedure TDemoFrameForm.AboutReadmeButtonClick(Sender: TObject);
 begin
+  {$IFNDEF WEBLIB}
   OpenReadmeIn(ReadmeFile);
+  {$ENDIF}
 end;
 
 procedure TDemoFrameForm.LoadReadme;
+{$IFDEF WEBLIB}
+var
+  r: TWebHttpRequest;
+{$ELSE}
 var
   dir: string;
+{$ENDIF}
 begin
   if FReadmeLoaded then
     Exit;
   FReadmeLoaded := True;
+  {$IFDEF WEBLIB}
+  { the README is deployed next to the page }
+  r := TWebHttpRequest.Create(Self);
+  r.URL := ReadmeFile;
+  r.OnResponse := ReadmeResponse;
+  r.Execute;
+  {$ELSE}
   dir := FolderWith(ReadmeFile);
   if dir <> '' then
     ReadmeLoaded(TFile.ReadAllText(TPath.Combine(dir, ReadmeFile), TEncoding.UTF8))
   else
     ReadmeLoaded('');
+  {$ENDIF}
 end;
+
+{$IFDEF WEBLIB}
+procedure TDemoFrameForm.ReadmeResponse(Sender: TObject; AResponse: string);
+begin
+  ReadmeLoaded(AResponse);
+end;
+{$ENDIF}
 
 procedure TDemoFrameForm.ReadmeLoaded(const AText: string);
 var
@@ -386,6 +544,30 @@ var
     listed := False;
   end;
 
+  { a line with its markdown links as their text, so no link target shows (a path does not wrap) }
+  function LinkedLine(const ALine: string): string;
+  var
+    rest, tail: string;
+    s, m, e: Integer;
+  begin
+    Result := '';
+    rest := ALine;
+    s := Pos('[', rest);
+    m := Pos('](', rest);
+    while (s > 0) and (m > s) do
+    begin
+      tail := Copy(rest, m + 2, MaxInt);
+      e := Pos(')', tail);
+      if e = 0 then
+        Break;
+      Result := Result + PlainLine(Copy(rest, 1, s - 1)) + Copy(rest, s + 1, m - s - 1);
+      rest := Copy(tail, e + 1, MaxInt);
+      s := Pos('[', rest);
+      m := Pos('](', rest);
+    end;
+    Result := Result + PlainLine(rest);
+  end;
+
 begin
   title := DemoTitle.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF};
   res := '';
@@ -432,7 +614,10 @@ begin
         Add(PlainLine(line));
         Continue;
       end;
-      Add(PlainLine(line));
+      { a list item of another section ("Also see") is a line of its own }
+      if StartsWith(line, '- ') then
+        line := Copy(line, 3, MaxInt);
+      Add(LinkedLine(line));
     end;
     EndFamily;
   finally

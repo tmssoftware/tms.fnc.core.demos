@@ -1,19 +1,376 @@
-﻿object Form1: TForm1
-  Left = 0
-  Top = 0
+﻿inherited Form1: TForm1
   Caption = 'TMS FNC Core - AI Menu Studio'
-  ClientHeight = 700
-  ClientWidth = 1100
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   DesignerMasterStyle = 0
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 24
-    Top = 24
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / AI'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'AI Menu Studio'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Ask for a change, review the plan, hold to preview, apply or undo; promptable fields and a drop zone'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 300.000000000000000000
+    Size.PlatformDefault = False
+    inherited LastActionPanel: TLayout
+      Visible = False
+    end
+    object GoalCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Ask for a change'
+    end
+    object GoalEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      TextPrompt = 'a brunch menu, make it vegan, ...'
+      OnKeyDown = GoalEditKeyDown
+    end
+    object PlanRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object PlanButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Plan'
+        OnClick = PlanButtonClick
+      end
+      object CancelButton: TButton
+        Align = Left
+        Position.X = 136.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 128.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Cancel'
+        OnClick = CancelButtonClick
+      end
+    end
+    object StatusText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 52.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Type what the menu should become and choose Plan. Nothing changes before you accept the plan.'
+    end
+    object StyleCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Style: a value or a phrase'
+    end
+    object AccentRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      object AccentLabel: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 28.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Accent'
+      end
+      object AccentEdit: TTMSFNCAIPromptEdit
+        Align = Client
+        Position.X = 72.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 58.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        ValueKind = aivkColor
+        Context = 'the accent colour of the menu card'
+        OnAfterApply = FieldApplied
+      end
+    end
+    object SizeRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      object SizeLabel: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 28.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Title size'
+      end
+      object SizeEdit: TTMSFNCAIPromptEdit
+        Align = Client
+        Position.X = 72.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 58.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        ValueKind = aivkSize
+        Context = 'the font size of the menu title, in points'
+        OnAfterApply = FieldApplied
+      end
+    end
+    object TaglineRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 58.000000000000000000
+      Size.PlatformDefault = False
+      object TaglineLabel: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Right = 8.000000000000000000
+        Margins.Bottom = 28.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 64.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Tagline'
+      end
+      object TaglineEdit: TTMSFNCAIPromptEdit
+        Align = Client
+        Position.X = 72.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 58.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        ValueKind = aivkText
+        Context = 'the tagline under the name of the menu'
+        OnAfterApply = FieldApplied
+      end
+    end
+    object DropCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Drop a file'
+    end
+    object DropZone: TTMSFNCAIDropZone
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 92.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      Kinds = [adkCSV, adkImage, adkText]
+      OnGetActions = DropZoneGetActions
+      OnActionSelected = DropZoneActionSelected
+    end
+    object SampleButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Try the sample CSV'
+      OnClick = SampleButtonClick
+    end
+  end
+  inherited DemoContent: TLayout
+    object SideBox: TLayout
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Position.X = 404.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 616.000000000000000000
+      Size.PlatformDefault = False
+      object ChoiceCards: TTMSFNCAIChoiceCards
+        Align = Top
+        Margins.Bottom = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 250.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Visible = False
+        OnChoice = ChoiceCardsChoice
+        OnNoneOfThese = ChoiceCardsNoneOfThese
+      end
+      object LensBar: TLayout
+        Align = Bottom
+        Margins.Top = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 580.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        object PreviewLens: TTMSFNCAIPreviewLens
+          Align = Left
+          Margins.Top = 4.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          OnBeginPreview = PreviewLensBeginPreview
+          OnEndPreview = PreviewLensEndPreview
+        end
+        object UndoButton: TButton
+          Align = Right
+          Margins.Top = 2.000000000000000000
+          Margins.Bottom = 2.000000000000000000
+          Position.X = 270.000000000000000000
+          Position.Y = 2.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Undo'
+          OnClick = UndoButtonClick
+        end
+        object ApplyButton: TButton
+          Align = Right
+          Margins.Top = 2.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 2.000000000000000000
+          Position.X = 162.000000000000000000
+          Position.Y = 2.000000000000000000
+          Size.Width = 100.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Apply all'
+          OnClick = ApplyButtonClick
+        end
+      end
+      object PlanView: TTMSFNCAIPlanView
+        Align = Client
+        Position.X = 0.000000000000000000
+        Position.Y = 258.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 314.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Actions = [apvaAccept, apvaSkip, apvaUndo, apvaPreview, apvaDetails]
+        OnStepAction = PlanViewStepAction
+        OnStepChanged = PlanViewStepChanged
+      end
+    end
   end
 end

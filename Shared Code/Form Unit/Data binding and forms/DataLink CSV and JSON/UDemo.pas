@@ -122,10 +122,18 @@ begin
   OpenSource;
 end;
 
+{ UTF-8 without a byte order mark: the first field name of the CSV file would carry it }
 procedure TForm1.WriteSampleFiles;
+var
+  enc: TEncoding;
 begin
-  TFile.WriteAllText(FCSVFile, CSVText, TEncoding.UTF8);
-  TFile.WriteAllText(FJSONFile, JSONText, TEncoding.UTF8);
+  enc := TUTF8Encoding.Create(False);
+  try
+    TFile.WriteAllText(FCSVFile, CSVText, enc);
+    TFile.WriteAllText(FJSONFile, JSONText, enc);
+  finally
+    enc.Free;
+  end;
 end;
 
 procedure TForm1.OpenSource;
@@ -206,9 +214,10 @@ var
   end;
 
 begin
-  if FShowing or not FDataSet.Active then
+  { the walk over the records scrolls the dataset: no second table while this one is built, and none while a record
+    is being edited or appended, which the walk would cancel }
+  if FShowing or not FDataSet.Active or (FDataSet.State in dsEditModes) then
     Exit;
-  { the walk over the records scrolls the dataset: no second table while this one is built }
   FShowing := True;
   FDataSet.DisableControls;
   rows := TStringList.Create;

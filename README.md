@@ -7,14 +7,14 @@ Every demo has a README with what it shows, the controls it uses and the other d
 
 Themes, brands, materials, styles and your own control under a theme.
 
-- Brand Studio (UI Pack demos)
-- Styles (UI Pack demos)
+- [Brand Studio](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Brand%20Studio/README.md) (UI Pack demos)
+- [Styles](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Styles/README.md) (UI Pack demos)
 - [Styles Manager](FMX/Theming%20and%20styles/Styles%20Manager/README.md) - FMX, VCL
-- Surface Materials (UI Pack demos)
-- Theme Pickers (UI Pack demos)
-- Theme Studio (UI Pack demos)
+- [Surface Materials](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Surface%20Materials/README.md) (UI Pack demos)
+- [Theme Pickers](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Theme%20Pickers/README.md) (UI Pack demos)
+- [Theme Studio](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Theme%20Studio/README.md) (UI Pack demos)
 - [Theme Your Own Control](FMX/Theming%20and%20styles/Theme%20Your%20Own%20Control/README.md) - FMX, VCL, WEB
-- Theming in Code (UI Pack demos)
+- [Theming in Code](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Theming%20in%20Code/README.md) (UI Pack demos)
 
 ## Data binding and forms
 

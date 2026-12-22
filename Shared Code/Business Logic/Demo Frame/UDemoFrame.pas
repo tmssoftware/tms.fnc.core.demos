@@ -90,6 +90,9 @@ type
     function ReadmeText(const AText: string): string;
     procedure ShowAbout(AShow: Boolean);
     procedure ShowThemeChoice;
+    {$IFDEF FMX}
+    procedure ShowThemeFamilyWindow;
+    {$ENDIF}
     {$IFNDEF FMX}
     procedure SetPanelLook;
     {$ENDIF}
@@ -138,6 +141,10 @@ uses
 
 const
   ThemeFamilies: array[0..3] of string = ('Glass', 'Fluent', 'Microsoft 365', 'Material 3');
+  {$IFDEF FMX}
+  { the index of Glass in ThemeFamilies }
+  GlassFamily = 0;
+  {$ENDIF}
   { the items of ThemeModeCombo }
   ModeLight = 0;
   ModeDark = 1;
@@ -373,7 +380,22 @@ begin
     {$ENDIF}
   end;
   ShowThemeChoice;
+  {$IFDEF FMX}
+  ShowThemeFamilyWindow;
+  {$ENDIF}
 end;
+
+{$IFDEF FMX}
+{ the Glass family shows its glass in the window too (the backdrop of the theme, wbdAuto); the other families keep the
+  window as it is. FMX only: the standard VCL controls of these demos lose their text on a glass client }
+procedure TDemoFrameForm.ShowThemeFamilyWindow;
+begin
+  if CurrentThemeFamily = GlassFamily then
+    ThemeManager.WindowBackdrop := wbdAuto
+  else
+    ThemeManager.WindowBackdrop := wbdNone;
+end;
+{$ENDIF}
 
 procedure TDemoFrameForm.ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean);
 var

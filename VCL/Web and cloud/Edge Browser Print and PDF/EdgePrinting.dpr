@@ -2,6 +2,7 @@ program EdgePrinting;
 
 uses
   Vcl.Forms,
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UEdgePrinting in 'UEdgePrinting.pas' {Form2};
 
 {$R *.res}

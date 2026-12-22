@@ -1,15 +1,7 @@
-object Form3: TForm3
-  Left = 0
-  Top = 0
+inherited Form3: TForm3
   Caption = 'TMS FNC Core - Edge Web Browser Downloads'
   ClientHeight = 720
   ClientWidth = 1200
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     0000010020000000000000100000640000006400000000000000000000000000
@@ -145,85 +137,32 @@ object Form3: TForm3
     0000000000000000000000000000000000000000000000000000000000000000
     0000000000000000000000000000000000000000000000000000000000000000
     000000000000000000000000000000000000000000000000000000000000}
-  Position = poScreenCenter
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
-  PixelsPerInch = 96
   TextHeight = 15
-  object DemoHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 1200
-    Height = 72
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Left = 24
-      Top = 12
-      Width = 986
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Download manager'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      Font.Style = []
-      ParentFont = False
-    end
-    object DemoDescription: TLabel
-      Left = 24
-      Top = 44
-      Width = 1152
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Start a download in the page, then follow its progress and pause, resume or cancel it'
-    end
-    object DemoThemeCombo: TComboBox
-      Left = 1026
-      Top = 16
-      Width = 150
-      Height = 23
-      Style = csDropDownList
-      Anchors = [akTop, akRight]
-      ItemIndex = 0
-      TabOrder = 0
-      Text = 'Fluent Light'
-      OnChange = DemoThemeComboChange
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+  inherited DemoHeader: TPanel
+    inherited DemoTexts: TPanel
+      inherited DemoCrumb: TLabel
+        Caption = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Caption = 'Download manager'
+      end
+      inherited DemoDescription: TLabel
+        Caption = 'Start a download in the page, then follow its progress and pause, resume or cancel it'
+      end
     end
   end
-  object SettingsPanel: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 112
-    Width = 300
-    Height = 584
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alLeft
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 1
+  inherited SettingsPanel: TPanel
+    Width = 328
     object DownloadCaption: TLabel
       AlignWithMargins = True
       Left = 0
       Top = 0
       Width = 300
       Height = 20
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -241,9 +180,9 @@ object Form3: TForm3
       Top = 28
       Width = 300
       Height = 24
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -277,9 +216,9 @@ object Form3: TForm3
       Top = 60
       Width = 300
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 4
       Align = alTop
       AutoSize = False
@@ -292,9 +231,9 @@ object Form3: TForm3
       Top = 84
       Width = 300
       Height = 23
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 24
       Align = alTop
       TabOrder = 1
@@ -305,9 +244,9 @@ object Form3: TForm3
       Top = 131
       Width = 300
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -325,9 +264,9 @@ object Form3: TForm3
       Top = 552
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 8
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 0
       Align = alBottom
       BevelOuter = bvNone
@@ -381,86 +320,83 @@ object Form3: TForm3
       end
     end
     object DownloadList: TListBox
+      AlignWithMargins = True
       Left = 0
       Top = 159
       Width = 300
       Height = 385
+      Margins.Left = 14
+      Margins.Top = 0
+      Margins.Right = 14
+      Margins.Bottom = 0
       Align = alClient
       TabOrder = 2
       OnClick = DownloadListClick
     end
   end
-  object AddressBar: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 1152
-    Height = 32
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 8
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 2
-    object NavBtn: TButton
+  inherited DemoContent: TPanel
+    object AddressBar: TPanel
       AlignWithMargins = True
-      Left = 1072
-      Top = 0
-      Width = 80
+      Left = 24
+      Top = 72
+      Width = 1152
       Height = 32
-      Margins.Left = 8
+      Margins.Left = 0
       Margins.Top = 0
       Margins.Right = 0
-      Margins.Bottom = 0
-      Align = alRight
-      Caption = 'Go'
-      Default = True
-      TabOrder = 1
-      OnClick = NavBtnClick
+      Margins.Bottom = 8
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      ShowCaption = False
+      TabOrder = 2
+      object NavBtn: TButton
+        AlignWithMargins = True
+        Left = 1072
+        Top = 0
+        Width = 80
+        Height = 32
+        Margins.Left = 8
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alRight
+        Caption = 'Go'
+        Default = True
+        TabOrder = 1
+        OnClick = NavBtnClick
+      end
+      object NavEdit: TEdit
+        AlignWithMargins = True
+        Left = 0
+        Top = 4
+        Width = 1064
+        Height = 23
+        Margins.Left = 0
+        Margins.Top = 4
+        Margins.Right = 0
+        Margins.Bottom = 4
+        Align = alClient
+        TabOrder = 0
+        Text = 'https://sample-videos.com/download-sample-zip.php'
+      end
     end
-    object NavEdit: TEdit
-      AlignWithMargins = True
-      Left = 0
-      Top = 4
-      Width = 1064
-      Height = 23
-      Margins.Left = 0
-      Margins.Top = 4
-      Margins.Right = 0
-      Margins.Bottom = 4
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+      Left = 340
+      Top = 112
+      Width = 836
+      Height = 584
       Align = alClient
-      TabOrder = 0
-      Text = 'https://sample-videos.com/download-sample-zip.php'
+      TabOrder = 3
+      ParentDoubleBuffered = False
+      DoubleBuffered = True
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+      OnDownloadStarted = TMSFNCEdgeWebBrowser1DownloadStarted
+      OnDownloadStateChanged = TMSFNCEdgeWebBrowser1DownloadStateChanged
+      OnDownloadBytesReceivedChanged = TMSFNCEdgeWebBrowser1DownloadBytesReceivedChanged
     end
-  end
-  object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
-    AlignWithMargins = True
-    Left = 340
-    Top = 112
-    Width = 836
-    Height = 584
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 24
-    Align = alClient
-    TabOrder = 3
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    Settings.EnableContextMenu = True
-    Settings.EnableShowDebugConsole = True
-    Settings.EnableAcceleratorKeys = True
-    Settings.UsePopupMenuAsContextMenu = False
-    OnDownloadStarted = TMSFNCEdgeWebBrowser1DownloadStarted
-    OnDownloadStateChanged = TMSFNCEdgeWebBrowser1DownloadStateChanged
-    OnDownloadBytesReceivedChanged = TMSFNCEdgeWebBrowser1DownloadBytesReceivedChanged
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
   end
 end

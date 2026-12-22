@@ -1,15 +1,5 @@
-object Form3: TForm3
-  Left = 0
-  Top = 0
+inherited Form3: TForm3
   Caption = 'TMS FNC Core - Cloud Base'
-  ClientHeight = 600
-  ClientWidth = 900
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     0000010020000000000000100000640000006400000000000000000000000000
@@ -145,86 +135,32 @@ object Form3: TForm3
     0000000000000000000000000000000000000000000000000000000000000000
     0000000000000000000000000000000000000000000000000000000000000000
     000000000000000000000000000000000000000000000000000000000000}
-  OldCreateOrder = False
-  Position = poScreenCenter
-  OnCreate = FormCreate
   OnDestroy = FormDestroy
-  PixelsPerInch = 96
   TextHeight = 15
-  object DemoHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 900
-    Height = 72
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Left = 24
-      Top = 12
-      Width = 686
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'REST requests'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      Font.Style = []
-      ParentFont = False
-    end
-    object DemoDescription: TLabel
-      Left = 24
-      Top = 44
-      Width = 852
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Searches the TVmaze API with TTMSFNCCloudBase; select a show to download its poster'
-    end
-    object DemoThemeCombo: TComboBox
-      Left = 726
-      Top = 16
-      Width = 150
-      Height = 23
-      Style = csDropDownList
-      Anchors = [akTop, akRight]
-      ItemIndex = 0
-      TabOrder = 0
-      Text = 'Fluent Light'
-      OnChange = DemoThemeComboChange
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+  inherited DemoHeader: TPanel
+    inherited DemoTexts: TPanel
+      inherited DemoCrumb: TLabel
+        Caption = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Caption = 'REST requests'
+      end
+      inherited DemoDescription: TLabel
+        Caption = 'Searches the TVmaze API with TTMSFNCCloudBase; select a show to download its poster'
+      end
     end
   end
-  object SettingsPanel: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 260
-    Height = 504
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alLeft
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 1
+  inherited SettingsPanel: TPanel
+    Width = 288
     object SearchCaption: TLabel
       AlignWithMargins = True
       Left = 0
       Top = 0
       Width = 260
       Height = 20
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -242,9 +178,9 @@ object Form3: TForm3
       Top = 28
       Width = 260
       Height = 23
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       TabOrder = 0
@@ -256,9 +192,9 @@ object Form3: TForm3
       Top = 59
       Width = 260
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       Caption = 'Search shows'
@@ -272,9 +208,9 @@ object Form3: TForm3
       Top = 107
       Width = 260
       Height = 140
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 0
       Align = alTop
       Caption = 'TTMSFNCCloudBase sends the search to the TVmaze REST API and parses the JSON list of shows. Selecting a show sends a second GET request with the same component, this time for the poster image as a stream.'
@@ -282,39 +218,31 @@ object Form3: TForm3
       WordWrap = True
     end
   end
-  object ListBox1: TListBox
-    AlignWithMargins = True
-    Left = 300
-    Top = 72
-    Width = 300
-    Height = 504
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alClient
-    ItemHeight = 15
-    TabOrder = 2
-    OnClick = ListBox1Click
-  end
-  object Image1: TImage
-    AlignWithMargins = True
-    Left = 596
-    Top = 72
-    Width = 280
-    Height = 504
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 24
-    Align = alRight
-    Proportional = True
-    Stretch = True
-    Center = True
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
+  inherited DemoContent: TPanel
+    object ListBox1: TListBox
+      Left = 300
+      Top = 72
+      Width = 300
+      Height = 504
+      Align = alClient
+      ItemHeight = 15
+      TabOrder = 2
+      OnClick = ListBox1Click
+    end
+    object Image1: TImage
+      AlignWithMargins = True
+      Left = 596
+      Top = 72
+      Width = 280
+      Height = 504
+      Margins.Left = 16
+      Margins.Top = 0
+      Margins.Right = 0
+      Margins.Bottom = 0
+      Align = alRight
+      Proportional = True
+      Stretch = True
+      Center = True
+    end
   end
 end

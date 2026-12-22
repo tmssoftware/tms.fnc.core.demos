@@ -2,6 +2,7 @@ program NavigateWithData;
 
 uses
   Vcl.Forms,
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UNavigateWithData in 'UNavigateWithData.pas' {Form2};
 
 {$R *.res}

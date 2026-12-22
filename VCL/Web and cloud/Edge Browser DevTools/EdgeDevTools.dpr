@@ -2,6 +2,7 @@ program EdgeDevTools;
 
 uses
   Vcl.Forms,
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UDevTools in 'UDevTools.pas' {Form3};
 
 {$R *.res}

@@ -6,16 +6,11 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, VCL.TMSFNCTypes, VCL.TMSFNCUtils,
   VCL.TMSFNCGraphics, VCL.TMSFNCGraphicsTypes, VCL.TMSFNCCustomControl,
-  VCL.TMSFNCWebBrowser, VCL.TMSFNCEdgeWebBrowser, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTheme;
+  VCL.TMSFNCWebBrowser, VCL.TMSFNCEdgeWebBrowser, Vcl.StdCtrls, Vcl.ExtCtrls, VCL.TMSFNCTheme,
+  UDemoFrame;
 
 type
-  TForm2 = class(TForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TPanel;
-    DemoTitle: TLabel;
-    DemoDescription: TLabel;
-    DemoThemeCombo: TComboBox;
-    SettingsPanel: TPanel;
+  TForm2 = class(TDemoFrameForm)
     PrintCaption: TLabel;
     PDFCaption: TLabel;
     PDFHint: TLabel;
@@ -35,12 +30,10 @@ type
     procedure PrintToPDFBtnClick(Sender: TObject);
     procedure PrintBtnClick(Sender: TObject);
     procedure TMSFNCEdgeWebBrowser1Initialized(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure DemoThemeComboChange(Sender: TObject);
   private
     { Private declarations }
-    procedure ThemeChanged(Sender: TObject);
+  protected
+    procedure ThemeChanged(Sender: TObject); override;
   public
     { Public declarations }
   end;
@@ -94,48 +87,12 @@ begin
     URLEdit.Text := TMSFNCEdgeWebBrowser1.URL;
 end;
 
-procedure TForm2.FormCreate(Sender: TObject);
-begin
-  TTMSFNCTheme.AddChangeListener(ThemeChanged);
-  ThemeChanged(nil);
-end;
-
-procedure TForm2.FormDestroy(Sender: TObject);
-begin
-  TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
-end;
-
-{ Core has no FNC label: the native labels take the text colours of the theme in effect (without
-  a theme: the platform's). The theme manager colours the form; native buttons, edits, lists and
-  memos keep the platform look, which is readable on a light and on a dark form. The page in the
-  browser is not themed. }
+{ the frame colours its own texts and cards; the demo's texts take the text colours of the theme }
 procedure TForm2.ThemeChanged(Sender: TObject);
-var
-  t: TTMSFNCResolvedTheme;
-  txt, sec: TColor;
 begin
-  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
-  if Assigned(t) then
-  begin
-    txt := t[ttText];
-    sec := t[ttTextSecondary];
-  end
-  else
-  begin
-    txt := clWindowText;
-    sec := clGrayText;
-  end;
-  DemoTitle.Font.Color := txt;
-  PrintCaption.Font.Color := txt;
-  PDFCaption.Font.Color := txt;
-  DemoDescription.Font.Color := sec;
-  PDFHint.Font.Color := sec;
-end;
-
-procedure TForm2.DemoThemeComboChange(Sender: TObject);
-begin
-  if DemoThemeCombo.ItemIndex >= 0 then
-    ThemeManager.Theme := DemoThemeCombo.Items[DemoThemeCombo.ItemIndex];
+  inherited;
+  ColorTexts([PrintCaption, PDFCaption]);
+  ColorTexts([PDFHint], True);
 end;
 
 end.

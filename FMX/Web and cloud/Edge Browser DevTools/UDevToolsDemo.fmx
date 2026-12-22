@@ -1,72 +1,29 @@
-object DevToolsForm: TDevToolsForm
-  Left = 0
-  Top = 0
+inherited DevToolsForm: TDevToolsForm
   Caption = 'TMS FNC Core - Edge Web Browser DevTools'
   ClientHeight = 720
   ClientWidth = 1200
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
-  OnCreate = FormCreate
-  OnDestroy = FormDestroy
   DesignerMasterStyle = 0
-  object DemoHeader: TLayout
-    Align = Top
-    Size.Width = 1200.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Anchors = [akLeft, akTop, akRight]
-      StyledSettings = [Family]
-      Position.X = 24.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 986.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 20.000000000000000000
-      TextSettings.Font.StyleExt = {00060000000000000004000000}
-      Text = 'DevTools protocol'
-    end
-    object DemoDescription: TLabel
-      Anchors = [akLeft, akTop, akRight]
-      StyledSettings = [Family, Style]
-      Position.X = 24.000000000000000000
-      Position.Y = 44.000000000000000000
-      Size.Width = 1152.000000000000000000
-      Size.Height = 20.000000000000000000
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 13.000000000000000000
-      Text = 'Read the console log of the page, call Chrome DevTools protocol methods and subscribe to protocol events'
-    end
-    object DemoThemeCombo: TComboBox
-      Anchors = [akTop, akRight]
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
-      ItemIndex = 0
-      Position.X = 1026.000000000000000000
-      Position.Y = 10.000000000000000000
-      Size.Width = 150.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 2
-      OnChange = DemoThemeComboChange
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'DevTools protocol'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Read the console log of the page, call Chrome DevTools protocol methods and subscribe to protocol events'
+      end
     end
   end
-  object SettingsPanel: TLayout
-    Align = Left
-    Margins.Left = 24.000000000000000000
-    Margins.Bottom = 24.000000000000000000
-    Position.X = 24.000000000000000000
-    Position.Y = 112.000000000000000000
-    Size.Width = 360.000000000000000000
-    Size.Height = 584.000000000000000000
+  inherited SettingsPanel: TRectangle
+    Size.Width = 388.000000000000000000
     Size.PlatformDefault = False
-    TabOrder = 1
     object TabControl1: TTabControl
       Align = Client
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Size.Width = 360.000000000000000000
       Size.Height = 544.000000000000000000
       Size.PlatformDefault = False
@@ -301,7 +258,9 @@ object DevToolsForm: TDevToolsForm
     end
     object InfoBtn: TButton
       Align = Bottom
+      Margins.Left = 14.000000000000000000
       Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
       Position.Y = 552.000000000000000000
       Size.Width = 360.000000000000000000
       Size.Height = 32.000000000000000000
@@ -311,60 +270,52 @@ object DevToolsForm: TDevToolsForm
       OnClick = InfoBtnClick
     end
   end
-  object AddressBar: TLayout
-    Align = Top
-    Margins.Left = 24.000000000000000000
-    Margins.Right = 24.000000000000000000
-    Margins.Bottom = 8.000000000000000000
-    Position.X = 24.000000000000000000
-    Position.Y = 72.000000000000000000
-    Size.Width = 1152.000000000000000000
-    Size.Height = 32.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 2
-    object NavBtn: TButton
-      Align = Right
-      Margins.Left = 8.000000000000000000
-      Position.X = 1072.000000000000000000
-      Size.Width = 80.000000000000000000
+  inherited DemoContent: TLayout
+    object AddressBar: TLayout
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 1152.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      Default = True
-      TabOrder = 1
-      Text = 'Go'
-      OnClick = NavBtnClick
+      TabOrder = 2
+      object NavBtn: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 1072.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Default = True
+        TabOrder = 1
+        Text = 'Go'
+        OnClick = NavBtnClick
+      end
+      object NavEdit: TEdit
+        Align = Client
+        Size.Width = 1064.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Text = 'https://www.google.com'
+      end
     end
-    object NavEdit: TEdit
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
       Align = Client
-      Size.Width = 1064.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Width = 776.000000000000000000
+      Size.Height = 584.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 0
-      Touch.InteractiveGestures = [LongTap, DoubleTap]
-      Text = 'https://www.google.com'
+      TabOrder = 3
+      URL = 'https://www.google.com'
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+      OnDevToolsMethodCompleted = TMSFNCEdgeWebBrowser1DevToolsMethodCompleted
+      OnDevToolsSubscribedEvent = TMSFNCEdgeWebBrowser1DevToolsSubscribedEvent
+      OnGetConsoleMessage = TMSFNCEdgeWebBrowser1GetConsoleMessage
     end
-  end
-  object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
-    Align = Client
-    Margins.Left = 16.000000000000000000
-    Margins.Right = 24.000000000000000000
-    Margins.Bottom = 24.000000000000000000
-    Size.Width = 776.000000000000000000
-    Size.Height = 584.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 3
-    URL = 'https://www.google.com'
-    Settings.EnableContextMenu = True
-    Settings.EnableShowDebugConsole = True
-    Settings.EnableAcceleratorKeys = True
-    Settings.UsePopupMenuAsContextMenu = False
-    OnDevToolsMethodCompleted = TMSFNCEdgeWebBrowser1DevToolsMethodCompleted
-    OnDevToolsSubscribedEvent = TMSFNCEdgeWebBrowser1DevToolsSubscribedEvent
-    OnGetConsoleMessage = TMSFNCEdgeWebBrowser1GetConsoleMessage
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
   end
 end

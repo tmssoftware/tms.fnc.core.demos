@@ -1,15 +1,5 @@
-object Form2: TForm2
-  Left = 0
-  Top = 0
+inherited Form2: TForm2
   Caption = 'TMS FNC Core - Edge Web Browser Navigate with POST'
-  ClientHeight = 640
-  ClientWidth = 1100
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     0000010020000000000000100000640000006400000000000000000000000000
@@ -145,85 +135,32 @@ object Form2: TForm2
     0000000000000000000000000000000000000000000000000000000000000000
     0000000000000000000000000000000000000000000000000000000000000000
     000000000000000000000000000000000000000000000000000000000000}
-  Position = poScreenCenter
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
-  PixelsPerInch = 96
   TextHeight = 15
-  object DemoHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 1100
-    Height = 72
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Left = 24
-      Top = 12
-      Width = 886
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Navigate with POST data'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      Font.Style = []
-      ParentFont = False
-    end
-    object DemoDescription: TLabel
-      Left = 24
-      Top = 44
-      Width = 1052
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Send a POST request with your own headers and body, and show the response in the browser'
-    end
-    object DemoThemeCombo: TComboBox
-      Left = 926
-      Top = 16
-      Width = 150
-      Height = 23
-      Style = csDropDownList
-      Anchors = [akTop, akRight]
-      ItemIndex = 0
-      TabOrder = 0
-      Text = 'Fluent Light'
-      OnChange = DemoThemeComboChange
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+  inherited DemoHeader: TPanel
+    inherited DemoTexts: TPanel
+      inherited DemoCrumb: TLabel
+        Caption = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Caption = 'Navigate with POST data'
+      end
+      inherited DemoDescription: TLabel
+        Caption = 'Send a POST request with your own headers and body, and show the response in the browser'
+      end
     end
   end
-  object SettingsPanel: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 320
-    Height = 544
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alLeft
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 1
+  inherited SettingsPanel: TPanel
+    Width = 348
     object RequestCaption: TLabel
       AlignWithMargins = True
       Left = 0
       Top = 0
       Width = 320
       Height = 20
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -241,9 +178,9 @@ object Form2: TForm2
       Top = 28
       Width = 320
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 4
       Align = alTop
       AutoSize = False
@@ -256,9 +193,9 @@ object Form2: TForm2
       Top = 52
       Width = 320
       Height = 23
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       TabOrder = 0
@@ -270,9 +207,9 @@ object Form2: TForm2
       Top = 91
       Width = 320
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 4
       Align = alTop
       AutoSize = False
@@ -284,9 +221,9 @@ object Form2: TForm2
       Top = 115
       Width = 320
       Height = 110
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       DefaultColWidth = 150
@@ -303,9 +240,9 @@ object Form2: TForm2
       Top = 241
       Width = 320
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 4
       Align = alTop
       AutoSize = False
@@ -318,9 +255,9 @@ object Form2: TForm2
       Top = 265
       Width = 320
       Height = 160
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       TabOrder = 2
@@ -333,9 +270,9 @@ object Form2: TForm2
       Top = 441
       Width = 320
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       Caption = 'Navigate with POST'
@@ -344,28 +281,20 @@ object Form2: TForm2
       OnClick = NavigateBtnClick
     end
   end
-  object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
-    AlignWithMargins = True
-    Left = 360
-    Top = 72
-    Width = 716
-    Height = 544
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 24
-    Align = alClient
-    TabOrder = 2
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    Settings.EnableContextMenu = True
-    Settings.EnableShowDebugConsole = True
-    Settings.EnableAcceleratorKeys = True
-    Settings.UsePopupMenuAsContextMenu = False
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
+  inherited DemoContent: TPanel
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+      Left = 360
+      Top = 72
+      Width = 716
+      Height = 544
+      Align = alClient
+      TabOrder = 2
+      ParentDoubleBuffered = False
+      DoubleBuffered = True
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+    end
   end
 end

@@ -8,16 +8,11 @@ uses
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
   FMX.TMSFNCCustomControl, FMX.TMSFNCWebBrowser, FMX.TMSFNCEdgeWebBrowser,
   System.Rtti, FMX.Grid.Style, FMX.StdCtrls, FMX.Grid, FMX.ScrollBox, FMX.Edit,
-  FMX.Controls.Presentation, FMX.DateTimeCtrls, FMX.Layouts, FMX.ListBox, FMX.TMSFNCTheme;
+  FMX.Controls.Presentation, FMX.DateTimeCtrls, FMX.Layouts, FMX.ListBox, FMX.TMSFNCTheme,
+  UDemoFrame;
 
 type
-  TForm2 = class(TForm)
-    ThemeManager: TTMSFNCThemeManager;
-    DemoHeader: TLayout;
-    DemoTitle: TLabel;
-    DemoDescription: TLabel;
-    DemoThemeCombo: TComboBox;
-    SettingsPanel: TLayout;
+  TForm2 = class(TDemoFrameForm)
     CookieCaption: TLabel;
     NameRow: TLayout;
     DomainRow: TLayout;
@@ -66,11 +61,10 @@ type
     procedure CookieGridSelectCell(Sender: TObject; const ACol, ARow: Integer;
       var CanSelect: Boolean);
     procedure TMSFNCEdgeWebBrowser1Initialized(Sender: TObject);
-    procedure FormDestroy(Sender: TObject);
-    procedure DemoThemeComboChange(Sender: TObject);
   private
     { Private declarations }
-    procedure ThemeChanged(Sender: TObject);
+  protected
+    procedure ThemeChanged(Sender: TObject); override;
   public
     { Public declarations }
     CookieList: array of TTMSFNCWebBrowserCookie;
@@ -155,8 +149,6 @@ end;
 //Other functions
 procedure TForm2.FormCreate(Sender: TObject);
 begin
-  TTMSFNCTheme.AddChangeListener(ThemeChanged);
-  ThemeChanged(nil);
   ExpirationDate.Date := Now + 1;
   ExpirationTime.Time := Now.GetTime;
 end;
@@ -204,47 +196,12 @@ begin
   TMSFNCEdgeWebBrowser1.GetCookies;
 end;
 
-procedure TForm2.FormDestroy(Sender: TObject);
-begin
-  TTMSFNCTheme.RemoveChangeListener(ThemeChanged);
-end;
-
-{ Core has no FNC label: the native labels take the text colours of the theme in effect (without
-  a theme: the platform's). The theme manager colours the form; native buttons, edits, lists and
-  memos keep the platform look, which is readable on a light and on a dark form. The page in the
-  browser is not themed. }
+{ the frame colours its own texts and cards; the demo's texts take the text colours of the theme }
 procedure TForm2.ThemeChanged(Sender: TObject);
-var
-  t: TTMSFNCResolvedTheme;
-  txt, sec: TAlphaColor;
 begin
-  t := TTMSFNCTheme.Resolve(TTMSFNCTheme.Current);
-  if Assigned(t) then
-  begin
-    txt := t[ttText];
-    sec := t[ttTextSecondary];
-  end
-  else
-  begin
-    txt := TAlphaColorRec.Black;
-    sec := $FF5B6470;
-  end;
-  DemoTitle.FontColor := txt;
-  CookieCaption.FontColor := txt;
-  NameLbl.FontColor := txt;
-  DomainLbl.FontColor := txt;
-  PathLbl.FontColor := txt;
-  Label1.FontColor := txt;
-  Label2.FontColor := txt;
-  Label3.FontColor := txt;
-  DemoDescription.FontColor := sec;
-  CookiesHint.FontColor := sec;
-end;
-
-procedure TForm2.DemoThemeComboChange(Sender: TObject);
-begin
-  if DemoThemeCombo.ItemIndex >= 0 then
-    ThemeManager.Theme := DemoThemeCombo.Items[DemoThemeCombo.ItemIndex];
+  inherited;
+  ColorTexts([CookieCaption, NameLbl, DomainLbl, PathLbl, Label1, Label2, Label3]);
+  ColorTexts([CookiesHint], True);
 end;
 
 end.

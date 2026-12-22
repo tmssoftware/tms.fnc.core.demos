@@ -1,15 +1,7 @@
-object Form2: TForm2
-  Left = 0
-  Top = 0
+inherited Form2: TForm2
   Caption = 'TMS FNC Core - Edge Web Browser Cookies'
   ClientHeight = 720
   ClientWidth = 1200
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     0000010020000000000000100000640000006400000000000000000000000000
@@ -145,85 +137,32 @@ object Form2: TForm2
     0000000000000000000000000000000000000000000000000000000000000000
     0000000000000000000000000000000000000000000000000000000000000000
     000000000000000000000000000000000000000000000000000000000000}
-  Position = poScreenCenter
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
-  PixelsPerInch = 96
   TextHeight = 15
-  object DemoHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 1200
-    Height = 72
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Left = 24
-      Top = 12
-      Width = 986
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Cookies'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      Font.Style = []
-      ParentFont = False
-    end
-    object DemoDescription: TLabel
-      Left = 24
-      Top = 44
-      Width = 1152
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Browse to a site, then read, add, update and delete the cookies of the browser'
-    end
-    object DemoThemeCombo: TComboBox
-      Left = 1026
-      Top = 16
-      Width = 150
-      Height = 23
-      Style = csDropDownList
-      Anchors = [akTop, akRight]
-      ItemIndex = 0
-      TabOrder = 0
-      Text = 'Fluent Light'
-      OnChange = DemoThemeComboChange
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+  inherited DemoHeader: TPanel
+    inherited DemoTexts: TPanel
+      inherited DemoCrumb: TLabel
+        Caption = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Caption = 'Cookies'
+      end
+      inherited DemoDescription: TLabel
+        Caption = 'Browse to a site, then read, add, update and delete the cookies of the browser'
+      end
     end
   end
-  object SettingsPanel: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 112
-    Width = 300
-    Height = 584
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alLeft
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 1
+  inherited SettingsPanel: TPanel
+    Width = 328
     object CookieCaption: TLabel
       AlignWithMargins = True
       Left = 0
       Top = 0
       Width = 300
       Height = 20
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -241,9 +180,9 @@ object Form2: TForm2
       Top = 28
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -280,9 +219,9 @@ object Form2: TForm2
       Top = 68
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -319,9 +258,9 @@ object Form2: TForm2
       Top = 108
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -358,9 +297,9 @@ object Form2: TForm2
       Top = 148
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -397,9 +336,9 @@ object Form2: TForm2
       Top = 188
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       BevelOuter = bvNone
@@ -439,9 +378,9 @@ object Form2: TForm2
       Top = 228
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       Caption = 'Add or update cookie'
@@ -454,9 +393,9 @@ object Form2: TForm2
       Top = 268
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 24
       Align = alTop
       Caption = 'Delete cookie'
@@ -469,9 +408,9 @@ object Form2: TForm2
       Top = 324
       Width = 300
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -489,9 +428,9 @@ object Form2: TForm2
       Top = 352
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       Caption = 'Refresh the cookie list'
@@ -504,9 +443,9 @@ object Form2: TForm2
       Top = 392
       Width = 300
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       Caption = 'Delete all cookies'
@@ -519,9 +458,9 @@ object Form2: TForm2
       Top = 440
       Width = 300
       Height = 40
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -529,111 +468,103 @@ object Form2: TForm2
       WordWrap = True
     end
   end
-  object AddressBar: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 1152
-    Height = 32
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 8
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 2
-    object NavigateBtn: TButton
+  inherited DemoContent: TPanel
+    object AddressBar: TPanel
       AlignWithMargins = True
-      Left = 1072
-      Top = 0
-      Width = 80
+      Left = 24
+      Top = 72
+      Width = 1152
       Height = 32
-      Margins.Left = 8
+      Margins.Left = 0
       Margins.Top = 0
       Margins.Right = 0
-      Margins.Bottom = 0
-      Align = alRight
-      Caption = 'Go'
-      Default = True
-      TabOrder = 1
-      OnClick = NavigateBtnClick
+      Margins.Bottom = 8
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      ShowCaption = False
+      TabOrder = 2
+      object NavigateBtn: TButton
+        AlignWithMargins = True
+        Left = 1072
+        Top = 0
+        Width = 80
+        Height = 32
+        Margins.Left = 8
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alRight
+        Caption = 'Go'
+        Default = True
+        TabOrder = 1
+        OnClick = NavigateBtnClick
+      end
+      object URLEdit: TEdit
+        AlignWithMargins = True
+        Left = 0
+        Top = 4
+        Width = 1064
+        Height = 23
+        Margins.Left = 0
+        Margins.Top = 4
+        Margins.Right = 0
+        Margins.Bottom = 4
+        Align = alClient
+        TabOrder = 0
+        Text = 'https://www.google.com'
+      end
     end
-    object URLEdit: TEdit
-      AlignWithMargins = True
-      Left = 0
-      Top = 4
-      Width = 1064
-      Height = 23
-      Margins.Left = 0
-      Margins.Top = 4
-      Margins.Right = 0
-      Margins.Bottom = 4
+    object ContentPanel: TPanel
+      Left = 340
+      Top = 112
+      Width = 836
+      Height = 584
       Align = alClient
-      TabOrder = 0
-      Text = 'https://www.google.com'
+      BevelOuter = bvNone
+      ParentColor = True
+      ShowCaption = False
+      TabOrder = 3
+      object CookieGrid: TStringGrid
+        Left = 0
+        Top = 384
+        Width = 836
+        Height = 200
+        Align = alBottom
+        DefaultColWidth = 160
+        DefaultRowHeight = 24
+        TabOrder = 1
+        FixedCols = 0
+        RowCount = 8
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect, goFixedRowDefAlign]
+        OnSelectCell = CookieGridSelectCell
+      end
+      object Splitter1: TSplitter
+        Left = 0
+        Top = 376
+        Width = 836
+        Height = 8
+        Cursor = crVSplit
+        Align = alBottom
+      end
+      object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+        Left = 0
+        Top = 0
+        Width = 836
+        Height = 376
+        Align = alClient
+        TabOrder = 0
+        ParentDoubleBuffered = False
+        DoubleBuffered = True
+        OnInitialized = TMSFNCEdgeWebBrowser1Initialized
+        URL = 'https://www.google.com'
+        OnNavigateComplete = TMSFNCEdgeWebBrowser1NavigateComplete
+        Settings.EnableContextMenu = True
+        Settings.EnableShowDebugConsole = True
+        Settings.EnableAcceleratorKeys = True
+        Settings.UsePopupMenuAsContextMenu = False
+        OnGetCookies = TMSFNCEdgeWebBrowser1GetCookies
+      end
     end
-  end
-  object ContentPanel: TPanel
-    AlignWithMargins = True
-    Left = 340
-    Top = 112
-    Width = 836
-    Height = 584
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 24
-    Align = alClient
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 3
-    object CookieGrid: TStringGrid
-      Left = 0
-      Top = 384
-      Width = 836
-      Height = 200
-      Align = alBottom
-      DefaultColWidth = 160
-      DefaultRowHeight = 24
-      TabOrder = 1
-      FixedCols = 0
-      RowCount = 8
-      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect, goFixedRowDefAlign]
-      OnSelectCell = CookieGridSelectCell
-    end
-    object Splitter1: TSplitter
-      Left = 0
-      Top = 376
-      Width = 836
-      Height = 8
-      Cursor = crVSplit
-      Align = alBottom
-    end
-    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
-      Left = 0
-      Top = 0
-      Width = 836
-      Height = 376
-      Align = alClient
-      TabOrder = 0
-      ParentDoubleBuffered = False
-      DoubleBuffered = True
-      OnInitialized = TMSFNCEdgeWebBrowser1Initialized
-      URL = 'https://www.google.com'
-      OnNavigateComplete = TMSFNCEdgeWebBrowser1NavigateComplete
-      Settings.EnableContextMenu = True
-      Settings.EnableShowDebugConsole = True
-      Settings.EnableAcceleratorKeys = True
-      Settings.UsePopupMenuAsContextMenu = False
-      OnGetCookies = TMSFNCEdgeWebBrowser1GetCookies
-    end
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
   end
 end

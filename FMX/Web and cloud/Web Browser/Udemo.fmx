@@ -1,73 +1,31 @@
-object Form3: TForm3
-  Left = 0
-  Top = 0
+inherited Form3: TForm3
   Caption = 'TMS FNC Core - Web Browser'
   ClientHeight = 720
   ClientWidth = 1200
-  Position = ScreenCenter
-  FormFactor.Width = 320
-  FormFactor.Height = 480
-  FormFactor.Devices = [Desktop]
   OnCreate = FormCreate
-  OnDestroy = FormDestroy
   DesignerMasterStyle = 0
-  object DemoHeader: TLayout
-    Align = Top
-    Size.Width = 1200.000000000000000000
-    Size.Height = 72.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Anchors = [akLeft, akTop, akRight]
-      StyledSettings = [Family]
-      Position.X = 24.000000000000000000
-      Position.Y = 12.000000000000000000
-      Size.Width = 986.000000000000000000
-      Size.Height = 30.000000000000000000
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 20.000000000000000000
-      TextSettings.Font.StyleExt = {00060000000000000004000000}
-      Text = 'Web browser'
-    end
-    object DemoDescription: TLabel
-      Anchors = [akLeft, akTop, akRight]
-      StyledSettings = [Family, Style]
-      Position.X = 24.000000000000000000
-      Position.Y = 44.000000000000000000
-      Size.Width = 1152.000000000000000000
-      Size.Height = 20.000000000000000000
-      Size.PlatformDefault = False
-      TextSettings.Font.Size = 13.000000000000000000
-      Text = 'Browse with back, forward and reload, follow the history, or talk to a page through a JavaScript bridge'
-    end
-    object DemoThemeCombo: TComboBox
-      Anchors = [akTop, akRight]
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
-      ItemIndex = 0
-      Position.X = 1026.000000000000000000
-      Position.Y = 10.000000000000000000
-      Size.Width = 150.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 2
-      OnChange = DemoThemeComboChange
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Web browser'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Browse with back, forward and reload, follow the history, or talk to a page through a JavaScript bridge'
+      end
     end
   end
-  object SettingsPanel: TLayout
-    Align = Left
-    Margins.Left = 24.000000000000000000
-    Margins.Bottom = 24.000000000000000000
-    Position.X = 24.000000000000000000
-    Position.Y = 72.000000000000000000
-    Size.Width = 260.000000000000000000
-    Size.Height = 624.000000000000000000
+  inherited SettingsPanel: TRectangle
+    Size.Width = 288.000000000000000000
     Size.PlatformDefault = False
-    TabOrder = 1
     object SidePanelCaption: TLabel
       Align = Top
       StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Margins.Bottom = 8.000000000000000000
       Size.Width = 260.000000000000000000
       Size.Height = 24.000000000000000000
@@ -78,6 +36,8 @@ object Form3: TForm3
     end
     object Button1: TButton
       Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Margins.Bottom = 8.000000000000000000
       Position.Y = 32.000000000000000000
       Size.Width = 260.000000000000000000
@@ -90,6 +50,8 @@ object Form3: TForm3
     end
     object Button2: TButton
       Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Margins.Bottom = 16.000000000000000000
       Position.Y = 72.000000000000000000
       Size.Width = 260.000000000000000000
@@ -101,6 +63,8 @@ object Form3: TForm3
     end
     object ListBox1: TListBox
       Align = Client
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Size.Width = 260.000000000000000000
       Size.Height = 504.000000000000000000
       Size.PlatformDefault = False
@@ -113,6 +77,8 @@ object Form3: TForm3
     end
     object Panel1: TLayout
       Align = Client
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
       Size.Width = 260.000000000000000000
       Size.Height = 504.000000000000000000
       Size.PlatformDefault = False
@@ -185,93 +151,90 @@ object Form3: TForm3
       end
     end
   end
-  object AddressBar: TLayout
-    Align = Top
-    Margins.Left = 24.000000000000000000
-    Margins.Right = 24.000000000000000000
-    Margins.Bottom = 8.000000000000000000
-    Position.X = 24.000000000000000000
-    Position.Y = 72.000000000000000000
-    Size.Width = 876.000000000000000000
-    Size.Height = 32.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 2
-    object iBack: TImage
-      Align = Left
-      Margins.Right = 8.000000000000000000
-      Size.Width = 24.000000000000000000
+  inherited DemoContent: TLayout
+    object AddressBar: TLayout
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 876.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      MultiResBitmap = <
-        item
-        end>
-      Cursor = crHandPoint
-      Enabled = False
-      OnClick = iBackClick
+      TabOrder = 2
+      object iBack: TImage
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        MultiResBitmap = <
+          item
+          end>
+        Cursor = crHandPoint
+        Enabled = False
+        OnClick = iBackClick
+      end
+      object iForward: TImage
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 32.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        MultiResBitmap = <
+          item
+          end>
+        Cursor = crHandPoint
+        Enabled = False
+        OnClick = iForwardClick
+      end
+      object iReload: TImage
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 64.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        MultiResBitmap = <
+          item
+          end>
+        Cursor = crHandPoint
+        Enabled = False
+        OnClick = iReloadClick
+      end
+      object iGo: TImage
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 852.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        MultiResBitmap = <
+          item
+          end>
+        Cursor = crHandPoint
+        Enabled = False
+        OnClick = iGoClick
+      end
+      object Edit1: TEdit
+        Align = Client
+        Size.Width = 724.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        OnKeyUp = Edit1KeyUp
+      end
     end
-    object iForward: TImage
-      Align = Left
-      Margins.Right = 8.000000000000000000
-      Position.X = 32.000000000000000000
-      Size.Width = 24.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      MultiResBitmap = <
-        item
-        end>
-      Cursor = crHandPoint
-      Enabled = False
-      OnClick = iForwardClick
-    end
-    object iReload: TImage
-      Align = Left
-      Margins.Right = 8.000000000000000000
-      Position.X = 64.000000000000000000
-      Size.Width = 24.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      MultiResBitmap = <
-        item
-        end>
-      Cursor = crHandPoint
-      Enabled = False
-      OnClick = iReloadClick
-    end
-    object iGo: TImage
-      Align = Right
-      Margins.Left = 8.000000000000000000
-      Position.X = 852.000000000000000000
-      Size.Width = 24.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      MultiResBitmap = <
-        item
-        end>
-      Cursor = crHandPoint
-      Enabled = False
-      OnClick = iGoClick
-    end
-    object Edit1: TEdit
+    object TMSFNCWebBrowser1: TTMSFNCWebBrowser
       Align = Client
-      Size.Width = 724.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Width = 876.000000000000000000
+      Size.Height = 576.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 0
-      Touch.InteractiveGestures = [LongTap, DoubleTap]
-      OnKeyUp = Edit1KeyUp
+      TabOrder = 3
+      URL = 'https://www.tmssoftware.com/'
+      OnNavigateComplete = TMSFNCWebBrowser1NavigateComplete
     end
-  end
-  object TMSFNCWebBrowser1: TTMSFNCWebBrowser
-    Align = Client
-    Margins.Left = 16.000000000000000000
-    Margins.Right = 24.000000000000000000
-    Margins.Bottom = 24.000000000000000000
-    Size.Width = 876.000000000000000000
-    Size.Height = 576.000000000000000000
-    Size.PlatformDefault = False
-    TabOrder = 3
-    URL = 'https://www.tmssoftware.com/'
-    OnNavigateComplete = TMSFNCWebBrowser1NavigateComplete
   end
   object TMSFNCBitmapContainer1: TTMSFNCBitmapContainer
     Size.Width = 39.000000000000000000
@@ -385,10 +348,5 @@ object Form3: TForm3
         Name = 'reload'
         Tag = 0
       end>
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
   end
 end

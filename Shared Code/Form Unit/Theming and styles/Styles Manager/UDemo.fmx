@@ -69,7 +69,7 @@
       TextSettings.Font.Size = 12.000000000000000000
       TextSettings.VertAlign = Leading
       TextSettings.WordWrap = True
-      Text = 'A theme name in Style gives the form its own theme over the application theme: the header still changes the theme behind it. A style file (Office 2019 Black) sets the colours of the controls it knows and of the form, as the developer''s values that stay under every theme until the demo restarts. ThemeFromStyleText reads the same file into a theme.'
+      Text = 'A theme name in Style gives the form its own theme over the application theme: the header still changes the theme behind it. A style file (Office 2019 Black) sets the colours of the controls it knows (the form keeps its theme: Options.AdaptFormColor is off), as the developer''s values that stay under every theme until the demo restarts. ThemeFromStyleText reads the same file into a theme.'
     end
     object FrameworkCaption: TLabel
       Align = Top

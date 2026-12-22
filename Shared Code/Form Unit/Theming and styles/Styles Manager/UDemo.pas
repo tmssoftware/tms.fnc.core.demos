@@ -81,6 +81,8 @@ const
 procedure TForm1.FormCreate(Sender: TObject);
 begin
   FStyles := TTMSFNCStylesManager.Create(Self);
+  { the form keeps the colour of its theme, so the header stays readable on it }
+  FStyles.Options.AdaptFormColor := False;
 end;
 
 procedure TForm1.ApplySource;

@@ -1,15 +1,5 @@
-object Form2: TForm2
-  Left = 0
-  Top = 0
+inherited Form2: TForm2
   Caption = 'TMS FNC Core - Edge Web Browser Printing'
-  ClientHeight = 640
-  ClientWidth = 1100
-  Color = clBtnFace
-  Font.Charset = DEFAULT_CHARSET
-  Font.Color = clWindowText
-  Font.Height = -12
-  Font.Name = 'Segoe UI'
-  Font.Style = []
   Icon.Data = {
     0000010001002020000001002000A81000001600000028000000200000004000
     0000010020000000000000100000640000006400000000000000000000000000
@@ -145,85 +135,31 @@ object Form2: TForm2
     0000000000000000000000000000000000000000000000000000000000000000
     0000000000000000000000000000000000000000000000000000000000000000
     000000000000000000000000000000000000000000000000000000000000}
-  Position = poScreenCenter
-  OnCreate = FormCreate
-  OnDestroy = FormDestroy
-  PixelsPerInch = 96
   TextHeight = 15
-  object DemoHeader: TPanel
-    Left = 0
-    Top = 0
-    Width = 1100
-    Height = 72
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 0
-    object DemoTitle: TLabel
-      Left = 24
-      Top = 12
-      Width = 886
-      Height = 30
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Printing and PDF'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -20
-      Font.Name = 'Segoe UI Semibold'
-      Font.Style = []
-      ParentFont = False
-    end
-    object DemoDescription: TLabel
-      Left = 24
-      Top = 44
-      Width = 1052
-      Height = 20
-      Anchors = [akLeft, akTop, akRight]
-      AutoSize = False
-      Caption = 'Print the page with or without the print dialog, or save it as a PDF file or a PDF stream'
-    end
-    object DemoThemeCombo: TComboBox
-      Left = 926
-      Top = 16
-      Width = 150
-      Height = 23
-      Style = csDropDownList
-      Anchors = [akTop, akRight]
-      ItemIndex = 0
-      TabOrder = 0
-      Text = 'Fluent Light'
-      OnChange = DemoThemeComboChange
-      Items.Strings = (
-        'Fluent Light'
-        'Fluent Dark')
+  inherited DemoHeader: TPanel
+    inherited DemoTexts: TPanel
+      inherited DemoCrumb: TLabel
+        Caption = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Caption = 'Printing and PDF'
+      end
+      inherited DemoDescription: TLabel
+        Caption = 'Print the page with or without the print dialog, or save it as a PDF file or a PDF stream'
+      end
     end
   end
-  object SettingsPanel: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 260
-    Height = 544
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 0
-    Margins.Bottom = 24
-    Align = alLeft
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 1
+  inherited SettingsPanel: TPanel
+    Width = 288
     object PrintCaption: TLabel
       AlignWithMargins = True
       Left = 0
       Top = 0
       Width = 260
       Height = 20
-      Margins.Left = 0
-      Margins.Top = 0
-      Margins.Right = 0
+      Margins.Left = 14
+      Margins.Top = 14
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -241,9 +177,9 @@ object Form2: TForm2
       Top = 28
       Width = 260
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       Caption = 'Print with the print dialog'
@@ -256,9 +192,9 @@ object Form2: TForm2
       Top = 68
       Width = 260
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 24
       Align = alTop
       Caption = 'Print landscape, no dialog'
@@ -271,9 +207,9 @@ object Form2: TForm2
       Top = 124
       Width = 260
       Height = 20
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -291,9 +227,9 @@ object Form2: TForm2
       Top = 152
       Width = 260
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       Caption = 'Save as PDF file'
@@ -306,9 +242,9 @@ object Form2: TForm2
       Top = 192
       Width = 260
       Height = 32
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 16
       Align = alTop
       Caption = 'Save as PDF stream'
@@ -321,9 +257,9 @@ object Form2: TForm2
       Top = 240
       Width = 260
       Height = 64
-      Margins.Left = 0
+      Margins.Left = 14
       Margins.Top = 0
-      Margins.Right = 0
+      Margins.Right = 14
       Margins.Bottom = 8
       Align = alTop
       AutoSize = False
@@ -331,77 +267,69 @@ object Form2: TForm2
       WordWrap = True
     end
   end
-  object AddressBar: TPanel
-    AlignWithMargins = True
-    Left = 24
-    Top = 72
-    Width = 776
-    Height = 32
-    Margins.Left = 24
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 8
-    Align = alTop
-    BevelOuter = bvNone
-    ParentColor = True
-    ShowCaption = False
-    TabOrder = 2
-    object NavigateBtn: TButton
+  inherited DemoContent: TPanel
+    object AddressBar: TPanel
       AlignWithMargins = True
-      Left = 696
-      Top = 0
-      Width = 80
+      Left = 24
+      Top = 72
+      Width = 776
       Height = 32
-      Margins.Left = 8
+      Margins.Left = 0
       Margins.Top = 0
       Margins.Right = 0
-      Margins.Bottom = 0
-      Align = alRight
-      Caption = 'Go'
-      Default = True
-      TabOrder = 1
-      OnClick = NavigateBtnClick
+      Margins.Bottom = 8
+      Align = alTop
+      BevelOuter = bvNone
+      ParentColor = True
+      ShowCaption = False
+      TabOrder = 2
+      object NavigateBtn: TButton
+        AlignWithMargins = True
+        Left = 696
+        Top = 0
+        Width = 80
+        Height = 32
+        Margins.Left = 8
+        Margins.Top = 0
+        Margins.Right = 0
+        Margins.Bottom = 0
+        Align = alRight
+        Caption = 'Go'
+        Default = True
+        TabOrder = 1
+        OnClick = NavigateBtnClick
+      end
+      object URLEdit: TEdit
+        AlignWithMargins = True
+        Left = 0
+        Top = 4
+        Width = 688
+        Height = 23
+        Margins.Left = 0
+        Margins.Top = 4
+        Margins.Right = 0
+        Margins.Bottom = 4
+        Align = alClient
+        TabOrder = 0
+        Text = 'https://www.tmssoftware.com'
+      end
     end
-    object URLEdit: TEdit
-      AlignWithMargins = True
-      Left = 0
-      Top = 4
-      Width = 688
-      Height = 23
-      Margins.Left = 0
-      Margins.Top = 4
-      Margins.Right = 0
-      Margins.Bottom = 4
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+      Left = 300
+      Top = 112
+      Width = 776
+      Height = 504
       Align = alClient
-      TabOrder = 0
-      Text = 'https://www.tmssoftware.com'
+      TabOrder = 3
+      ParentDoubleBuffered = False
+      DoubleBuffered = True
+      OnInitialized = TMSFNCEdgeWebBrowser1Initialized
+      URL = 'https://www.tmssoftware.com'
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+      OnGetPrintPDFStream = TMSFNCEdgeWebBrowser1GetPrintPDFStream
     end
-  end
-  object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
-    AlignWithMargins = True
-    Left = 300
-    Top = 112
-    Width = 776
-    Height = 504
-    Margins.Left = 16
-    Margins.Top = 0
-    Margins.Right = 24
-    Margins.Bottom = 24
-    Align = alClient
-    TabOrder = 3
-    ParentDoubleBuffered = False
-    DoubleBuffered = True
-    OnInitialized = TMSFNCEdgeWebBrowser1Initialized
-    URL = 'https://www.tmssoftware.com'
-    Settings.EnableContextMenu = True
-    Settings.EnableShowDebugConsole = True
-    Settings.EnableAcceleratorKeys = True
-    Settings.UsePopupMenuAsContextMenu = False
-    OnGetPrintPDFStream = TMSFNCEdgeWebBrowser1GetPrintPDFStream
-  end
-  object ThemeManager: TTMSFNCThemeManager
-    Theme = 'Fluent Light'
-    Left = 8
-    Top = 8
   end
 end

@@ -2,6 +2,7 @@ program EdgeDownloadManager;
 
 uses
   Vcl.Forms,
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UDownloadManagerDemo in 'UDownloadManagerDemo.pas' {Form3};
 
 {$R *.res}

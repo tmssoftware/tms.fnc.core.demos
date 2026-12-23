@@ -2,6 +2,7 @@ program EdgeBrowserCookies;
 
 uses
   Vcl.Forms,
+  UDemoFrame in '..\..\..\Shared Code\Business Logic\Demo Frame\UDemoFrame.pas' {DemoFrameForm},
   UEdgeBrowserCookies in 'UEdgeBrowserCookies.pas' {Form2};
 
 {$R *.res}

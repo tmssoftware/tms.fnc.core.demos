@@ -70,7 +70,7 @@
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
-      Caption = 'A theme name in Style gives the form its own theme over the application theme: the header still changes the theme behind it. A style file (Office 2019 Black) sets the colours of the controls it knows and of the form, as the developer''s values that stay under every theme until the demo restarts. ThemeFromStyleText reads the same file into a theme.'
+      Caption = 'A theme name in Style gives the form its own theme over the application theme: the header still changes the theme behind it. A style file (Office 2019 Black) sets the colours of the controls it knows (the form keeps its theme: Options.AdaptFormColor is off), as the developer''s values that stay under every theme until the demo restarts. ThemeFromStyleText reads the same file into a theme.'
       Font.Height = -12
       Font.Name = 'Segoe UI'
       ParentFont = False

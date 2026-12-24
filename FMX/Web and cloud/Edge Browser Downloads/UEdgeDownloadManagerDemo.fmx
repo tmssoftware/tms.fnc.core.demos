@@ -1,0 +1,192 @@
+inherited Form3: TForm3
+  Caption = 'TMS FNC Core - Edge Web Browser Downloads'
+  ClientHeight = 720
+  ClientWidth = 1200
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Download manager'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Start a download in the page, then follow its progress and pause, resume or cancel it'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 328.000000000000000000
+    Size.PlatformDefault = False
+    object DownloadCaption: TLabel
+      Align = Top
+      Position.Y = 0.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      Text = 'Download'
+    end
+    object SilentCheck: TCheckBox
+      Align = Top
+      Position.Y = 32.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, Size, Style]
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      TabOrder = 0
+      Text = 'Silent download, without the download bar'
+    end
+    object Label1: TLabel
+      Align = Top
+      Position.Y = 64.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, Size, Style]
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Text = 'Custom destination folder'
+    end
+    object DestEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 24.000000000000000000
+      Position.Y = 88.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+    end
+    object DownloadsCaption: TLabel
+      Align = Top
+      Position.Y = 144.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      Text = 'Downloads'
+    end
+    object DownloadButtons: TLayout
+      Align = Bottom
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.Y = 552.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      object PauseBtn: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Size.Width = 94.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Pause'
+        OnClick = PauseBtnClick
+      end
+      object ResumeBtn: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 102.000000000000000000
+        Size.Width = 94.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Resume'
+        OnClick = ResumeBtnClick
+      end
+      object CancelBtn: TButton
+        Align = Client
+        Size.Width = 96.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        Text = 'Cancel'
+        OnClick = CancelBtnClick
+      end
+    end
+    object DownloadList: TListBox
+      Align = Client
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 300.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      DisableFocusEffect = True
+      DefaultItemStyles.ItemStyle = ''
+      DefaultItemStyles.GroupHeaderStyle = ''
+      DefaultItemStyles.GroupFooterStyle = ''
+      OnItemClick = DownloadListItemClick
+    end
+  end
+  inherited DemoContent: TLayout
+    object AddressBar: TLayout
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 1152.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object NavBtn: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 1072.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Default = True
+        TabOrder = 1
+        Text = 'Go'
+        OnClick = NavBtnClick
+      end
+      object NavEdit: TEdit
+        Align = Client
+        Size.Width = 1064.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Text = 'https://sample-videos.com/download-sample-zip.php'
+      end
+    end
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+      Align = Client
+      Size.Width = 836.000000000000000000
+      Size.Height = 584.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+      OnDownloadStarted = TMSFNCEdgeWebBrowser1DownloadStarted
+      OnDownloadStateChanged = TMSFNCEdgeWebBrowser1DownloadStateChanged
+      OnDownloadBytesReceivedChanged = TMSFNCEdgeWebBrowser1DownloadBytesReceivedChanged
+    end
+  end
+end

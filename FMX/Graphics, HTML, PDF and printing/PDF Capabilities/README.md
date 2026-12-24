@@ -1,0 +1,26 @@
+# TMS FNC Core - PDF Capabilities
+
+[Core demos](../../../README.md) / [Graphics, HTML, PDF and printing](../../../README.md#graphics-html-pdf-and-printing) / PDF Capabilities
+
+Generate, inspect, edit, reorganize, extract and merge PDF documents with TTMSFNCPDFLib.
+
+## Controls
+
+`TTMSFNCThemeManager`
+
+## Same family: Graphics, HTML, PDF and printing
+
+- HotSpotImage (UI Pack demos)
+- [HTML Engine](../HTML%20Engine/README.md)
+- HTML in the UI (UI Pack demos)
+- PDF BMI Calculator (UI Pack demos)
+- [PDF Form Fields](../PDF%20Form%20Fields/README.md)
+- [PDF Library](../PDF%20Library/README.md)
+- [PDF Manipulation](../PDF%20Manipulation/README.md)
+- [PDF Watermark](../PDF%20Watermark/README.md)
+- [Printer](../Printer/README.md)
+- Printing (UI Pack demos)
+- SVG Images (UI Pack demos)
+- [SVG VirtualImageList](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md)
+
+Frameworks: FMX, VCL

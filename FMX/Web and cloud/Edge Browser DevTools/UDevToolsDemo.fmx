@@ -1,0 +1,321 @@
+inherited DevToolsForm: TDevToolsForm
+  Caption = 'TMS FNC Core - Edge Web Browser DevTools'
+  ClientHeight = 720
+  ClientWidth = 1200
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'DevTools protocol'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Read the console log of the page, call Chrome DevTools protocol methods and subscribe to protocol events'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 388.000000000000000000
+    Size.PlatformDefault = False
+    object TabControl1: TTabControl
+      Align = Client
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 544.000000000000000000
+      Size.PlatformDefault = False
+      TabIndex = 0
+      TabOrder = 0
+      TabPosition = PlatformDefault
+      object TabItem1: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = True
+        Size.Width = 90.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 0
+        Text = 'Console log'
+        ExplicitSize.cx = 90.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object Label5: TLabel
+          Align = Top
+          Margins.Bottom = 4.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Text = 'Console messages of the page'
+        end
+        object ClrLogBtn: TButton
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          Text = 'Clear the log'
+          OnClick = ClrLogBtnClick
+        end
+        object LoggingMemo: TMemo
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 400.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+        end
+      end
+      object TabItem2: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = False
+        Size.Width = 70.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 1
+        Text = 'Methods'
+        ExplicitSize.cx = 70.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object Label2: TLabel
+          Align = Top
+          Margins.Bottom = 4.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Text = 'Method name'
+        end
+        object MethodEdit: TEdit
+          Align = Top
+          Margins.Bottom = 8.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          TabOrder = 0
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Text = 'Browser.getVersion'
+        end
+        object Label3: TLabel
+          Align = Top
+          Margins.Bottom = 4.000000000000000000
+          Position.Y = 76.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Text = 'JSON parameters'
+        end
+        object MethodParamMemo: TMemo
+          Align = Top
+          Margins.Bottom = 8.000000000000000000
+          Position.Y = 104.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 80.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          TabOrder = 1
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+        end
+        object ExeMethodBtn: TButton
+          Align = Top
+          Margins.Bottom = 16.000000000000000000
+          Position.Y = 192.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          TabOrder = 2
+          Text = 'Call the method'
+          OnClick = ExeMethodBtnClick
+        end
+        object Label1: TLabel
+          Align = Top
+          Margins.Bottom = 4.000000000000000000
+          Position.Y = 240.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Text = 'JSON response'
+        end
+        object MethodResponseMemo: TMemo
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 200.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+        end
+      end
+      object TabItem3: TTabItem
+        CustomIcon = <
+          item
+          end>
+        IsSelected = False
+        Size.Width = 60.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        StyleLookup = ''
+        TabOrder = 2
+        Text = 'Events'
+        ExplicitSize.cx = 60.000000000000000000
+        ExplicitSize.cy = 26.000000000000000000
+        object Label4: TLabel
+          Align = Top
+          Margins.Bottom = 4.000000000000000000
+          Position.Y = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 24.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Text = 'Event name'
+        end
+        object SubscribeEdit: TEdit
+          Align = Top
+          Margins.Bottom = 8.000000000000000000
+          Position.Y = 36.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          TabOrder = 0
+          Touch.InteractiveGestures = [LongTap, DoubleTap]
+          Text = 'Network.dataReceived'
+        end
+        object SubscribeBtn: TButton
+          Align = Top
+          Margins.Bottom = 16.000000000000000000
+          Position.Y = 76.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          TabOrder = 1
+          Text = 'Subscribe to the event'
+          OnClick = SubscribeBtnClick
+        end
+        object ClrEventBtn: TButton
+          Align = Bottom
+          Margins.Left = 8.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Margins.Bottom = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Clear the events'
+          OnClick = ClrEventBtnClick
+        end
+        object EventMemo: TMemo
+          Align = Client
+          Margins.Left = 8.000000000000000000
+          Margins.Right = 8.000000000000000000
+          Size.Width = 344.000000000000000000
+          Size.Height = 300.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+        end
+      end
+    end
+    object InfoBtn: TButton
+      Align = Bottom
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.Y = 552.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Open the DevTools protocol reference'
+      OnClick = InfoBtnClick
+    end
+  end
+  inherited DemoContent: TLayout
+    object AddressBar: TLayout
+      Align = Top
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 24.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 1152.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      object NavBtn: TButton
+        Align = Right
+        Margins.Left = 8.000000000000000000
+        Position.X = 1072.000000000000000000
+        Size.Width = 80.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        Default = True
+        TabOrder = 1
+        Text = 'Go'
+        OnClick = NavBtnClick
+      end
+      object NavEdit: TEdit
+        Align = Client
+        Size.Width = 1064.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Touch.InteractiveGestures = [LongTap, DoubleTap]
+        Text = 'https://www.google.com'
+      end
+    end
+    object TMSFNCEdgeWebBrowser1: TTMSFNCEdgeWebBrowser
+      Align = Client
+      Size.Width = 776.000000000000000000
+      Size.Height = 584.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      URL = 'https://www.google.com'
+      Settings.EnableContextMenu = True
+      Settings.EnableShowDebugConsole = True
+      Settings.EnableAcceleratorKeys = True
+      Settings.UsePopupMenuAsContextMenu = False
+      OnDevToolsMethodCompleted = TMSFNCEdgeWebBrowser1DevToolsMethodCompleted
+      OnDevToolsSubscribedEvent = TMSFNCEdgeWebBrowser1DevToolsSubscribedEvent
+      OnGetConsoleMessage = TMSFNCEdgeWebBrowser1GetConsoleMessage
+    end
+  end
+end

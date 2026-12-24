@@ -1,0 +1,339 @@
+﻿inherited Form1: TForm1
+  Caption = 'TMS FNC Core - Styles Manager'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Theming and styles'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Styles Manager'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'A theme name in Style, a legacy style file, a theme made from it and AdaptToStyle'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 300.000000000000000000
+    Size.PlatformDefault = False
+    object SourceCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 14.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Where the look comes from'
+    end
+    object SourceCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'The application theme'
+        'Style = a theme name'
+        'StyleResource = a style file'
+        'A theme made from the style file')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 44.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = SourceComboChange
+    end
+    object SourceNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 170.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'A theme name in Style gives the form its own theme over the application theme: the header still changes the theme behind it. A style file (Office 2019 Black) sets the colours of the controls it knows (the form keeps its theme: Options.AdaptFormColor is off), as the developer''s values that stay under every theme until the demo restarts. ThemeFromStyleText reads the same file into a theme.'
+    end
+    object FrameworkCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Framework style'
+    end
+    object AdaptCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Scroll bars: their own look'
+        'Scroll bars: AdaptToStyle')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 300.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = AdaptComboChange
+    end
+    object AdaptNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 340.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 54.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'AdaptToStyle reads the fill, stroke and font colours of the active FMX or VCL style instead of the control''s own appearance.'
+    end
+  end
+  inherited DemoContent: TLayout
+    object VertScrollBar: TTMSFNCScrollBar
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Margins.Bottom = 18.000000000000000000
+      Position.X = 786.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 18.000000000000000000
+      Size.Height = 598.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Kind = sbkVertical
+      Max = 100.000000000000000000
+      PageSize = 25.000000000000000000
+      Value = 20.000000000000000000
+    end
+    object HorzScrollBar: TTMSFNCScrollBar
+      Align = Bottom
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 598.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Kind = sbkHorizontal
+      Max = 100.000000000000000000
+      PageSize = 25.000000000000000000
+      Value = 60.000000000000000000
+    end
+    object CardRow: TLayout
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 778.000000000000000000
+      Size.Height = 168.000000000000000000
+      Size.PlatformDefault = False
+      object Card1: TRectangle
+        Align = Left
+        Fill.Color = claWhite
+        Stroke.Color = xFFE0E0E0
+        Margins.Right = 16.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 168.000000000000000000
+        Size.PlatformDefault = False
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object Card1Title: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 14.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 14.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Surface'
+        end
+        object Card1Text: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 14.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 110.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          Text = 'Cards and texts of this demo take the surface, border and text colours of the theme in effect.'
+        end
+      end
+      object Card2: TRectangle
+        Align = Left
+        Fill.Color = claWhite
+        Stroke.Color = xFFE0E0E0
+        Margins.Right = 16.000000000000000000
+        Position.X = 256.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 168.000000000000000000
+        Size.PlatformDefault = False
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object Card2Title: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 14.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 14.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Border'
+        end
+        object Card2Text: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 14.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 110.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          Text = 'A style file knows the released FNC controls, such as the scroll bars, and the form: a theme colours everything.'
+        end
+      end
+      object Card3: TRectangle
+        Align = Left
+        Fill.Color = claWhite
+        Stroke.Color = xFFE0E0E0
+        Margins.Right = 16.000000000000000000
+        Position.X = 512.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 168.000000000000000000
+        Size.PlatformDefault = False
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object Card3Title: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 14.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 14.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Text'
+        end
+        object Card3Text: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Margins.Left = 16.000000000000000000
+          Margins.Top = 8.000000000000000000
+          Margins.Right = 16.000000000000000000
+          Margins.Bottom = 14.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 44.000000000000000000
+          Size.Width = 208.000000000000000000
+          Size.Height = 110.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.VertAlign = Leading
+          TextSettings.WordWrap = True
+          Text = 'While Style names a theme, switch the theme in the header: the form keeps its own theme, the application theme changes behind it.'
+        end
+      end
+    end
+    object StateCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 24.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 192.000000000000000000
+      Size.Width = 778.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'In effect'
+    end
+    object StateText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 8.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 222.000000000000000000
+      Size.Width = 778.000000000000000000
+      Size.Height = 80.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = ' '
+    end
+  end
+end

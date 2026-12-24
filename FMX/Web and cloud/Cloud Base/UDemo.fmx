@@ -1,0 +1,109 @@
+inherited Form3: TForm3
+  Caption = 'TMS FNC Core - Cloud Base'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Web and cloud'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'REST requests'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Searches the TVmaze API with TTMSFNCCloudBase; select a show to download its poster'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 288.000000000000000000
+    Size.PlatformDefault = False
+    object SearchCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      Text = 'Search'
+    end
+    object Edit1: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      TabOrder = 1
+      Text = 'CSI'
+    end
+    object Button1: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Default = True
+      Text = 'Search shows'
+      TabOrder = 2
+      OnClick = Button1Click
+    end
+    object Label1: TLabel
+      Align = Top
+      StyledSettings = [Family, Style]
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.Y = 124.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 160.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.WordWrap = True
+      TextSettings.VertAlign = Leading
+      Text = 'TTMSFNCCloudBase sends the search to the TVmaze REST API and parses the JSON list of shows. Selecting a show sends a second GET request with the same component, this time for the poster image as a stream.'
+      TabOrder = 6
+    end
+  end
+  inherited DemoContent: TLayout
+    object ListBox1: TListBox
+      Align = Client
+      Position.X = 300.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 300.000000000000000000
+      Size.Height = 504.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      CanFocus = False
+      DisableFocusEffect = True
+      DefaultItemStyles.ItemStyle = ''
+      DefaultItemStyles.GroupHeaderStyle = ''
+      DefaultItemStyles.GroupFooterStyle = ''
+      OnItemClick = ListBox1ItemClick
+    end
+    object Image1: TImage
+      Align = Right
+      Margins.Left = 16.000000000000000000
+      Position.X = 596.000000000000000000
+      Position.Y = 72.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 504.000000000000000000
+      Size.PlatformDefault = False
+      WrapMode = Fit
+      MultiResBitmap = <
+        item
+        end>
+    end
+  end
+end

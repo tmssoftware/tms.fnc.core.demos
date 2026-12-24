@@ -1,0 +1,380 @@
+﻿inherited Form1: TForm1
+  Caption = 'TMS FNC Core - Theme Your Own Control'
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Theming and styles'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Theme Your Own Control'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'A custom control that follows the theme: bindings, shape, text roles, status colours and theme icons'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    Size.Width = 300.000000000000000000
+    Size.PlatformDefault = False
+    object RoleCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Text role of the cards'
+    end
+    object RoleCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Primary'
+        'Secondary'
+        'Tertiary'
+        'Accent')
+      ItemIndex = 1
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      OnChange = SettingChange
+    end
+    object IconCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Icon state'
+    end
+    object IconCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Normal'
+        'Hover'
+        'Selected'
+        'Disabled')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      OnChange = SettingChange
+    end
+    object ThemeCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Theme'
+    end
+    object ThirdCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Third card: themed'
+        'Third card: as dropped')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      OnChange = SettingChange
+    end
+    object ScrollCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Scroll bar: themed'
+        'Scroll bar: classic')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      OnChange = SettingChange
+    end
+    object KeepFillButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Keep my fill on the first card'
+      OnClick = KeepFillButtonClick
+    end
+    object ThemeNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'As dropped: ThemingEnabled = False. KeepValues: the developer''s fill stays under every theme.'
+    end
+    object HintCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Hint and popup'
+    end
+    object HintButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      Text = 'Show a hint at the first card'
+      OnClick = HintButtonClick
+    end
+    object PopupButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 11
+      Text = 'Open a popup'
+      OnClick = PopupButtonClick
+    end
+    object HintNote: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 272.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'The hint window and the popup frame take the colours of the theme.'
+    end
+  end
+  inherited DemoContent: TLayout
+    object CardRow: TLayout
+      Align = Top
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 190.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object ScrollCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 24.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 214.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Scroll bar'
+    end
+    object ScrollBar: TTMSFNCScrollBar
+      Align = Top
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Kind = sbkHorizontal
+      Max = 100.000000000000000000
+      PageSize = 20.000000000000000000
+      Value = 30.000000000000000000
+      OnValueChanged = ScrollBarValueChanged
+    end
+    object ScrollText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 270.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = 'Under a theme the scroll bar takes the Modern look: a slim thumb on the surface, chevrons on hover; without a theme the classic one.'
+    end
+    object TokensCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 24.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 764.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'What the control gets from the theme'
+    end
+    object TokensText: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 16.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 364.000000000000000000
+      Size.Width = 748.000000000000000000
+      Size.Height = 100.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Leading
+      TextSettings.WordWrap = True
+      Text = ' '
+    end
+    object PopupContent: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 490.000000000000000000
+      Size.Width = 280.000000000000000000
+      Size.Height = 112.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object PopupTitle: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 12.000000000000000000
+        Size.Width = 248.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Themed popup'
+      end
+      object PopupText: TLabel
+        Align = Client
+        StyledSettings = [Family]
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 16.000000000000000000
+        Position.Y = 42.000000000000000000
+        Size.Width = 248.000000000000000000
+        Size.Height = 58.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 12.000000000000000000
+        TextSettings.VertAlign = Leading
+        TextSettings.WordWrap = True
+        Text = 'Any control can be the content; the frame, its shadow and the rounded corners follow the theme.'
+      end
+    end
+  end
+  object Popup: TTMSFNCPopup
+    ContentControl = PopupContent
+    Placement = ppBottom
+    Left = 40
+    Top = 600
+  end
+end

@@ -20,7 +20,7 @@ Themes, brands, materials, styles and your own control under a theme.
 
 Data-aware forms, navigators, data links and filter rules.
 
-- [Data Binding](FMX/Data%20binding%20and%20forms/Data%20Binding/README.md) - FMX, VCL, WEB, LCL
+- [Data Binding](FMX/Data%20binding%20and%20forms/Data%20Binding/README.md) - FMX, VCL, WEB
 - [DataLink CSV and JSON](FMX/Data%20binding%20and%20forms/DataLink%20CSV%20and%20JSON/README.md) - FMX, VCL
 - DataNavigator (UI Pack demos)
 - [DataSet Custom DataLink](FMX/Data%20binding%20and%20forms/DataSet%20Custom%20DataLink/README.md) - FMX, VCL
@@ -67,10 +67,10 @@ HTML engine, SVG, images, PDF library and printing.
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Capabilities/README.md) - FMX, VCL
 - [PDF Form Fields](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md) - FMX, VCL
-- [PDF Library](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md) - FMX, VCL, LCL
+- [PDF Library](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md) - FMX, VCL
 - [PDF Manipulation](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Manipulation/README.md) - FMX, VCL
 - [PDF Watermark](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md) - FMX, VCL
-- [Printer](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printer/README.md) - FMX, VCL, WEB, LCL
+- [Printer](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printer/README.md) - FMX, VCL, WEB
 - Printing (UI Pack demos)
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md) - VCL
@@ -89,11 +89,11 @@ Also listed here: Ask the Grid (UI Pack demos) (DataGrid)
 
 Browsers and REST requests (Core).
 
-- [Cloud Base](FMX/Web%20and%20cloud/Cloud%20Base/README.md) - FMX, VCL, WEB, LCL
+- [Cloud Base](FMX/Web%20and%20cloud/Cloud%20Base/README.md) - FMX, VCL, WEB
 - [Edge Browser Context Menu](FMX/Web%20and%20cloud/Edge%20Browser%20Context%20Menu/README.md) - FMX, VCL
 - [Edge Browser Cookies](FMX/Web%20and%20cloud/Edge%20Browser%20Cookies/README.md) - FMX, VCL
 - [Edge Browser DevTools](FMX/Web%20and%20cloud/Edge%20Browser%20DevTools/README.md) - FMX, VCL
 - [Edge Browser Downloads](FMX/Web%20and%20cloud/Edge%20Browser%20Downloads/README.md) - FMX, VCL
 - [Edge Browser Navigate with Data](FMX/Web%20and%20cloud/Edge%20Browser%20Navigate%20with%20Data/README.md) - FMX, VCL
 - [Edge Browser Print and PDF](FMX/Web%20and%20cloud/Edge%20Browser%20Print%20and%20PDF/README.md) - FMX, VCL
-- [Web Browser](FMX/Web%20and%20cloud/Web%20Browser/README.md) - FMX, VCL, LCL
+- [Web Browser](FMX/Web%20and%20cloud/Web%20Browser/README.md) - FMX, VCL

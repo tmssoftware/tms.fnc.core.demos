@@ -23,4 +23,4 @@ Prints a page with text, an ellipse and a bitmap through TTMSFNCPrinter.
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](../SVG%20VirtualImageList/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

@@ -18,4 +18,4 @@ Searches the TVmaze API with TTMSFNCCloudBase; select a show to download its pos
 - [Edge Browser Print and PDF](../Edge%20Browser%20Print%20and%20PDF/README.md)
 - [Web Browser](../Web%20Browser/README.md)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

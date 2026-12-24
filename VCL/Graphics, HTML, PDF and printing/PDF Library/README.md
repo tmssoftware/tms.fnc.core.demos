@@ -23,4 +23,4 @@ Generates a PDF document with text, HTML formatted text, images and shapes.
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](../SVG%20VirtualImageList/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

@@ -25,4 +25,4 @@ TTMSFNCDataBinder connecting a ClientDataSet (biolife) to a list box, string gri
 - Input Forms (UI Pack demos) (Input and editing)
 - TreeView Database Adapter (UI Pack demos) (Lists, trees and boards)
 
-Frameworks: FMX, VCL, WEB, LCL
+Frameworks: FMX, VCL, WEB

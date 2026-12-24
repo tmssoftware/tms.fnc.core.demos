@@ -18,4 +18,4 @@ Browse with back, forward and reload, follow the history, or talk to a page thro
 - [Edge Browser Navigate with Data](../Edge%20Browser%20Navigate%20with%20Data/README.md)
 - [Edge Browser Print and PDF](../Edge%20Browser%20Print%20and%20PDF/README.md)
 
-Frameworks: FMX, VCL, LCL
+Frameworks: FMX, VCL

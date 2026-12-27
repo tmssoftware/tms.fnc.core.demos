@@ -233,6 +233,75 @@ object DemoFrameForm: TDemoFrameForm
     Margins.Right = 12
     Margins.Bottom = 12
     ShowCaption = False
+    object CodeCard: TPanel
+      Left = 0
+      Top = 488
+      Width = 804
+      Height = 128
+      Align = alBottom
+      AlignWithMargins = True
+      Margins.Left = 0
+      Margins.Top = 12
+      Margins.Right = 0
+      Margins.Bottom = 0
+      ShowCaption = False
+      Color = clWhite
+      Visible = False
+      object CodeCaption: TLabel
+        Left = 12
+        Top = 8
+        Width = 780
+        Height = 20
+        Align = alTop
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 8
+        Margins.Right = 12
+        Margins.Bottom = 0
+        AutoSize = False
+        Caption = 'The code'
+        Font.Height = -13
+        Font.Name = 'Segoe UI Semibold'
+        ParentFont = False
+        Transparent = True
+        Layout = tlCenter
+        EllipsisPosition = epEndEllipsis
+      end
+      object CodeBox: TPanel
+        Left = 12
+        Top = 32
+        Width = 780
+        Height = 84
+        Align = alClient
+        AlignWithMargins = True
+        Margins.Left = 12
+        Margins.Top = 4
+        Margins.Right = 12
+        Margins.Bottom = 12
+        ShowCaption = False
+        Color = clWhite
+        object CodeText: TLabel
+          Left = 12
+          Top = 6
+          Width = 756
+          Height = 72
+          Align = alClient
+          AlignWithMargins = True
+          Margins.Left = 12
+          Margins.Top = 6
+          Margins.Right = 12
+          Margins.Bottom = 6
+          AutoSize = False
+          Caption = ''
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          ParentFont = False
+          Transparent = True
+          Layout = tlCenter
+          ShowAccelChar = False
+        end
+      end
+    end
   end
   object AboutPane: TPanel
     Left = 748

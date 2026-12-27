@@ -4,8 +4,10 @@
 
   A demo form inherits TDemoFrameForm (File > New > Inheritable Items, or "inherited Form1: TForm1" in its form
   file) and sets in the designer: the Caption ("TMS FNC Core - <name>"), the texts of DemoCrumb ("Core / <family>"),
-  DemoTitle and DemoDescription, its settings in SettingsPanel and its subject in DemoContent. Code calls
-  ShowLastAction for the line at the bottom of the settings. The frame gives the rest: the theme family and the
+  DemoTitle and DemoDescription, its settings in SettingsPanel, its subject in DemoContent and in CodeText the two or
+  three lines of code that matter, as they stand in a unit (lines apart with #13#10, at most 100 characters each): they
+  show in the card "The code" (CodeCard) under the subject; without them there is no card. Code calls ShowLastAction for
+  the line at the bottom of the settings. The frame gives the rest: the theme family and the
   Light / Dark / Auto mode, "About this demo" with the README of the demo and its family, and the text colours of
   the theme. Core has no FNC label, button or combo box: the frame is made of native controls, the same parts and
   sizes as the UI Pack frame. VCL and WEB share the form file (the WEB classes TPanel, TLabel, TButton and TComboBox
@@ -69,6 +71,10 @@ type
     LastActionCaption: TDemoLabel;
     LastActionText: TDemoLabel;
     DemoContent: TDemoBox;
+    CodeCard: TDemoCard;
+    CodeCaption: TDemoLabel;
+    CodeBox: TDemoCard;
+    CodeText: TDemoLabel;
     AboutPane: TDemoCard;
     AboutHeader: TDemoBox;
     AboutCloseButton: TDemoButton;
@@ -89,6 +95,7 @@ type
     procedure ReadmeLoaded(const AText: string);
     function ReadmeText(const AText: string): string;
     procedure ShowAbout(AShow: Boolean);
+    procedure ShowCode;
     procedure ShowThemeChoice;
     {$IFDEF FMX}
     procedure ShowThemeFamilyWindow;
@@ -127,10 +134,12 @@ procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TCo
 
 implementation
 
-{$IFNDEF WEBLIB}
 uses
-  System.IOUtils, {$IFDEF FMX}FMX.TMSFNCUtils{$ELSE}VCL.TMSFNCUtils{$ENDIF};
-{$ENDIF}
+  {$IFDEF WEBLIB}
+  WEBLib.TMSFNCLooks;
+  {$ELSE}
+  System.IOUtils, {$IFDEF FMX}FMX.TMSFNCUtils, FMX.TMSFNCLooks{$ELSE}VCL.TMSFNCUtils, VCL.TMSFNCLooks{$ENDIF};
+  {$ENDIF}
 
 {$IFDEF FMX}
 {$R *.fmx}
@@ -294,6 +303,7 @@ begin
     {$IFNDEF FMX}
     SetPanelLook;
     {$ENDIF}
+    ShowCode;
     TTMSFNCTheme.AddChangeListener({$IFDEF WEBLIB}@{$ENDIF}ThemeChanged);
     FListening := True;
   end;
@@ -354,6 +364,25 @@ begin
   {$ENDIF}
 end;
 
+{ the card "The code" with the lines of CodeText, under everything else in DemoContent }
+procedure TDemoFrameForm.ShowCode;
+begin
+  if CodeText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} = '' then
+    Exit;
+  {$IFDEF FMX}
+  CodeText.TextSettings.Font.Family := TTMSFNCThemeDefaults.CodeFontFamily;
+  CodeCard.Position.Y := DemoContent.Height;
+  {$ELSE}
+  {$IFDEF WEBLIB}
+  { a page shows a run of spaces as one: the indent of a line keeps its width }
+  CodeText.Caption := StringReplace(CodeText.Caption, ' ', #160, [rfReplaceAll]);
+  {$ENDIF}
+  CodeText.Font.Name := TTMSFNCThemeDefaults.CodeFontFamily;
+  CodeCard.Top := DemoContent.Height;
+  {$ENDIF}
+  CodeCard.Visible := True;
+end;
+
 { the theme in effect: the text colours of the native labels, the cards and the theme choice }
 procedure TDemoFrameForm.ThemeChanged(Sender: TObject);
 var
@@ -369,11 +398,15 @@ begin
     SetTextColor(LastActionCaption, txt);
     SetTextColor(AboutTitle, txt);
     SetTextColor(AboutText, txt);
+    SetTextColor(CodeCaption, txt);
+    SetTextColor(CodeText, txt);
     SetTextColor(DemoCrumb, sec);
     SetTextColor(DemoDescription, sec);
     SetTextColor(LastActionText, sec);
     SetCardColor(SettingsPanel, t[ttSurface], t[ttBorder]);
     SetCardColor(AboutPane, t[ttSurface], t[ttBorder]);
+    SetCardColor(CodeCard, t[ttSurface], t[ttBorder]);
+    SetCardColor(CodeBox, t[ttSurfaceAlt], t[ttDivider]);
     SetCardColor(LastActionLine, t[ttDivider], t[ttDivider]);
     {$IFDEF WEBLIB}
     ColorNativeControls(txt);

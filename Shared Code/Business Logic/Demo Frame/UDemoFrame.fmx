@@ -203,6 +203,71 @@ object DemoFrameForm: TDemoFrameForm
     Size.Width = 804.000000000000000000
     Size.Height = 616.000000000000000000
     Size.PlatformDefault = False
+    object CodeCard: TRectangle
+      Align = Bottom
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 488.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 128.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      Visible = False
+      object CodeCaption: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 8.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 8.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'The code'
+      end
+      object CodeBox: TRectangle
+        Align = Client
+        Fill.Color = claWhite
+        Stroke.Color = xFFE0E0E0
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Margins.Bottom = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 32.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 84.000000000000000000
+        Size.PlatformDefault = False
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        object CodeText: TLabel
+          Align = Client
+          StyledSettings = []
+          Margins.Left = 12.000000000000000000
+          Margins.Top = 6.000000000000000000
+          Margins.Right = 12.000000000000000000
+          Margins.Bottom = 6.000000000000000000
+          Position.X = 12.000000000000000000
+          Position.Y = 6.000000000000000000
+          Size.Width = 756.000000000000000000
+          Size.Height = 72.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          Text = ''
+        end
+      end
+    end
   end
   object AboutPane: TRectangle
     Anchors = [akTop, akRight, akBottom]

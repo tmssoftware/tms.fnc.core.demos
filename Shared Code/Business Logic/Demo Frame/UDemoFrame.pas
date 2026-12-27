@@ -216,6 +216,10 @@ begin
   {$IFDEF FMX}
   ALabel.TextSettings.FontColor := AColor;
   {$ELSE}
+  { a VCL project with a style keeps the colour of the theme }
+  {$IFDEF VCL}
+  ALabel.StyleElements := ALabel.StyleElements - [seFont];
+  {$ENDIF}
   ALabel.Font.Color := AColor;
   {$ENDIF}
 end;
@@ -326,6 +330,7 @@ begin
       p.BorderStyle := bsNone;
       p.Color := clNone;
       {$ELSE}
+      p.StyleElements := [];
       p.BevelOuter := bvNone;
       p.ParentBackground := False;
       p.ParentColor := True;

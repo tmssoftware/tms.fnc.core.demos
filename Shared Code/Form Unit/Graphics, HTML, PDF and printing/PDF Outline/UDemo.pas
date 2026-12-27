@@ -5,7 +5,10 @@
   Makes a small handbook as a PDF with bookmarks (TTMSFNCPDFLib.AddOutline) and shows it in a TTMSFNCWebBrowser. The
   bookmarks are a tree: a sub-title is added with the index of its chapter. A bookmark jumps to a page, or with /XYZ to
   the place of the title on it. PageMode asks the PDF reader to open with the bookmarks shown; the viewer of the browser
-  has a button for them. Every setting makes the file again, in the temp folder. }
+  has a button for them. Every setting makes the file again, in the temp folder.
+
+  The standard controls follow the theme: FMX does so by itself, VCL with VCL.TMSFNCThemeStyles and a VCL style in the
+  project options (Application > Appearance). }
 
 interface
 
@@ -13,12 +16,14 @@ uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, System.Types, Vcl.Controls, Vcl.Forms, Vcl.StdCtrls, Vcl.ExtCtrls,
   VCL.TMSFNCTypes, VCL.TMSFNCCustomControl, VCL.TMSFNCWebBrowser, VCL.TMSFNCPDFLib,
+  VCL.TMSFNCThemeStyles, VCL.TMSFNCEditorButton,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Classes, System.Types, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls, FMX.Objects,
   FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
   FMX.TMSFNCTypes, FMX.TMSFNCCustomControl, FMX.TMSFNCWebBrowser, FMX.TMSFNCPDFLib,
+  FMX.TMSFNCEditorButton,
   {$ENDIF}
   UDemoFrame;
 
@@ -36,13 +41,14 @@ type
     OutlineRow: TDemoBox;
     OutlineCheck: TCheckBox;
     OutlineLabel: TDemoLabel;
-    CreateButton: TDemoButton;
-    ReaderButton: TDemoButton;
+    CreateBox: TDemoBox;
+    ReaderBox: TDemoBox;
     ViewerCard: TDemoCard;
     ViewerHeader: TDemoBox;
     ViewerNote: TDemoLabel;
     FileCaption: TDemoLabel;
     Browser: TTMSFNCWebBrowser;
+    procedure FormCreate(Sender: TObject);
     procedure BrowserInitialized(Sender: TObject);
     procedure BookmarkListClick(Sender: TObject);
     procedure SettingChange(Sender: TObject);
@@ -50,6 +56,8 @@ type
     procedure CreateClick(Sender: TObject);
     procedure ReaderClick(Sender: TObject);
   private
+    FCreateButton: TTMSFNCEditorButton;
+    FReaderButton: TTMSFNCEditorButton;
     FSection: Integer;
     FVersion: Integer;
     FUpdating: Boolean;
@@ -74,14 +82,14 @@ implementation
 
 uses
   {$IFDEF FMX}
-  FMX.TMSFNCUtils;
+  FMX.TMSFNCUtils, FMX.TMSFNCEditorsTools;
   {$ELSE}
-  VCL.TMSFNCUtils;
+  VCL.TMSFNCUtils, VCL.TMSFNCEditorsTools;
   {$ENDIF}
 
 type
   { a title of the handbook: Page from 0, Top in points from the top of the page, Chapter the index of the title it
-    belongs to (-1 for a chapter) }
+    belongs to (-1 for a chapter); on another page than its chapter the title of the chapter stands above it }
   TSection = record
     Title: string;
     Page: Integer;
@@ -100,7 +108,8 @@ const
       Body: 'Every machine has one operator a day. The operator checks it, uses it and leaves it clean.'),
     (Title: '2.1 Maintenance'; Page: 2; Top: PageMargin; Chapter: 1;
       Body: 'Clean the filter every week. Check the belt every month and write down the hours.<br><br>' +
-        '<table border="1" cellpadding="4" cellspacing="0" width="100%" style="border-collapse:collapse">' +
+        '<style>td, th { border: 0.5px solid #D5D9DF; padding: 6px; text-align: left } th { background: #F6F7F9 }</style>' +
+        '<table width="100%" style="border-collapse: collapse">' +
         '<tr><th>Part</th><th>Every</th><th>Who</th></tr>' +
         '<tr><td>Filter</td><td>Week</td><td>Operator</td></tr><tr><td>Belt</td><td>Month</td><td>Mechanic</td></tr>' +
         '<tr><td>Motor</td><td>Year</td><td>Supplier</td></tr></table>'),
@@ -123,12 +132,46 @@ begin
   Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
 end;
 
+{ a section on the page: its title, under the title of its chapter when that is on another page, and its text }
+function SectionHTML(const ASection: TSection): string;
+const
+  ChapterTitle = '<font size="20"><b>%s</b></font><br><br>';
+  SubTitle = '<font size="15"><b>%s</b></font><br><br>';
+begin
+  if ASection.Chapter < 0 then
+    Result := Format(ChapterTitle, [ASection.Title])
+  else
+  begin
+    Result := Format(SubTitle, [ASection.Title]);
+    if Sections[ASection.Chapter].Page <> ASection.Page then
+      Result := Format(ChapterTitle, [Sections[ASection.Chapter].Title]) + Result;
+  end;
+  Result := Result + '<font size="12">' + ASection.Body + '</font>';
+end;
+
 { the text of a section in the list: a sub-title is indented }
 function BookmarkText(ASection: Integer): string;
 begin
   Result := Format('%s, page %d', [Sections[ASection].Title, Sections[ASection].Page + 1]);
   if Sections[ASection].Chapter >= 0 then
     Result := '    ' + Result;
+end;
+
+{ the buttons of Core: the main one has the accent colour of the theme, which a standard button does not have }
+function AddButton(AParent: TDemoBox; const AText: string; AClick: TNotifyEvent): TTMSFNCEditorButton;
+begin
+  Result := TTMSFNCEditorButton.Create(AParent);
+  Result.Parent := AParent;
+  Result.Align := {$IFDEF FMX}TAlignLayout.Client{$ELSE}alClient{$ENDIF};
+  Result.Text := AText;
+  Result.TabStop := True;
+  Result.OnClick := AClick;
+end;
+
+procedure TForm1.FormCreate(Sender: TObject);
+begin
+  FCreateButton := AddButton(CreateBox, 'Create the PDF', CreateClick);
+  FReaderButton := AddButton(ReaderBox, 'Open in the PDF reader', ReaderClick);
 end;
 
 procedure TForm1.BrowserInitialized(Sender: TObject);
@@ -158,9 +201,8 @@ begin
         pdf.Footer := Format('Page %d of %d', [page + 1, PageCount]);
         pdf.NewPage;
       end;
-      pdf.Graphics.DrawHTMLText('<font size="20"><b>' + Sections[I].Title + '</b></font><br><br><font size="12">' +
-        Sections[I].Body + '</font>', RectF(PageMargin, Sections[I].Top, pdf.PageWidth - PageMargin,
-        pdf.PageHeight - PageMargin));
+      pdf.Graphics.DrawHTMLText(SectionHTML(Sections[I]), RectF(PageMargin, Sections[I].Top,
+        pdf.PageWidth - PageMargin, pdf.PageHeight - PageMargin));
 
       if (Sections[I].Chapter >= 0) and not IsChecked(SubTitlesCheck) then
         Continue;
@@ -258,6 +300,8 @@ begin
   ColorTexts([BookmarksCaption, SubTitlesLabel, JumpLabel, OpenCaption, OutlineLabel, FileCaption]);
   ColorTexts([ViewerNote], True);
   ColorCards([ViewerCard]);
+  TTMSFNCEditorTools.SetEditorPrimaryButtonAppearance(FCreateButton);
+  TTMSFNCEditorTools.SetEditorSecondaryButtonAppearance(FReaderButton);
 end;
 
 end.

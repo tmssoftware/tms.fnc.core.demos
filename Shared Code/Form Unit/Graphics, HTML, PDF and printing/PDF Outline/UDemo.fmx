@@ -1,5 +1,6 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Core - PDF Outline'
+  OnCreate = FormCreate
   inherited DemoHeader: TLayout
     inherited DemoTexts: TLayout
       inherited DemoCrumb: TLabel
@@ -178,11 +179,11 @@ inherited Form1: TForm1
         TextSettings.VertAlign = Center
         TextSettings.WordWrap = False
         TextSettings.Trimming = Character
-        Text = 'Show the bookmarks'
+        Text = 'Show the bookmarks in the reader'
         OnClick = CheckLabelClick
       end
     end
-    object CreateButton: TButton
+    object CreateBox: TLayout
       Align = Top
       Margins.Left = 14.000000000000000000
       Margins.Top = 6.000000000000000000
@@ -190,26 +191,19 @@ inherited Form1: TForm1
       Position.X = 14.000000000000000000
       Position.Y = 312.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 30.000000000000000000
+      Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 6
-      Text = 'Create the PDF'
-      OnClick = CreateClick
-      Default = True
     end
-    object ReaderButton: TButton
+    object ReaderBox: TLayout
       Align = Top
       Margins.Left = 14.000000000000000000
-      Margins.Top = 6.000000000000000000
+      Margins.Top = 8.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 348.000000000000000000
+      Position.Y = 352.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 30.000000000000000000
+      Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
-      TabOrder = 7
-      Text = 'Open in the PDF reader'
-      OnClick = ReaderClick
     end
   end
   inherited DemoContent: TLayout

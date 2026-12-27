@@ -1,5 +1,6 @@
 inherited Form1: TForm1
   Caption = 'TMS FNC Core - PDF Outline'
+  OnCreate = FormCreate
   TextHeight = 15
   inherited DemoHeader: TPanel
     inherited DemoTexts: TPanel
@@ -186,7 +187,7 @@ inherited Form1: TForm1
         Height = 28
         Align = alClient
         AutoSize = False
-        Caption = 'Show the bookmarks'
+        Caption = 'Show the bookmarks in the reader'
         Cursor = crHandPoint
         Font.Height = -13
         Font.Name = 'Segoe UI'
@@ -197,36 +198,31 @@ inherited Form1: TForm1
         OnClick = CheckLabelClick
       end
     end
-    object CreateButton: TButton
+    object CreateBox: TPanel
       Left = 14
       Top = 312
       Width = 232
-      Height = 30
+      Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 6
       Margins.Right = 14
       Margins.Bottom = 0
-      Caption = 'Create the PDF'
-      TabOrder = 6
-      OnClick = CreateClick
-      Default = True
+      ShowCaption = False
     end
-    object ReaderButton: TButton
+    object ReaderBox: TPanel
       Left = 14
-      Top = 348
+      Top = 352
       Width = 232
-      Height = 30
+      Height = 32
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 6
+      Margins.Top = 8
       Margins.Right = 14
       Margins.Bottom = 0
-      Caption = 'Open in the PDF reader'
-      TabOrder = 7
-      OnClick = ReaderClick
+      ShowCaption = False
     end
   end
   inherited DemoContent: TPanel

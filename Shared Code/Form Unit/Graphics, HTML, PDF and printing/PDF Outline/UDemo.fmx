@@ -41,9 +41,9 @@ inherited Form1: TForm1
       Position.X = 14.000000000000000000
       Position.Y = 40.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 162.000000000000000000
+      Size.Height = 146.000000000000000000
       Size.PlatformDefault = False
-      ItemHeight = 22.000000000000000000
+      ItemHeight = 20.000000000000000000
       OnChange = BookmarkListClick
       TabOrder = 1
     end
@@ -52,7 +52,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 206.000000000000000000
+      Position.Y = 190.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -91,7 +91,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 234.000000000000000000
+      Position.Y = 218.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -129,10 +129,10 @@ inherited Form1: TForm1
       Align = Top
       StyledSettings = [Family]
       Margins.Left = 14.000000000000000000
-      Margins.Top = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 276.000000000000000000
+      Position.Y = 256.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 22.000000000000000000
       Size.PlatformDefault = False
@@ -148,7 +148,7 @@ inherited Form1: TForm1
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 298.000000000000000000
+      Position.Y = 278.000000000000000000
       Size.Width = 232.000000000000000000
       Size.Height = 28.000000000000000000
       Size.PlatformDefault = False
@@ -185,12 +185,12 @@ inherited Form1: TForm1
     object CreateButton: TButton
       Align = Top
       Margins.Left = 14.000000000000000000
-      Margins.Top = 8.000000000000000000
+      Margins.Top = 6.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 334.000000000000000000
+      Position.Y = 312.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 6
       Text = 'Create the PDF'
@@ -200,12 +200,12 @@ inherited Form1: TForm1
     object ReaderButton: TButton
       Align = Top
       Margins.Left = 14.000000000000000000
-      Margins.Top = 8.000000000000000000
+      Margins.Top = 6.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000
-      Position.Y = 374.000000000000000000
+      Position.Y = 348.000000000000000000
       Size.Width = 232.000000000000000000
-      Size.Height = 32.000000000000000000
+      Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 7
       Text = 'Open in the PDF reader'

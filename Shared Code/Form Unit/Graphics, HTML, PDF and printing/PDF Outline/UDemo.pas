@@ -100,7 +100,8 @@ const
       Body: 'Every machine has one operator a day. The operator checks it, uses it and leaves it clean.'),
     (Title: '2.1 Maintenance'; Page: 2; Top: PageMargin; Chapter: 1;
       Body: 'Clean the filter every week. Check the belt every month and write down the hours.<br><br>' +
-        '<table border="1" cellpadding="4" cellspacing="0" width="100%"><tr><th>Part</th><th>Every</th><th>Who</th></tr>' +
+        '<table border="1" cellpadding="4" cellspacing="0" width="100%" style="border-collapse:collapse">' +
+        '<tr><th>Part</th><th>Every</th><th>Who</th></tr>' +
         '<tr><td>Filter</td><td>Week</td><td>Operator</td></tr><tr><td>Belt</td><td>Month</td><td>Mechanic</td></tr>' +
         '<tr><td>Motor</td><td>Year</td><td>Supplier</td></tr></table>'),
     (Title: '2.2 Faults'; Page: 3; Top: PageMargin; Chapter: 1;
@@ -145,6 +146,7 @@ var
 begin
   pdf := TTMSFNCPDFLib.Create;
   try
+    pdf.PageSize := psA4;
     pdf.BeginDocument(HandbookFile);
     pdf.Header := '';
     page := -1;

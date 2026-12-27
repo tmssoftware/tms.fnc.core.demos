@@ -39,21 +39,21 @@ inherited Form1: TForm1
       Left = 14
       Top = 40
       Width = 232
-      Height = 162
+      Height = 146
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
       Margins.Top = 6
       Margins.Right = 14
       Margins.Bottom = 4
-      ItemHeight = 22
+      ItemHeight = 20
       Style = lbOwnerDrawFixed
       OnClick = BookmarkListClick
       TabOrder = 1
     end
     object SubTitlesRow: TPanel
       Left = 14
-      Top = 206
+      Top = 190
       Width = 232
       Height = 28
       Align = alTop
@@ -95,7 +95,7 @@ inherited Form1: TForm1
     end
     object JumpRow: TPanel
       Left = 14
-      Top = 234
+      Top = 218
       Width = 232
       Height = 28
       Align = alTop
@@ -137,13 +137,13 @@ inherited Form1: TForm1
     end
     object OpenCaption: TLabel
       Left = 14
-      Top = 276
+      Top = 256
       Width = 232
       Height = 22
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 14
+      Margins.Top = 10
       Margins.Right = 14
       Margins.Bottom = 0
       AutoSize = False
@@ -157,7 +157,7 @@ inherited Form1: TForm1
     end
     object OutlineRow: TPanel
       Left = 14
-      Top = 298
+      Top = 278
       Width = 232
       Height = 28
       Align = alTop
@@ -199,13 +199,13 @@ inherited Form1: TForm1
     end
     object CreateButton: TButton
       Left = 14
-      Top = 334
+      Top = 312
       Width = 232
-      Height = 32
+      Height = 30
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 8
+      Margins.Top = 6
       Margins.Right = 14
       Margins.Bottom = 0
       Caption = 'Create the PDF'
@@ -215,13 +215,13 @@ inherited Form1: TForm1
     end
     object ReaderButton: TButton
       Left = 14
-      Top = 374
+      Top = 348
       Width = 232
-      Height = 32
+      Height = 30
       Align = alTop
       AlignWithMargins = True
       Margins.Left = 14
-      Margins.Top = 8
+      Margins.Top = 6
       Margins.Right = 14
       Margins.Bottom = 0
       Caption = 'Open in the PDF reader'

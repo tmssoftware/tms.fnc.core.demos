@@ -18,6 +18,7 @@ Stamps a watermark under the content of every page of an existing PDF.
 - [PDF Form Fields](../PDF%20Form%20Fields/README.md)
 - [PDF Library](../PDF%20Library/README.md)
 - [PDF Manipulation](../PDF%20Manipulation/README.md)
+- [PDF Outline](../PDF%20Outline/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)
 - SVG Images (UI Pack demos)

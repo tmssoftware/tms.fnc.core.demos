@@ -1,0 +1,290 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Core - PDF Outline'
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Graphics, HTML, PDF and printing'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'PDF Outline'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Bookmarks in a PDF: a tree of titles that jump to a page or to a place on it.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object BookmarksCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Bookmarks'
+    end
+    object BookmarkList: TListBox
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Margins.Bottom = 4.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 40.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 162.000000000000000000
+      Size.PlatformDefault = False
+      ItemHeight = 22.000000000000000000
+      OnChange = BookmarkListClick
+      TabOrder = 1
+    end
+    object SubTitlesRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 206.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      object SubTitlesCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object SubTitlesLabel: TLabel
+        FocusControl = SubTitlesCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 298.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Add the sub-titles'
+        OnClick = CheckLabelClick
+      end
+    end
+    object JumpRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 234.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      object JumpCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object JumpLabel: TLabel
+        FocusControl = JumpCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 298.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Jump to the title itself'
+        OnClick = CheckLabelClick
+      end
+    end
+    object OpenCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 276.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'When the PDF opens'
+    end
+    object OutlineRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 298.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      object OutlineCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object OutlineLabel: TLabel
+        FocusControl = OutlineCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 298.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Show the bookmarks'
+        OnClick = CheckLabelClick
+      end
+    end
+    object CreateButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = 'Create the PDF'
+      OnClick = CreateClick
+      Default = True
+    end
+    object ReaderButton: TButton
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 374.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      Text = 'Open in the PDF reader'
+      OnClick = ReaderClick
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeBox: TRectangle
+        inherited CodeText: TLabel
+          Text = 'Machines := PDF.AddOutline(''2 Machines'', 1);'#13#10'PDF.AddOutline(''2.1 Maintenance'', 2, ''/XYZ 0 786 null'', Machines);'#13#10'PDF.PageMode := ppmUseOutlines;'
+        end
+      end
+    end
+    object ViewerCard: TRectangle
+      Align = Client
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object ViewerHeader: TLayout
+        Align = Top
+        Margins.Left = 12.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 12.000000000000000000
+        Position.X = 12.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 780.000000000000000000
+        Size.Height = 35.000000000000000000
+        Size.PlatformDefault = False
+        object ViewerNote: TLabel
+          Align = Right
+          StyledSettings = [Family]
+          Position.X = 540.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 35.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 12.000000000000000000
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Shown in TTMSFNCWebBrowser'
+          TextSettings.HorzAlign = Trailing
+        end
+        object FileCaption: TLabel
+          Align = Client
+          StyledSettings = [Family]
+          Position.X = 0.000000000000000000
+          Position.Y = 0.000000000000000000
+          Size.Width = 540.000000000000000000
+          Size.Height = 35.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = 'Handbook.pdf'
+        end
+      end
+      object Browser: TTMSFNCWebBrowser
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Margins.Bottom = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 36.000000000000000000
+        Size.Width = 802.000000000000000000
+        Size.Height = 439.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        OnInitialized = BrowserInitialized
+      end
+    end
+  end
+end

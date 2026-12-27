@@ -17,6 +17,7 @@ Generates a PDF document with text, HTML formatted text, images and shapes.
 - [PDF Capabilities](../PDF%20Capabilities/README.md)
 - [PDF Form Fields](../PDF%20Form%20Fields/README.md)
 - [PDF Manipulation](../PDF%20Manipulation/README.md)
+- [PDF Outline](../PDF%20Outline/README.md)
 - [PDF Watermark](../PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)

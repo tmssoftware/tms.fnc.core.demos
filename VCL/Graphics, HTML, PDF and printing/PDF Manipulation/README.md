@@ -17,6 +17,7 @@ Merge, reorder, rotate and delete pages, edit metadata and read text back.
 - [PDF Capabilities](../PDF%20Capabilities/README.md)
 - [PDF Form Fields](../PDF%20Form%20Fields/README.md)
 - [PDF Library](../PDF%20Library/README.md)
+- [PDF Outline](../PDF%20Outline/README.md)
 - [PDF Watermark](../PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)

@@ -69,6 +69,7 @@ HTML engine, SVG, images, PDF library and printing.
 - [PDF Form Fields](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md) - FMX, VCL
 - [PDF Library](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md) - FMX, VCL
 - [PDF Manipulation](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Manipulation/README.md) - FMX, VCL
+- [PDF Outline](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Outline/README.md) - FMX, VCL
 - [PDF Watermark](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md) - FMX, VCL
 - [Printer](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printer/README.md) - FMX, VCL, WEB
 - Printing (UI Pack demos)

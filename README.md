@@ -16,16 +16,16 @@ Themes, brands, materials, styles and your own control under a theme.
 - [Theme Your Own Control](FMX/Theming%20and%20styles/Theme%20Your%20Own%20Control/README.md) - FMX, VCL, WEB
 - [Theming in Code](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Theming%20in%20Code/README.md) (UI Pack demos)
 
-## Data binding and forms
+## Data binding
 
 Data-aware forms, navigators, data links and filter rules.
 
-- [Data Binding](FMX/Data%20binding%20and%20forms/Data%20Binding/README.md) - FMX, VCL, WEB
-- [DataLink CSV and JSON](FMX/Data%20binding%20and%20forms/DataLink%20CSV%20and%20JSON/README.md) - FMX, VCL
+- [Data Binding](FMX/Data%20binding/Data%20Binding/README.md) - FMX, VCL, WEB
+- [DataLink CSV and JSON](FMX/Data%20binding/DataLink%20CSV%20and%20JSON/README.md) - FMX, VCL
 - DataNavigator (UI Pack demos)
-- [DataSet Custom DataLink](FMX/Data%20binding%20and%20forms/DataSet%20Custom%20DataLink/README.md) - FMX, VCL
-- [Filter Rules (grid)](FMX/Data%20binding%20and%20forms/Filter%20Rules%20%28grid%29/README.md) - FMX, VCL
-- [Filter Rules (panel)](FMX/Data%20binding%20and%20forms/Filter%20Rules%20%28panel%29/README.md) - FMX, VCL
+- [DataSet Custom DataLink](FMX/Data%20binding/DataSet%20Custom%20DataLink/README.md) - FMX, VCL
+- [Filter Rules (grid)](FMX/Data%20binding/Filter%20Rules%20%28grid%29/README.md) - FMX, VCL
+- [Filter Rules (panel)](FMX/Data%20binding/Filter%20Rules%20%28panel%29/README.md) - FMX, VCL
 - Mobile Field Service (UI Pack demos)
 - Orders Data Form (UI Pack demos)
 - Project Board (UI Pack demos)

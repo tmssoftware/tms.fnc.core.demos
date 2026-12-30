@@ -40,7 +40,10 @@ inherited Form1: TForm1
       Size.Width = 232.000000000000000000
       Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
-      Text = 'http://localhost:8095/v1'
+      Text =
+        'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos' +
+        '/5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business' +
+        '%20Logic/REST%20Data'
       TabOrder = 1
     end
     object ResourceEditLabel: TLabel
@@ -69,7 +72,7 @@ inherited Form1: TForm1
       Size.Width = 232.000000000000000000
       Size.Height = 30.000000000000000000
       Size.PlatformDefault = False
-      Text = 'products'
+      Text = 'products.json'
       TabOrder = 3
     end
     object KindComboLabel: TLabel
@@ -190,7 +193,7 @@ inherited Form1: TForm1
         'All at once'
         'By page'
         'By offset')
-      ItemIndex = 1
+      ItemIndex = 0
       Margins.Left = 14.000000000000000000
       Margins.Right = 14.000000000000000000
       Position.X = 14.000000000000000000

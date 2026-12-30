@@ -68,7 +68,10 @@ inherited Form1: TForm1
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
-      Text = 'http://localhost:8095/img/mountain.jpg'
+      Text =
+        'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos' +
+        '/5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business' +
+        '%20Logic/Images%20from%20the%20Web/mountain.jpg'
       TabOrder = 2
     end
     object NameEditLabel: TLabel
@@ -304,6 +307,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name1: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240
@@ -396,6 +400,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name2: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240
@@ -488,6 +493,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name3: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240
@@ -580,6 +586,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name4: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240
@@ -672,6 +679,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name5: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240
@@ -764,6 +772,7 @@ inherited Form1: TForm1
         Margins.Bottom = 2
         ShowCaption = False
         object Name6: TLabel
+          ShowAccelChar = False
           Left = 0
           Top = 4
           Width = 240

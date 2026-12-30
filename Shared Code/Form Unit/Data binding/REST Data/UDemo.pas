@@ -141,7 +141,7 @@ begin
   pages := 1;
   if (Link.Paging <> drpNone) and (Link.PageSize > 0) then
     pages := Max(1, Ceil(ARecordCount / Link.PageSize));
-  ShowLastAction(Format('Loaded %d records in %d pages', [ARecordCount, pages]));
+  ShowLastAction(Format('Loaded %s in %s', [Counted(ARecordCount, 'record'), Counted(pages, 'page')]));
 end;
 
 procedure TForm1.LinkError(Sender: TObject; AStatusCode: Integer; const AMessage: string);
@@ -157,6 +157,10 @@ end;
 
 procedure TForm1.SetStatus(const ACode, AText, ADuration: string);
 begin
+  {$IFDEF FMX}
+  { the address of a request holds '&', which a label takes as an accelerator }
+  StatusText.PrefixStyle := TPrefixStyle.NoPrefix;
+  {$ENDIF}
   StatusCode.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := ACode;
   StatusText.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
   StatusDuration.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := ADuration;

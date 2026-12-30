@@ -30,7 +30,8 @@ type
     Loaded: Boolean;
     { the address answered, but with no picture }
     Failed: Boolean;
-    Size: Int64;
+    Received: Int64;
+    { 0 as long as the size of the download is not known }
     Percent: Integer;
   end;
 
@@ -126,12 +127,15 @@ implementation
 
 const
   SlotCount = 6;
-  PictureServer = 'http://localhost:8095/img/';
+  { the pictures of these demos in their repository, at an address that never changes }
+  PictureServer = 'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos/' +
+    '5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business%20Logic/Images%20from%20the%20Web/';
   StartPictures: array[0..4] of string = ('Lake', 'Desert', 'Snow', 'Forest', 'Coast');
 
 resourcestring
   sWaiting = 'Waiting';
-  sLoaded = 'Loaded, %d KB';
+  sLoaded = 'Loaded, %d x %d';
+  sReceived = '%d KB received';
   sNoPicture = 'No picture found';
 
 function IsChecked(ACheck: TCheckBox): Boolean;
@@ -180,7 +184,7 @@ begin
   add.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Add';
   add.OnClick := AddClick;
   LoadPictures;
-  ShowLastAction(Format('Loading %d pictures', [FItems.Count]));
+  ShowLastAction('Loading ' + Counted(FItems.Count, 'picture'));
 end;
 
 procedure TForm1.FormDestroy(Sender: TObject);
@@ -205,6 +209,7 @@ begin
     p := FItems[I];
     p.Loaded := False;
     p.Failed := False;
+    p.Received := 0;
     p.Percent := 0;
     FItems[I] := p;
     FImages.AddFromURL(p.URL, p.Name);
@@ -241,7 +246,7 @@ begin
   if used then
     p := FItems[AIndex];
   shown := used and ((p.Loaded and not p.Failed) or IsChecked(DefaultCheck));
-  loading := used and not p.Loaded and (p.Percent > 0);
+  loading := used and not p.Loaded and (p.Received > 0);
 
   if shown then
     picture.{$IFDEF FMX}Bitmap{$ELSE}Picture{$ENDIF}.Assign(FImages.FindBitmap(p.Name))
@@ -253,13 +258,19 @@ begin
     if p.Failed then
       s := sNoPicture
     else if p.Loaded then
-      s := Format(sLoaded, [p.Size div 1024])
-    else if loading then
+      s := Format(sLoaded, [FImages.FindBitmap(p.Name).Width, FImages.FindBitmap(p.Name).Height])
+    else if not (loading and IsChecked(ProgressCheck)) then
+      s := sWaiting
+    else if p.Percent > 0 then
       s := Format('%d %%', [p.Percent])
     else
-      s := sWaiting;
-  bar.Visible := loading and IsChecked(ProgressCheck);
+      s := Format(sReceived, [p.Received div 1024]);
+  bar.Visible := loading and (p.Percent > 0) and IsChecked(ProgressCheck);
   bar.{$IFDEF FMX}Value{$ELSE}Position{$ENDIF} := p.Percent;
+  {$IFDEF FMX}
+  { a typed name can hold '&', which a label takes as an accelerator }
+  name.PrefixStyle := TPrefixStyle.NoPrefix;
+  {$ENDIF}
   name.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := p.Name;
   state.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := s;
 end;
@@ -268,11 +279,12 @@ procedure TForm1.DownloadProgress(Sender: TObject; ItemIndex: Integer; Position,
 var
   p: TPictureItem;
 begin
-  if (ItemIndex >= FItems.Count) or (TotalSize <= 0) then
+  if ItemIndex >= FItems.Count then
     Exit;
   p := FItems[ItemIndex];
-  p.Size := TotalSize;
-  p.Percent := Round(100 * Position / TotalSize);
+  p.Received := Position;
+  if TotalSize > 0 then
+    p.Percent := Round(100 * Position / TotalSize);
   FItems[ItemIndex] := p;
   ShowSlot(ItemIndex);
 end;
@@ -327,7 +339,7 @@ end;
 procedure TForm1.ReloadClick(Sender: TObject);
 begin
   LoadPictures;
-  ShowLastAction(Format('Loading %d pictures again', [FItems.Count]));
+  ShowLastAction('Loading ' + Counted(FItems.Count, 'picture') + ' again');
 end;
 
 procedure TForm1.ClearClick(Sender: TObject);

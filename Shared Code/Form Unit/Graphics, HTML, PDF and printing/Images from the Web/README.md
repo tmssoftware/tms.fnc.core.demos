@@ -4,7 +4,7 @@
 
 TTMSFNCURLBitmapContainer: pictures from web addresses in ordinary image controls, one after the other, with a default picture while one loads and a progress indicator.
 
-At start it loads five pictures from `http://localhost:8095/img/`; without a server there the pictures stay on the default one. Type the address of any picture to add it.
+At start it loads five pictures from the repository of these demos (`raw.githubusercontent.com`). Without a connection they stay on "Waiting". Type the address of any picture to add it.
 
 ## Controls
 

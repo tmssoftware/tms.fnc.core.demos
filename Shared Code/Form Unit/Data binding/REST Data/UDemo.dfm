@@ -46,7 +46,10 @@ inherited Form1: TForm1
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
-      Text = 'http://localhost:8095/v1'
+      Text =
+        'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos' +
+        '/5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business' +
+        '%20Logic/REST%20Data'
       TabOrder = 1
     end
     object ResourceEditLabel: TLabel
@@ -80,7 +83,7 @@ inherited Form1: TForm1
       Margins.Top = 0
       Margins.Right = 14
       Margins.Bottom = 0
-      Text = 'products'
+      Text = 'products.json'
       TabOrder = 3
     end
     object KindComboLabel: TLabel
@@ -227,7 +230,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       Style = csDropDownList
-      ItemIndex = 1
+      ItemIndex = 0
       TabOrder = 11
       Items.Strings = (
         'All at once'
@@ -406,6 +409,7 @@ inherited Form1: TForm1
       end
       object StatusText: TLabel
         ShowAccelChar = False
+        EllipsisPosition = epWordEllipsis
         Left = 64
         Top = 0
         Width = 628

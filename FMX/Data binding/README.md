@@ -11,6 +11,7 @@ Start with [Data Binding](Data%20Binding/README.md).
 - [DataSet Custom DataLink](DataSet%20Custom%20DataLink/README.md) - Your own objects as a dataset.
 - [Filter Rules (grid)](Filter%20Rules%20%28grid%29/README.md) - A rule hides rows of plain objects.
 - [Filter Rules (panel)](Filter%20Rules%20%28panel%29/README.md) - A rule shows and hides buttons.
+- [REST Data](REST%20Data/README.md) - A web service as the records of a dataset.
 
 ## See also
 

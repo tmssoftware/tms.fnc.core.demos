@@ -18,6 +18,7 @@ A rule shows and hides the action buttons of a panel, whatever else the panel ho
 - Mobile Field Service (UI Pack demos)
 - Orders Data Form (UI Pack demos)
 - Project Board (UI Pack demos)
+- [REST Data](../REST%20Data/README.md)
 - XData Board (UI Pack demos)
 
 ## Also see

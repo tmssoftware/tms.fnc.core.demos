@@ -1,6 +1,6 @@
 # TMS FNC Core demos: Graphics, HTML, PDF and printing
 
-The HTML engine, SVG, pictures, the PDF library and printing.
+The HTML engine, pictures, the PDF library and printing.
 
 Start with [PDF Library](PDF%20Library/README.md).
 

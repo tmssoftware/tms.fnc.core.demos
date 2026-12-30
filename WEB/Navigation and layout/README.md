@@ -1,12 +1,12 @@
 # TMS FNC Core demos: Navigation and layout
 
-Menus, pop-ups and layout that follows the width.
+Pop-ups.
 
 Start with [Hints and Popups](Hints%20and%20Popups/README.md).
 
 ## Demos
 
-- [Hints and Popups](Hints%20and%20Popups/README.md) - A hint anywhere, any control in a pop-up.
+- [Hints and Popups](Hints%20and%20Popups/README.md) - Any control in a pop-up.
 
 ## See also
 

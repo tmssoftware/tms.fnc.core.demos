@@ -2,7 +2,7 @@
 
 [Core demos](../../../README.md) / [Theming and styles](../../../README.md#theming-and-styles) / Motion
 
-TTMSFNCMotion, the animation engine of the themes, for your own controls: the eased curve and three springs on one chart, played on boxes that move or change colour, with or without movement for the people who ask for none.
+TTMSFNCMotion, the animation engine of the themes, for your own controls: the eased curve and three springs on one chart, played on boxes that move or change color, with or without movement for the people who ask for none.
 
 ## Controls
 

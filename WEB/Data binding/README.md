@@ -1,6 +1,6 @@
 # TMS FNC Core demos: Data binding
 
-Data-aware forms, data links and filter rules.
+Data-aware forms.
 
 Start with [Data Binding](Data%20Binding/README.md).
 

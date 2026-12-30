@@ -2,7 +2,7 @@
 
 [Core demos](../../../README.md) / [Graphics, HTML, PDF and printing](../../../README.md#graphics-html-pdf-and-printing) / SVG Image Collection
 
-TTMSFNCSVGImageCollection: drawings kept as SVG, drawn sharp at any size and on any screen, with a tint, grey, opacity and an angle per drawing, also in a virtual image list.
+TTMSFNCSVGImageCollection: drawings kept as SVG, drawn sharp at any size and on any screen, with a tint, gray, opacity and an angle per drawing, also in a virtual image list.
 
 VCL only: the component is a VCL image collection (it works with `TVirtualImageList`), which FMX and WEB do not have.
 

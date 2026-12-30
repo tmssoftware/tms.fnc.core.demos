@@ -43,6 +43,7 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 - Divider (UI Pack demos)
 - GroupBox and Expander (UI Pack demos)
 - HeaderControl (UI Pack demos)
+- [Hints and Popups](FMX/Navigation%20and%20layout/Hints%20and%20Popups/README.md) - FMX, VCL, WEB
 - MenuBar (UI Pack demos)
 - NavigationPanel (UI Pack demos)
 - PageSlider (UI Pack demos)

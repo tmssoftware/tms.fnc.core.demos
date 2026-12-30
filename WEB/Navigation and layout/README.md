@@ -6,6 +6,7 @@ Start with [Hints and Popups](Hints%20and%20Popups/README.md).
 
 ## Demos
 
+- [Hints and Popups](Hints%20and%20Popups/README.md) - A hint anywhere, any control in a pop-up.
 
 ## See also
 

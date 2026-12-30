@@ -15,6 +15,7 @@ Resize the window: the manager switches between three saved layouts of the contr
 - Divider (UI Pack demos)
 - GroupBox and Expander (UI Pack demos)
 - HeaderControl (UI Pack demos)
+- [Hints and Popups](../Hints%20and%20Popups/README.md)
 - MenuBar (UI Pack demos)
 - NavigationPanel (UI Pack demos)
 - PageSlider (UI Pack demos)

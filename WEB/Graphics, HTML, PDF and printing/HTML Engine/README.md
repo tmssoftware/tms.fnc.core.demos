@@ -12,14 +12,17 @@ TTMSFNCHTMLDocument renders HTML with the CSS engine: markup, CSS styling, table
 
 - HotSpotImage (UI Pack demos)
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Images%20from%20the%20Web/README.md)
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Capabilities/README.md)
 - [PDF Form Fields](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md)
 - [PDF Library](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md)
 - [PDF Manipulation](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Manipulation/README.md)
+- [PDF Outline](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Outline/README.md)
 - [PDF Watermark](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)
+- [SVG Image Collection](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Image%20Collection/README.md)
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md)
 

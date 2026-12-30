@@ -1,0 +1,762 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Core - Images from the Web'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Graphics, HTML, PDF and printing'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Images from the Web'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'Pictures are loaded by their address while the application goes on; a default picture waits.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object PictureCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Picture'
+    end
+    object AddressEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 42.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Address'
+    end
+    object AddressEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text =
+        'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos' +
+        '/e1940a1af64a42f9b7a9cf6c1052cd1a4bf6b9ec/Shared%20Code/Business' +
+        '%20Logic/Images%20from%20the%20Web/mountain.jpg'
+      TabOrder = 2
+    end
+    object NameEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 92.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Name'
+    end
+    object NameEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 110.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Mountain'
+      TabOrder = 4
+    end
+    object AddRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 140.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object AddButton: TButton
+        Align = Client
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Add'
+        OnClick = AddClick
+      end
+    end
+    object LoadingCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 188.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'While loading'
+    end
+    object DefaultRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 218.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object DefaultCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object DefaultLabel: TLabel
+        FocusControl = DefaultCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Show the default picture'
+        OnClick = CheckLabelClick
+      end
+    end
+    object ProgressRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 244.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object ProgressCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object ProgressLabel: TLabel
+        FocusControl = ProgressCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Show the progress'
+        OnClick = CheckLabelClick
+      end
+    end
+    object ReloadRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 278.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      object ReloadButton: TButton
+        Align = Left
+        Margins.Right = 8.000000000000000000
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Load again'
+        OnClick = ReloadClick
+      end
+      object ClearButton: TButton
+        Align = Left
+        Position.X = 120.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 112.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        Text = 'Clear'
+        OnClick = ClearClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeBox: TRectangle
+        inherited CodeText: TLabel
+          Text = 'Images.AddFromURL(''https://www.example.com/lake.jpg'', ''Lake'');'#13#10'Images.OnDownloadProgress := ShowProgress;'#13#10'Picture1.Bitmap.Assign(Images.FindBitmap(''Lake''));   // in OnDownloadComplete'
+        end
+      end
+    end
+    object Card1: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture1: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer1: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name1: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow1: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State1: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar1: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+    object Card2: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 272.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture2: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer2: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name2: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow2: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State2: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar2: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+    object Card3: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 544.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture3: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer3: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name3: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow3: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State3: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar3: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+    object Card4: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 238.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture4: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer4: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name4: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow4: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State4: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar4: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+    object Card5: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 272.000000000000000000
+      Position.Y = 238.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture5: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer5: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name5: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow5: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State5: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar5: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+    object Card6: TRectangle
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 544.000000000000000000
+      Position.Y = 238.000000000000000000
+      Size.Width = 260.000000000000000000
+      Size.Height = 232.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object Picture6: TImage
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 258.000000000000000000
+        Size.Height = 178.000000000000000000
+        Size.PlatformDefault = False
+      end
+      object Footer6: TLayout
+        Align = Bottom
+        Margins.Left = 10.000000000000000000
+        Margins.Right = 10.000000000000000000
+        Margins.Bottom = 2.000000000000000000
+        Position.X = 10.000000000000000000
+        Position.Y = 178.000000000000000000
+        Size.Width = 240.000000000000000000
+        Size.Height = 52.000000000000000000
+        Size.PlatformDefault = False
+        object Name6: TLabel
+          Align = Top
+          StyledSettings = [Family]
+          Margins.Top = 4.000000000000000000
+          Position.X = 0.000000000000000000
+          Position.Y = 4.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 20.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 13.000000000000000000
+          TextSettings.Font.StyleExt = {00060000000000000004000000}
+          TextSettings.VertAlign = Center
+          TextSettings.WordWrap = False
+          TextSettings.Trimming = Character
+          Text = ''
+        end
+        object StateRow6: TLayout
+          Align = Client
+          Position.X = 0.000000000000000000
+          Position.Y = 24.000000000000000000
+          Size.Width = 240.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          object State6: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 0.000000000000000000
+            Position.Y = 0.000000000000000000
+            Size.Width = 110.000000000000000000
+            Size.Height = 28.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 12.000000000000000000
+            TextSettings.VertAlign = Center
+            TextSettings.WordWrap = False
+            TextSettings.Trimming = Character
+            Text = ''
+          end
+          object Bar6: TProgressBar
+            Align = Client
+            Margins.Left = 6.000000000000000000
+            Margins.Top = 9.000000000000000000
+            Margins.Bottom = 9.000000000000000000
+            Position.X = 116.000000000000000000
+            Position.Y = 8.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 10.000000000000000000
+            Size.PlatformDefault = False
+            Max = 100.000000000000000000
+            Visible = False
+          end
+        end
+      end
+    end
+  end
+end

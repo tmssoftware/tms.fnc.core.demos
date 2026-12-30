@@ -8,6 +8,7 @@ Every demo has a README with what it shows, the controls it uses and the other d
 Themes, brands, materials, styles and your own control under a theme.
 
 - [Brand Studio](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Brand%20Studio/README.md) (UI Pack demos)
+- [Motion](FMX/Theming%20and%20styles/Motion/README.md) - FMX, VCL, WEB
 - [Styles](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Styles/README.md) (UI Pack demos)
 - [Styles Manager](FMX/Theming%20and%20styles/Styles%20Manager/README.md) - FMX, VCL
 - [Surface Materials](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Surface%20Materials/README.md) (UI Pack demos)
@@ -16,19 +17,20 @@ Themes, brands, materials, styles and your own control under a theme.
 - [Theme Your Own Control](FMX/Theming%20and%20styles/Theme%20Your%20Own%20Control/README.md) - FMX, VCL, WEB
 - [Theming in Code](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Theming%20in%20Code/README.md) (UI Pack demos)
 
-## Data binding and forms
+## Data binding
 
 Data-aware forms, navigators, data links and filter rules.
 
-- [Data Binding](FMX/Data%20binding%20and%20forms/Data%20Binding/README.md) - FMX, VCL, WEB
-- [DataLink CSV and JSON](FMX/Data%20binding%20and%20forms/DataLink%20CSV%20and%20JSON/README.md) - FMX, VCL
+- [Data Binding](FMX/Data%20binding/Data%20Binding/README.md) - FMX, VCL, WEB
+- [DataLink CSV and JSON](FMX/Data%20binding/DataLink%20CSV%20and%20JSON/README.md) - FMX, VCL
 - DataNavigator (UI Pack demos)
-- [DataSet Custom DataLink](FMX/Data%20binding%20and%20forms/DataSet%20Custom%20DataLink/README.md) - FMX, VCL
-- [Filter Rules (grid)](FMX/Data%20binding%20and%20forms/Filter%20Rules%20%28grid%29/README.md) - FMX, VCL
-- [Filter Rules (panel)](FMX/Data%20binding%20and%20forms/Filter%20Rules%20%28panel%29/README.md) - FMX, VCL
+- [DataSet Custom DataLink](FMX/Data%20binding/DataSet%20Custom%20DataLink/README.md) - FMX, VCL
+- [Filter Rules (grid)](FMX/Data%20binding/Filter%20Rules%20%28grid%29/README.md) - FMX, VCL
+- [Filter Rules (panel)](FMX/Data%20binding/Filter%20Rules%20%28panel%29/README.md) - FMX, VCL
 - Mobile Field Service (UI Pack demos)
 - Orders Data Form (UI Pack demos)
 - Project Board (UI Pack demos)
+- [REST Data](FMX/Data%20binding/REST%20Data/README.md) - FMX, VCL
 - XData Board (UI Pack demos)
 
 Also listed here: Input Forms (UI Pack demos) (Input and editing) &middot; TreeView Database Adapter (UI Pack demos) (Lists, trees and boards)
@@ -42,6 +44,7 @@ Menus, tool bars, panes, pages, panels and responsive layout.
 - Divider (UI Pack demos)
 - GroupBox and Expander (UI Pack demos)
 - HeaderControl (UI Pack demos)
+- [Hints and Popups](FMX/Navigation%20and%20layout/Hints%20and%20Popups/README.md) - FMX, VCL, WEB
 - MenuBar (UI Pack demos)
 - NavigationPanel (UI Pack demos)
 - PageSlider (UI Pack demos)
@@ -64,14 +67,17 @@ HTML engine, SVG, images, PDF library and printing.
 - HotSpotImage (UI Pack demos)
 - [HTML Engine](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/HTML%20Engine/README.md) - FMX, VCL, WEB
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Images%20from%20the%20Web/README.md) - FMX, VCL
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Capabilities/README.md) - FMX, VCL
 - [PDF Form Fields](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md) - FMX, VCL
 - [PDF Library](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Library/README.md) - FMX, VCL
 - [PDF Manipulation](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Manipulation/README.md) - FMX, VCL
+- [PDF Outline](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Outline/README.md) - FMX, VCL
 - [PDF Watermark](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md) - FMX, VCL
 - [Printer](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printer/README.md) - FMX, VCL, WEB
 - Printing (UI Pack demos)
+- [SVG Image Collection](VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Image%20Collection/README.md) - VCL
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md) - VCL
 

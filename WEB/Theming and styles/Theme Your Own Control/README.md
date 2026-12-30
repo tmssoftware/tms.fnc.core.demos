@@ -11,6 +11,7 @@ A custom TTMSFNCCustomControl that follows every theme: RegisterBindings, Regist
 ## Same family: Theming and styles
 
 - Brand Studio (UI Pack demos)
+- [Motion](../Motion/README.md)
 - Styles (UI Pack demos)
 - [Styles Manager](../../../FMX/Theming%20and%20styles/Styles%20Manager/README.md)
 - Surface Materials (UI Pack demos)

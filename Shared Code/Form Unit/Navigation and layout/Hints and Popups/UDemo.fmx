@@ -1,0 +1,485 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Core - Hints and Popups'
+  OnCreate = FormCreate
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Navigation and layout'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Hints and Popups'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'A hint at any place, and any control in a small window beside a button.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object PopupCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Popup'
+    end
+    object PlaceComboLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 34.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Place'
+    end
+    object PlaceCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Under the button'
+        'Above the button'
+        'Left of the button'
+        'Right of the button')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 52.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      OnChange = SettingChange
+    end
+    object WidthEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Width'
+    end
+    object WidthEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '270'
+      OnChange = SettingChange
+      TabOrder = 4
+    end
+    object HeightEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Height'
+    end
+    object HeightEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '268'
+      OnChange = SettingChange
+      TabOrder = 6
+    end
+    object StayRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 184.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object StayCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object StayLabel: TLabel
+        FocusControl = StayCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Stay open on a click outside'
+        OnClick = CheckLabelClick
+      end
+    end
+    object OpenRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 212.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object OpenButton: TButton
+        Align = Client
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Open the popup'
+        OnClick = OpenClick
+      end
+    end
+    object HintCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 248.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Hint'
+    end
+    object TextEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 276.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Text'
+    end
+    object TextEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 294.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Print the page'
+      TabOrder = 11
+    end
+    object PictureRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 326.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object PictureCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object PictureLabel: TLabel
+        FocusControl = PictureCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Picture'
+        OnClick = CheckLabelClick
+      end
+    end
+    object ShadowRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 352.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object ShadowCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object ShadowLabel: TLabel
+        FocusControl = ShadowCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Shadow'
+        OnClick = CheckLabelClick
+      end
+    end
+    object HintRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 384.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      object HintButton: TButton
+        Align = Client
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Show the hint'
+        OnClick = HintClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeBox: TRectangle
+        inherited CodeText: TLabel
+          Text = 'Popup.PlacementControl := DateButton;  Popup.Placement := ppBottom;'#13#10'Popup.ContentControl := CalendarPanel;  Popup.Popup;'#13#10'Hint.ShowHintAt(''Print the page'', X, Y);'
+        end
+      end
+    end
+    object SubjectCard: TRectangle
+      Align = Client
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object DateBox: TLayout
+        Position.X = 40.000000000000000000
+        Position.Y = 52.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        object DateButton: TButton
+          Align = Client
+          Size.Width = 160.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Pick a date'
+          OnClick = OpenClick
+        end
+      end
+      object PrintBox: TLayout
+        Position.X = 400.000000000000000000
+        Position.Y = 52.000000000000000000
+        Size.Width = 160.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        object PrintButton: TButton
+          Align = Client
+          Size.Width = 160.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Print'
+          OnClick = PrintClick
+        end
+      end
+      object PopupHeading: TLabel
+        StyledSettings = [Family]
+        Position.X = 400.000000000000000000
+        Position.Y = 180.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Popup'
+      end
+      object PopupNote: TLabel
+        StyledSettings = [Family]
+        Position.X = 400.000000000000000000
+        Position.Y = 200.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = True
+        Text = 'Any control in a window under, above or beside another one: here a panel with a calendar and two buttons.'
+      end
+      object HintHeading: TLabel
+        StyledSettings = [Family]
+        Position.X = 400.000000000000000000
+        Position.Y = 272.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 20.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.Font.StyleExt = {00060000000000000004000000}
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Hint'
+      end
+      object HintNote: TLabel
+        StyledSettings = [Family]
+        Position.X = 400.000000000000000000
+        Position.Y = 292.000000000000000000
+        Size.Width = 360.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = True
+        Text = 'A small text at any place you choose, with a picture and a shadow. It goes when you say so.'
+      end
+      object CalendarPanel: TLayout
+        Position.X = 40.000000000000000000
+        Position.Y = 100.000000000000000000
+        Size.Width = 270.000000000000000000
+        Size.Height = 268.000000000000000000
+        Size.PlatformDefault = False
+        object TodayBox: TLayout
+          Position.X = 60.000000000000000000
+          Position.Y = 228.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          object TodayButton: TButton
+            Align = Client
+            Size.Width = 90.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Today'
+            OnClick = TodayClick
+          end
+        end
+        object CloseBox: TLayout
+          Position.X = 162.000000000000000000
+          Position.Y = 228.000000000000000000
+          Size.Width = 90.000000000000000000
+          Size.Height = 30.000000000000000000
+          Size.PlatformDefault = False
+          object CloseButton: TButton
+            Align = Client
+            Size.Width = 90.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Close'
+            OnClick = CloseClick
+          end
+        end
+      end
+    end
+  end
+  object Popup: TTMSFNCPopup
+    OnClosePopup = PopupClosed
+    OnPopup = PopupOpened
+    Left = 320
+    Top = 640
+  end
+end

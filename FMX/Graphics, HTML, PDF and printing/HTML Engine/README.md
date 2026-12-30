@@ -12,6 +12,7 @@ TTMSFNCHTMLDocument renders HTML with the CSS engine: markup, CSS styling, table
 
 - HotSpotImage (UI Pack demos)
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](../Images%20from%20the%20Web/README.md)
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](../PDF%20Capabilities/README.md)
 - [PDF Form Fields](../PDF%20Form%20Fields/README.md)

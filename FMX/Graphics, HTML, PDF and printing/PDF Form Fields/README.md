@@ -13,6 +13,7 @@ Creates a fillable PDF form with edits, combo boxes, radio buttons and memos.
 - HotSpotImage (UI Pack demos)
 - [HTML Engine](../HTML%20Engine/README.md)
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](../Images%20from%20the%20Web/README.md)
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](../PDF%20Capabilities/README.md)
 - [PDF Library](../PDF%20Library/README.md)

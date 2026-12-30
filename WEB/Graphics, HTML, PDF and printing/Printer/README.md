@@ -13,6 +13,7 @@ Prints a page with text, an ellipse and a bitmap through TTMSFNCPrinter.
 - HotSpotImage (UI Pack demos)
 - [HTML Engine](../HTML%20Engine/README.md)
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Images%20from%20the%20Web/README.md)
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Capabilities](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Capabilities/README.md)
 - [PDF Form Fields](../../../FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Form%20Fields/README.md)

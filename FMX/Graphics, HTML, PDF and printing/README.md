@@ -7,6 +7,7 @@ Start with [PDF Library](PDF%20Library/README.md).
 ## Demos
 
 - [HTML Engine](HTML%20Engine/README.md) - HTML with CSS, tables and lists.
+- [Images from the Web](Images%20from%20the%20Web/README.md) - Pictures loaded by their address.
 - [PDF Capabilities](PDF%20Capabilities/README.md) - Create, read, change and merge PDFs.
 - [PDF Form Fields](PDF%20Form%20Fields/README.md) - A PDF that people can fill in.
 - [PDF Library](PDF%20Library/README.md) - Text, HTML, pictures and shapes in a PDF.

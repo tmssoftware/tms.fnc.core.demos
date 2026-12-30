@@ -13,6 +13,7 @@ Generate, inspect, edit, reorganize, extract and merge PDF documents with TTMSFN
 - HotSpotImage (UI Pack demos)
 - [HTML Engine](../HTML%20Engine/README.md)
 - HTML in the UI (UI Pack demos)
+- [Images from the Web](../Images%20from%20the%20Web/README.md)
 - PDF BMI Calculator (UI Pack demos)
 - [PDF Form Fields](../PDF%20Form%20Fields/README.md)
 - [PDF Library](../PDF%20Library/README.md)

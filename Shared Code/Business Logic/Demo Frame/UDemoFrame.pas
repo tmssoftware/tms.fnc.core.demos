@@ -132,6 +132,9 @@ function ThemeOf(AControl: TComponent): TTMSFNCResolvedTheme;
   a form on another DPI, so there the height is set in pixels of the form that owns AControl }
 procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
 
+{ a number with its noun, '1 page' or '3 pages', for a noun whose plural ends on s }
+function Counted(ACount: Integer; const ANoun: string): string;
+
 implementation
 
 uses
@@ -267,6 +270,13 @@ begin
     Result := nil;
 end;
 
+function Counted(ACount: Integer; const ANoun: string): string;
+begin
+  Result := Format('%d %s', [ACount, ANoun]);
+  if ACount <> 1 then
+    Result := Result + 's';
+end;
+
 procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
 {$IFDEF VCL}
 var
@@ -363,6 +373,8 @@ end;
 procedure TDemoFrameForm.ShowLastAction(const AText: string);
 begin
   {$IFDEF FMX}
+  { the text can hold a typed '&', which a label takes as an accelerator }
+  LastActionText.PrefixStyle := TPrefixStyle.NoPrefix;
   LastActionText.Text := AText;
   {$ELSE}
   LastActionText.Caption := AText;

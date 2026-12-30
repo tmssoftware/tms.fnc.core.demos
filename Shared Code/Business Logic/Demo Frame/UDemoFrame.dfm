@@ -215,6 +215,7 @@ object DemoFrameForm: TDemoFrameForm
         EllipsisPosition = epEndEllipsis
       end
       object LastActionText: TLabel
+        ShowAccelChar = False
         Left = 0
         Top = 31
         Width = 232

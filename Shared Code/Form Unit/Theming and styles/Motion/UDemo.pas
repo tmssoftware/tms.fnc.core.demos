@@ -180,7 +180,7 @@ begin
   FRunning := last - first + 1;
   for I := first to last do
     TTMSFNCMotion.Animate(Self, I, Timing(I), 0, 1, {$IFDEF WEBLIB}@{$ENDIF}StepBox, {$IFDEF WEBLIB}@{$ENDIF}BoxDone);
-  ShowLastAction(Format('Played in %d way(s)', [last - first + 1]));
+  ShowLastAction('Played in ' + Counted(last - first + 1, 'way'));
 end;
 
 procedure TForm1.StepBox(Sender: TObject; AID: Integer; AValue: Single);
@@ -371,12 +371,15 @@ begin
   g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}CurvePaint.Canvas{$ENDIF});
   try
     { on FMX the canvas is in its scene already, and BeginScene would clear the whole form }
-    {$IFNDEF FMX}
-    g.BeginScene;
-    {$ENDIF}
+    {$IFDEF FMX}
     DrawCurves(g, CurvePaint.Width / PixelScale, CurvePaint.Height / PixelScale);
-    {$IFNDEF FMX}
-    g.EndScene;
+    {$ELSE}
+    g.BeginScene;
+    try
+      DrawCurves(g, CurvePaint.Width / PixelScale, CurvePaint.Height / PixelScale);
+    finally
+      g.EndScene;
+    end;
     {$ENDIF}
   finally
     g.Free;
@@ -394,12 +397,15 @@ begin
   g := TTMSFNCGraphics.Create({$IFDEF FMX}Canvas{$ELSE}TrackPaint.Canvas{$ENDIF});
   try
     { on FMX the canvas is in its scene already, and BeginScene would clear the whole form }
-    {$IFNDEF FMX}
-    g.BeginScene;
-    {$ENDIF}
+    {$IFDEF FMX}
     DrawTracks(g, TrackPaint.Width / PixelScale, TrackPaint.Height / PixelScale);
-    {$IFNDEF FMX}
-    g.EndScene;
+    {$ELSE}
+    g.BeginScene;
+    try
+      DrawTracks(g, TrackPaint.Width / PixelScale, TrackPaint.Height / PixelScale);
+    finally
+      g.EndScene;
+    end;
     {$ENDIF}
   finally
     g.Free;

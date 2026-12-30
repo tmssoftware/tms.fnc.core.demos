@@ -15,6 +15,7 @@ Start with [PDF Library](PDF%20Library/README.md).
 - [PDF Outline](PDF%20Outline/README.md) - Bookmarks in a PDF.
 - [PDF Watermark](PDF%20Watermark/README.md) - A word under every page.
 - [Printer](Printer/README.md) - A page with text, a shape and a picture.
+- [SVG Image Collection](SVG%20Image%20Collection/README.md) - One set of SVG drawings, every size (VCL).
 - [SVG VirtualImageList](SVG%20VirtualImageList/README.md) - SVG icons in standard controls (VCL).
 
 ## See also

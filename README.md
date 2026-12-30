@@ -75,6 +75,7 @@ HTML engine, SVG, images, PDF library and printing.
 - [PDF Watermark](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/PDF%20Watermark/README.md) - FMX, VCL
 - [Printer](FMX/Graphics%2C%20HTML%2C%20PDF%20and%20printing/Printer/README.md) - FMX, VCL, WEB
 - Printing (UI Pack demos)
+- [SVG Image Collection](VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Image%20Collection/README.md) - VCL
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md) - VCL
 

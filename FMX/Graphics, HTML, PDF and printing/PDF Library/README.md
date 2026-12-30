@@ -22,6 +22,7 @@ Generates a PDF document with text, HTML formatted text, images and shapes.
 - [PDF Watermark](../PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)
+- [SVG Image Collection](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20Image%20Collection/README.md)
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](../../../VCL/Graphics%2C%20HTML%2C%20PDF%20and%20printing/SVG%20VirtualImageList/README.md)
 

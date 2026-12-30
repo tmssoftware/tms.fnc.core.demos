@@ -23,6 +23,7 @@ The same icons as PNG and as SVG in a toolbar, menus, tabs, buttons, a header an
 - [PDF Watermark](../PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)
+- [SVG Image Collection](../SVG%20Image%20Collection/README.md)
 - SVG Images (UI Pack demos)
 
 Frameworks: VCL

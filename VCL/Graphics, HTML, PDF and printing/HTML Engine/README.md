@@ -22,6 +22,7 @@ TTMSFNCHTMLDocument renders HTML with the CSS engine: markup, CSS styling, table
 - [PDF Watermark](../PDF%20Watermark/README.md)
 - [Printer](../Printer/README.md)
 - Printing (UI Pack demos)
+- [SVG Image Collection](../SVG%20Image%20Collection/README.md)
 - SVG Images (UI Pack demos)
 - [SVG VirtualImageList](../SVG%20VirtualImageList/README.md)
 

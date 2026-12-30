@@ -3,7 +3,7 @@
 { TMS FNC Core - SVG Image Collection
 
   A TTMSFNCSVGImageCollection holds SVG drawings as a TImageCollection: a TVirtualImageList takes its images from it,
-  Draw and GetBitmap give each drawing in any size, sharp. Every drawing has its own tint, grey scale, opacity and
+  Draw and GetBitmap give each drawing in any size, sharp. Every drawing has its own tint, gray scale, opacity and
   rotation. VCL only: the class is a TCustomImageCollection, which FMX does not have. }
 
 interface
@@ -21,9 +21,9 @@ type
     ColorCaption: TDemoLabel;
     TintComboLabel: TDemoLabel;
     TintCombo: TDemoComboBox;
-    GreyRow: TDemoBox;
-    GreyCheck: TCheckBox;
-    GreyLabel: TDemoLabel;
+    GrayRow: TDemoBox;
+    GrayCheck: TCheckBox;
+    GrayLabel: TDemoLabel;
     OpacityEditLabel: TDemoLabel;
     OpacityEdit: TEdit;
     AngleEditLabel: TDemoLabel;
@@ -45,14 +45,12 @@ type
     procedure ImageListClick(Sender: TObject);
     procedure ImageBoxDrawItem(Control: TWinControl; Index: Integer; Rect: TRect; State: TOwnerDrawState);
     procedure SettingChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
     procedure SizesPaintPaint(Sender: TObject);
     procedure RowsPaintPaint(Sender: TObject);
   private
     FUpdating: Boolean;
     function Selected: TTMSFNCSVGImageCollectionItem;
     procedure ShowItem;
-    function TextColor: TColor;
     procedure RepaintDrawings;
   protected
     procedure ThemeChanged(Sender: TObject); override;
@@ -117,7 +115,6 @@ begin
   ImageBox.Items.Clear;
   for I := Low(Drawings) to High(Drawings) do
     ImageBox.Items.Add(Drawings[I].Name);
-  ImageBox.OnDrawItem := ImageBoxDrawItem;
   ImageBox.ItemIndex := 2;
   ShowItem;
   ShowLastAction('Eight drawings loaded');
@@ -140,7 +137,7 @@ begin
   for I := Low(Tints) to High(Tints) do
     if item.TintColor = Tints[I] then
       TintCombo.ItemIndex := I;
-  GreyCheck.Checked := item.GrayScale;
+  GrayCheck.Checked := item.GrayScale;
   if item.CustomOpacity < 0 then
     OpacityEdit.Text := '1'
   else
@@ -177,31 +174,17 @@ begin
     Exit;
   item := Selected;
   item.TintColor := Tints[TintCombo.ItemIndex];
-  item.GrayScale := GreyCheck.Checked;
+  item.GrayScale := GrayCheck.Checked;
   opacity := StrToFloatDef(OpacityEdit.Text, 1, TFormatSettings.Invariant);
   if opacity >= 1 then
     item.CustomOpacity := -1
   else
     item.CustomOpacity := Max(0, opacity);
   item.RotationAngle := StrToFloatDef(AngleEdit.Text, 0, TFormatSettings.Invariant);
+  { tells the virtual image list, which draws its images again }
+  Images.Change;
   RepaintDrawings;
   ShowLastAction(Format('%s drawn with the settings', [item.Name]));
-end;
-
-{ the text of a check box is a label, which takes the text colour of the theme: a click on it is a click on the box }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-begin
-  GreyCheck.Checked := not GreyCheck.Checked;
-end;
-
-function TForm1.TextColor: TColor;
-var
-  t: TTMSFNCResolvedTheme;
-begin
-  Result := clWindowText;
-  t := ThemeOf(Self);
-  if Assigned(t) then
-    Result := t[ttText];
 end;
 
 procedure TForm1.RepaintDrawings;
@@ -232,7 +215,7 @@ begin
   if Images.Images.Count = 0 then
     Exit;
   SizesPaint.Canvas.Brush.Style := bsClear;
-  SizesPaint.Canvas.Font.Color := TextColor;
+  SizesPaint.Canvas.Font.Color := ThemeColor(ttText, clWindowText);
   base := SizesPaint.Height - MulDiv(24, CurrentPPI, 96);
   for I := Low(Sizes) to High(Sizes) do
   begin
@@ -248,8 +231,8 @@ begin
   pixels := MulDiv(size, CurrentPPI, 96);
   bitmap := Images.GetBitmap(ImageBox.ItemIndex, pixels, pixels);
   try
-    bitmap.AlphaFormat := afDefined;
-    SizesPaint.Canvas.Draw(x + (MulDiv(Slot, CurrentPPI, 96) - pixels) div 2, base - pixels, bitmap);
+    { with an opacity, also a full one, the canvas blends the transparent parts of the bitmap }
+    SizesPaint.Canvas.Draw(x + (MulDiv(Slot, CurrentPPI, 96) - pixels) div 2, base - pixels, bitmap, 255);
   finally
     bitmap.Free;
   end;
@@ -271,7 +254,7 @@ begin
   first := MulDiv(170, CurrentPPI, 96);
   step := (RowsPaint.Width - first) div Images.Images.Count;
   RowsPaint.Canvas.Brush.Style := bsClear;
-  RowsPaint.Canvas.Font.Color := TextColor;
+  RowsPaint.Canvas.Font.Color := ThemeColor(ttText, clWindowText);
 
   keep := TCollection.Create(TTMSFNCSVGImageCollectionItem);
   try
@@ -306,7 +289,7 @@ end;
 procedure TForm1.ThemeChanged(Sender: TObject);
 begin
   inherited;
-  ColorTexts([ImageCaption, ColorCaption, TintComboLabel, GreyLabel, OpacityEditLabel, AngleEditLabel,
+  ColorTexts([ImageCaption, ColorCaption, TintComboLabel, GrayLabel, OpacityEditLabel, AngleEditLabel,
     SizeEditLabel, SizesCaption, RowsCaption]);
   ColorTexts([SizesName], True);
   ColorCards([SizesCard, RowsCard]);

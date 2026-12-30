@@ -50,6 +50,7 @@ inherited Form1: TForm1
       ItemHeight = 20
       Style = lbOwnerDrawFixed
       OnClick = ImageListClick
+      OnDrawItem = ImageBoxDrawItem
       TabOrder = 1
     end
     object ColorCaption: TLabel
@@ -113,7 +114,7 @@ inherited Form1: TForm1
         'Blue')
       OnChange = SettingChange
     end
-    object GreyRow: TPanel
+    object GrayRow: TPanel
       Left = 14
       Top = 286
       Width = 232
@@ -125,7 +126,7 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
-      object GreyCheck: TCheckBox
+      object GrayCheck: TCheckBox
         Left = 0
         Top = 0
         Width = 24
@@ -134,15 +135,15 @@ inherited Form1: TForm1
         OnClick = SettingChange
         TabOrder = 0
       end
-      object GreyLabel: TLabel
-        FocusControl = GreyCheck
+      object GrayLabel: TLabel
+        FocusControl = GrayCheck
         Left = 24
         Top = 0
         Width = 208
         Height = 26
         Align = alClient
         AutoSize = False
-        Caption = 'Grey'
+        Caption = 'Gray'
         Cursor = crHandPoint
         Font.Height = -13
         Font.Name = 'Segoe UI'

@@ -176,6 +176,15 @@ inherited Form1: TForm1
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
+      object OpenButton: TButton
+        Align = Client
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Open the popup'
+        OnClick = OpenClick
+      end
     end
     object HintCaption: TLabel
       Align = Top
@@ -312,6 +321,15 @@ inherited Form1: TForm1
       Size.Width = 232.000000000000000000
       Size.Height = 32.000000000000000000
       Size.PlatformDefault = False
+      object HintButton: TButton
+        Align = Client
+        Size.Width = 232.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Show the hint'
+        OnClick = HintClick
+      end
     end
   end
   inherited DemoContent: TLayout
@@ -339,6 +357,15 @@ inherited Form1: TForm1
         Size.Width = 160.000000000000000000
         Size.Height = 36.000000000000000000
         Size.PlatformDefault = False
+        object DateButton: TButton
+          Align = Client
+          Size.Width = 160.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Pick a date'
+          OnClick = OpenClick
+        end
       end
       object PrintBox: TLayout
         Position.X = 400.000000000000000000
@@ -346,6 +373,15 @@ inherited Form1: TForm1
         Size.Width = 160.000000000000000000
         Size.Height = 36.000000000000000000
         Size.PlatformDefault = False
+        object PrintButton: TButton
+          Align = Client
+          Size.Width = 160.000000000000000000
+          Size.Height = 36.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Print'
+          OnClick = PrintClick
+        end
       end
       object PopupHeading: TLabel
         StyledSettings = [Family]
@@ -411,6 +447,15 @@ inherited Form1: TForm1
           Size.Width = 90.000000000000000000
           Size.Height = 30.000000000000000000
           Size.PlatformDefault = False
+          object TodayButton: TButton
+            Align = Client
+            Size.Width = 90.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Today'
+            OnClick = TodayClick
+          end
         end
         object CloseBox: TLayout
           Position.X = 162.000000000000000000
@@ -418,6 +463,15 @@ inherited Form1: TForm1
           Size.Width = 90.000000000000000000
           Size.Height = 30.000000000000000000
           Size.PlatformDefault = False
+          object CloseButton: TButton
+            Align = Client
+            Size.Width = 90.000000000000000000
+            Size.Height = 30.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Text = 'Close'
+            OnClick = CloseClick
+          end
         end
       end
     end

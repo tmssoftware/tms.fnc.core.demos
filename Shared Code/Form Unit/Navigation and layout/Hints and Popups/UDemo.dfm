@@ -199,6 +199,16 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
+      object OpenButton: TButton
+        Left = 0
+        Top = 0
+        Width = 232
+        Height = 32
+        Align = alClient
+        Caption = 'Open the popup'
+        TabOrder = 0
+        OnClick = OpenClick
+      end
     end
     object HintCaption: TLabel
       Left = 14
@@ -350,6 +360,16 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
+      object HintButton: TButton
+        Left = 0
+        Top = 0
+        Width = 232
+        Height = 32
+        Align = alClient
+        Caption = 'Show the hint'
+        TabOrder = 0
+        OnClick = HintClick
+      end
     end
   end
   inherited DemoContent: TPanel
@@ -374,6 +394,16 @@ inherited Form1: TForm1
         Width = 160
         Height = 36
         ShowCaption = False
+        object DateButton: TButton
+          Left = 0
+          Top = 0
+          Width = 160
+          Height = 36
+          Align = alClient
+          Caption = 'Pick a date'
+          TabOrder = 0
+          OnClick = OpenClick
+        end
       end
       object PrintBox: TPanel
         Left = 400
@@ -381,6 +411,16 @@ inherited Form1: TForm1
         Width = 160
         Height = 36
         ShowCaption = False
+        object PrintButton: TButton
+          Left = 0
+          Top = 0
+          Width = 160
+          Height = 36
+          Align = alClient
+          Caption = 'Print'
+          TabOrder = 0
+          OnClick = PrintClick
+        end
       end
       object PopupHeading: TLabel
         Left = 400
@@ -450,6 +490,16 @@ inherited Form1: TForm1
           Width = 90
           Height = 30
           ShowCaption = False
+          object TodayButton: TButton
+            Left = 0
+            Top = 0
+            Width = 90
+            Height = 30
+            Align = alClient
+            Caption = 'Today'
+            TabOrder = 0
+            OnClick = TodayClick
+          end
         end
         object CloseBox: TPanel
           Left = 162
@@ -457,6 +507,16 @@ inherited Form1: TForm1
           Width = 90
           Height = 30
           ShowCaption = False
+          object CloseButton: TButton
+            Left = 0
+            Top = 0
+            Width = 90
+            Height = 30
+            Align = alClient
+            Caption = 'Close'
+            TabOrder = 0
+            OnClick = CloseClick
+          end
         end
       end
     end

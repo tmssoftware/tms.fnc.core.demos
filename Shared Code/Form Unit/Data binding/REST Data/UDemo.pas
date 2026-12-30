@@ -17,7 +17,7 @@ uses
   {$ENDIF}
 
   {$IFDEF FMX}
-  System.SysUtils, System.Classes, System.Math, System.Rtti, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
+  System.SysUtils, System.Classes, System.Math, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms,
   FMX.StdCtrls, FMX.Edit, FMX.Grid, FMX.Grid.Style, FMX.ScrollBox, FMX.Layouts, FMX.Objects, FMX.ListBox,
   FMX.Controls.Presentation,
   {$ENDIF}
@@ -73,6 +73,7 @@ type
     {$ENDIF}
   private
     procedure SetStatus(const ACode, AText, ADuration: string);
+    procedure ClearRecords;
     procedure ShowRecords;
     procedure ShowRecordNumber;
   protected
@@ -92,6 +93,8 @@ implementation
 {$ENDIF}
 
 const
+  { the columns leave room for the scroll bar and the lines of the grid }
+  ScrollBarRoom = 28;
   { the items of AuthCombo }
   AuthKinds: array[0..2] of TTMSFNCDataRESTAuth = (draNone, draBearer, draAPIKeyHeader);
 
@@ -103,13 +106,17 @@ end;
 procedure TForm1.LoadClick(Sender: TObject);
 begin
   DataSet.Active := False;
+  ClearRecords;
   Link.BaseURL := AddressEdit.Text;
   Link.Resource := ResourceEdit.Text;
   Link.Dialect := TTMSFNCDataRESTDialect(KindCombo.ItemIndex);
   Link.Auth := AuthKinds[AuthCombo.ItemIndex];
   Link.Secret := SecretEdit.Text;
   Link.Paging := TTMSFNCDataRESTPaging(PagingCombo.ItemIndex);
-  Link.PageSize := StrToIntDef(PageSizeEdit.Text, 0);
+  { an XData service gets its pages from a page size alone, so all at once is a size of 0 }
+  Link.PageSize := 0;
+  if Link.Paging <> drpNone then
+    Link.PageSize := StrToIntDef(PageSizeEdit.Text, 0);
   { XData has its own filter parameter; a REST service takes its filter as parameters of its own }
   Link.Filter := '';
   Link.Query := '';
@@ -139,7 +146,7 @@ begin
   ShowRecords;
   SetStatus(IntToStr(Link.LastStatusCode), 'GET ' + Link.RequestURL, Format('%d ms', [Link.LastDuration]));
   pages := 1;
-  if (Link.Paging <> drpNone) and (Link.PageSize > 0) then
+  if Link.PageSize > 0 then
     pages := Max(1, Ceil(ARecordCount / Link.PageSize));
   ShowLastAction(Format('Loaded %s in %s', [Counted(ARecordCount, 'record'), Counted(pages, 'page')]));
 end;
@@ -166,6 +173,19 @@ begin
   StatusDuration.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := ADuration;
 end;
 
+{ the names of the columns stay until the next records are there }
+procedure TForm1.ClearRecords;
+begin
+  {$IFDEF FMX}
+  Grid.RowCount := 0;
+  RecordLabel.Text := '';
+  {$ELSE}
+  Grid.RowCount := 2;
+  Grid.Rows[1].Clear;
+  RecordLabel.Caption := '';
+  {$ENDIF}
+end;
+
 { the records of the dataset in the grid: a column per field }
 procedure TForm1.ShowRecords;
 var
@@ -176,7 +196,7 @@ var
 begin
   if DataSet.FieldCount = 0 then
     Exit;
-  w := Trunc(Grid.Width - 28) div DataSet.FieldCount;
+  w := Trunc(Grid.Width - {$IFDEF VCL}ScaleValue{$ENDIF}(ScrollBarRoom)) div DataSet.FieldCount;
   {$IFDEF FMX}
   Grid.ClearColumns;
   for c := 0 to DataSet.FieldCount - 1 do

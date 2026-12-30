@@ -42,6 +42,7 @@ type
     NameEditLabel: TDemoLabel;
     NameEdit: TEdit;
     AddRow: TDemoBox;
+    AddButton: TDemoButton;
     LoadingCaption: TDemoLabel;
     DefaultRow: TDemoBox;
     DefaultCheck: TCheckBox;
@@ -100,7 +101,6 @@ type
     procedure ReloadClick(Sender: TObject);
     procedure ClearClick(Sender: TObject);
     procedure SettingChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
   private
     FImages: TTMSFNCURLBitmapContainer;
     FItems: TList<TPictureItem>;
@@ -127,9 +127,11 @@ implementation
 
 const
   SlotCount = 6;
+  DefaultWidth = 258;
+  DefaultHeight = 178;
   { the pictures of these demos in their repository, at an address that never changes }
   PictureServer = 'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos/' +
-    '5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business%20Logic/Images%20from%20the%20Web/';
+    'e1940a1af64a42f9b7a9cf6c1052cd1a4bf6b9ec/Shared%20Code/Business%20Logic/Images%20from%20the%20Web/';
   StartPictures: array[0..4] of string = ('Lake', 'Desert', 'Snow', 'Forest', 'Coast');
 
 resourcestring
@@ -137,11 +139,6 @@ resourcestring
   sLoaded = 'Loaded, %d x %d';
   sReceived = '%d KB received';
   sNoPicture = 'No picture found';
-
-function IsChecked(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
 
 function Item(const AName, AURL: string): TPictureItem;
 begin
@@ -155,14 +152,14 @@ procedure DrawDefaultPicture(ABitmap: TTMSFNCBitmap);
 var
   g: TTMSFNCGraphics;
 begin
-  g := TTMSFNCGraphics.CreateBitmapCanvas(258, 178);
+  g := TTMSFNCGraphics.CreateBitmapCanvas(DefaultWidth, DefaultHeight, False, False);
   try
     g.BeginScene;
     g.Fill.Color := gcLightgray;
-    g.DrawRectangle(RectF(0, 0, 258, 178));
+    g.DrawRectangle(RectF(0, 0, DefaultWidth, DefaultHeight));
     g.Font.Color := gcDimgray;
     g.Font.Size := 14;
-    g.DrawText(RectF(0, 0, 258, 178), 'Picture', False, gtaCenter, gtaCenter);
+    g.DrawText(RectF(0, 0, DefaultWidth, DefaultHeight), 'Picture', False, gtaCenter, gtaCenter);
     g.EndScene;
     ABitmap.Assign(g.Bitmap);
   finally
@@ -173,16 +170,10 @@ end;
 procedure TForm1.FormCreate(Sender: TObject);
 var
   I: Integer;
-  add: TDemoButton;
 begin
   FItems := TList<TPictureItem>.Create;
   for I := Low(StartPictures) to High(StartPictures) do
     FItems.Add(Item(StartPictures[I], PictureServer + LowerCase(StartPictures[I]) + '.jpg'));
-  add := TDemoButton.Create(Self);
-  add.Parent := AddRow;
-  add.Align := {$IFDEF FMX}TAlignLayout.Client{$ELSE}alClient{$ENDIF};
-  add.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Add';
-  add.OnClick := AddClick;
   LoadPictures;
   ShowLastAction('Loading ' + Counted(FItems.Count, 'picture'));
 end;
@@ -353,15 +344,6 @@ procedure TForm1.SettingChange(Sender: TObject);
 begin
   if Assigned(FImages) and not (csLoading in ComponentState) then
     ShowSlots;
-end;
-
-{ the text of a check box is a label, which takes the text colour of the theme: a click on it is a click on the box }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
-begin
-  check := (Sender as TLabel).FocusControl as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsChecked(check);
 end;
 
 procedure TForm1.ThemeChanged(Sender: TObject);

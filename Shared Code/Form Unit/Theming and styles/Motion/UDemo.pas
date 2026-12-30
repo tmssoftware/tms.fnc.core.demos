@@ -43,6 +43,7 @@ type
     SpeedEditLabel: TDemoLabel;
     SpeedEdit: TEdit;
     PlayRow: TDemoBox;
+    PlayButton: TDemoButton;
     QuietCaption: TDemoLabel;
     FollowRow: TDemoBox;
     FollowCheck: TCheckBox;
@@ -56,7 +57,6 @@ type
     TrackPaint: TPaintBox;
     procedure FormCreate(Sender: TObject);
     procedure SettingChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
     procedure PlayClick(Sender: TObject);
     {$IFDEF FMX}
     procedure CurvePaintPaint(Sender: TObject; Canvas: TCanvas);
@@ -78,7 +78,6 @@ type
     function PixelScale: Single;
     function Box(ALeft, ATop, ARight, ABottom: Single): TRectF;
     function WayColor(AWay: Integer): TTMSFNCGraphicsColor;
-    function ThemeColor(AToken: TTMSFNCThemeToken; ADefault: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
   protected
     procedure ThemeChanged(Sender: TObject); override;
   end;
@@ -114,14 +113,7 @@ resourcestring
   sArrived = 'Arrived';
 
 procedure TForm1.FormCreate(Sender: TObject);
-var
-  play: TDemoButton;
 begin
-  play := TDemoButton.Create(Self);
-  play.Parent := PlayRow;
-  play.Align := {$IFDEF FMX}TAlignLayout.Client{$ELSE}alClient{$ENDIF};
-  play.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Play';
-  play.OnClick := PlayClick;
   SettingChange(nil);
 end;
 
@@ -130,14 +122,15 @@ var
   kind: TTMSFNCMotionKind;
   speed: Double;
 begin
-  if {$IFDEF FMX}OffCheck.IsChecked{$ELSE}OffCheck.Checked{$ENDIF} then
+  if IsChecked(OffCheck) then
     Exit(TTMSFNCMotion.Instant);
   kind := mokSpatial;
   if ChangeCombo.ItemIndex <> ChangePlace then
     kind := mokEffect;
   speed := StrToFloatDef(SpeedEdit.Text, 1{$IFNDEF WEBLIB}, TFormatSettings.Invariant{$ENDIF});
+  { Timing multiplies the duration: twice the speed is half the time }
   Result := TTMSFNCMotion.Timing(Ways[AWay], Roles[RoleCombo.ItemIndex], kind, TTMSFNCMotion.Instant,
-    Max(0.1, speed));
+    1 / Max(0.1, speed));
 end;
 
 { the boxes where they are a moment after the start }
@@ -158,7 +151,7 @@ procedure TForm1.SettingChange(Sender: TObject);
 begin
   if csLoading in ComponentState then
     Exit;
-  TTMSFNCMotion.RespectReducedMotion := {$IFDEF FMX}FollowCheck.IsChecked{$ELSE}FollowCheck.Checked{$ENDIF};
+  TTMSFNCMotion.RespectReducedMotion := IsChecked(FollowCheck);
   ShowStart;
   CurvePaint.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
   TrackPaint.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
@@ -195,25 +188,6 @@ begin
   if FRunning = 0 then
     FTitle := sArrived;
   TrackPaint.{$IFDEF FMX}Repaint{$ELSE}Invalidate{$ENDIF};
-end;
-
-{ the text of a check box is a label, which takes the text colour of the theme: a click on it is a click on the box }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
-begin
-  check := (Sender as TLabel).FocusControl as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
-function TForm1.ThemeColor(AToken: TTMSFNCThemeToken; ADefault: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
-var
-  t: TTMSFNCResolvedTheme;
-begin
-  Result := ADefault;
-  t := ThemeOf(Self);
-  if Assigned(t) then
-    Result := t[AToken];
 end;
 
 function TForm1.WayColor(AWay: Integer): TTMSFNCGraphicsColor;

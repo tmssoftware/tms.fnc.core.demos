@@ -42,6 +42,7 @@ type
     StayCheck: TCheckBox;
     StayLabel: TDemoLabel;
     OpenRow: TDemoBox;
+    OpenButton: TDemoButton;
     HintCaption: TDemoLabel;
     TextEditLabel: TDemoLabel;
     TextEdit: TEdit;
@@ -52,16 +53,21 @@ type
     ShadowCheck: TCheckBox;
     ShadowLabel: TDemoLabel;
     HintRow: TDemoBox;
+    HintButton: TDemoButton;
     SubjectCard: TDemoCard;
     DateBox: TDemoBox;
+    DateButton: TDemoButton;
     PrintBox: TDemoBox;
+    PrintButton: TDemoButton;
     PopupHeading: TDemoLabel;
     PopupNote: TDemoLabel;
     HintHeading: TDemoLabel;
     HintNote: TDemoLabel;
     CalendarPanel: TDemoBox;
     TodayBox: TDemoBox;
+    TodayButton: TDemoButton;
     CloseBox: TDemoBox;
+    CloseButton: TDemoButton;
     Popup: TTMSFNCPopup;
     procedure FormCreate(Sender: TObject);
     procedure OpenClick(Sender: TObject);
@@ -70,19 +76,14 @@ type
     procedure PopupOpened(Sender: TObject);
     procedure PopupClosed(Sender: TObject);
     procedure SettingChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
+    procedure PrintClick(Sender: TObject);
     procedure HintClick(Sender: TObject);
   private
     FCalendar: {$IFDEF FMX}TCalendar{$ENDIF}{$IFDEF VCL}TMonthCalendar{$ENDIF}{$IFDEF WEBLIB}TCalendar{$ENDIF};
-    FDateButton: TDemoButton;
-    FOpenButton: TDemoButton;
     {$IFNDEF WEBLIB}
     FHint: TTMSFNCHint;
     FPictures: TTMSFNCBitmapContainer;
-    FPrintButton: TDemoButton;
-    FHintButton: TDemoButton;
     procedure CreateHintPicture;
-    procedure PrintClick(Sender: TObject);
     procedure ShowHint;
     procedure HideHint;
     {$ENDIF}
@@ -106,28 +107,8 @@ const
   { the items of PlaceCombo }
   Places: array[0..3] of TTMSFNCPopupPlacement = (ppBottom, ppTop, ppLeft, ppRight);
 
-function IsChecked(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
-end;
-
-{ a button of the demo in a box of the form, filling it }
-function AddButton(AOwner: TComponent; AParent: TDemoBox; const AText: string; AClick: TNotifyEvent): TDemoButton;
-begin
-  Result := TDemoButton.Create(AOwner);
-  Result.Parent := AParent;
-  Result.Align := {$IFDEF FMX}TAlignLayout.Client{$ELSE}alClient{$ENDIF};
-  Result.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := AText;
-  Result.OnClick := AClick;
-end;
-
 procedure TForm1.FormCreate(Sender: TObject);
 begin
-  FDateButton := AddButton(Self, DateBox, 'Pick a date', {$IFDEF WEBLIB}@{$ENDIF}OpenClick);
-  FOpenButton := AddButton(Self, OpenRow, 'Open the popup', {$IFDEF WEBLIB}@{$ENDIF}OpenClick);
-  AddButton(Self, TodayBox, 'Today', {$IFDEF WEBLIB}@{$ENDIF}TodayClick);
-  AddButton(Self, CloseBox, 'Close', {$IFDEF WEBLIB}@{$ENDIF}CloseClick);
-
   { the calendar is made here: every framework has its own class }
   {$IFDEF FMX}
   FCalendar := TCalendar.Create(Self);
@@ -152,12 +133,10 @@ begin
   FCalendar.Height := 212;
   {$ENDIF}
   CalendarPanel.Visible := False;
-  Popup.PlacementControl := FDateButton;
+  Popup.PlacementControl := DateButton;
   Popup.ContentControl := CalendarPanel;
 
   {$IFNDEF WEBLIB}
-  FPrintButton := AddButton(Self, PrintBox, 'Print', {$IFDEF WEBLIB}@{$ENDIF}PrintClick);
-  FHintButton := AddButton(Self, HintRow, 'Show the hint', {$IFDEF WEBLIB}@{$ENDIF}HintClick);
   FHint := TTMSFNCHint.Create(Self);
   FPictures := TTMSFNCBitmapContainer.Create(Self);
   CreateHintPicture;
@@ -182,12 +161,9 @@ end;
 
 procedure TForm1.SettingChange(Sender: TObject);
 begin
-  if (csLoading in ComponentState) or not Assigned(FDateButton) then
+  if (csLoading in ComponentState) or not Assigned(FCalendar) then
     Exit;
   Popup.Placement := Places[PlaceCombo.ItemIndex];
-  { the VCL popup takes its size in pixels of the screen, the other frameworks in design units }
-  Popup.DropDownWidth := {$IFDEF VCL}ScaleValue{$ENDIF}(StrToIntDef(WidthEdit.Text, 270));
-  Popup.DropDownHeight := {$IFDEF VCL}ScaleValue{$ENDIF}(StrToIntDef(HeightEdit.Text, 268));
   Popup.StaysOpen := IsChecked(StayCheck);
   {$IFNDEF WEBLIB}
   FHint.Shadow := IsChecked(ShadowCheck);
@@ -197,6 +173,9 @@ end;
 
 procedure TForm1.OpenClick(Sender: TObject);
 begin
+  { the VCL popup takes its size in pixels of the screen the form is on now, the other frameworks in design units }
+  Popup.DropDownWidth := {$IFDEF VCL}ScaleValue{$ENDIF}(StrToIntDef(WidthEdit.Text, 270));
+  Popup.DropDownHeight := {$IFDEF VCL}ScaleValue{$ENDIF}(StrToIntDef(HeightEdit.Text, 268));
   Popup.Popup;
 end;
 
@@ -221,13 +200,11 @@ begin
   Popup.IsOpen := False;
 end;
 
-{ the text of a check box is a label, which takes the text colour of the theme: a click on it is a click on the box }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
+procedure TForm1.PrintClick(Sender: TObject);
 begin
-  check := (Sender as TLabel).FocusControl as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsChecked(check);
+  {$IFNDEF WEBLIB}
+  ShowHint;
+  {$ENDIF}
 end;
 
 procedure TForm1.HintClick(Sender: TObject);
@@ -264,17 +241,13 @@ begin
   end;
 end;
 
-procedure TForm1.PrintClick(Sender: TObject);
-begin
-  ShowHint;
-end;
-
 { under the Print button: the hint takes a place on the screen }
 procedure TForm1.ShowHint;
 var
   s: string;
   {$IFDEF FMX}
   at: TPointF;
+  scale: Single;
   {$ELSE}
   at: TPoint;
   {$ENDIF}
@@ -284,13 +257,15 @@ begin
   if IsChecked(PictureCheck) then
     s := '<img src="print"/> ' + s;
   {$IFDEF FMX}
-  at := FPrintButton.LocalToScreen(PointF(0, FPrintButton.Height + 6));
-  FHint.ShowHintAt(s, Round(at.X), Round(at.Y));
+  at := PrintButton.LocalToScreen(PointF(0, PrintButton.Height + 6));
+  { the hint takes its place in pixels of the screen, FMX counts in design units }
+  scale := TTMSFNCUtils.GetDPIScale(Self);
+  FHint.ShowHintAt(s, Round(at.X * scale), Round(at.Y * scale));
   {$ELSE}
-  at := FPrintButton.ClientToScreen(Point(0, FPrintButton.Height + 6));
+  at := PrintButton.ClientToScreen(Point(0, PrintButton.Height + 6));
   FHint.ShowHintAt(s, at.X, at.Y);
   {$ENDIF}
-  FHintButton.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Hide the hint';
+  HintButton.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Hide the hint';
   ShowLastAction('Hint shown');
 end;
 
@@ -299,7 +274,7 @@ begin
   if not Assigned(FHint) or not FHint.IsShowing then
     Exit;
   FHint.HideHint;
-  FHintButton.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Show the hint';
+  HintButton.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Show the hint';
   ShowLastAction('Hint hidden');
 end;
 {$ENDIF}

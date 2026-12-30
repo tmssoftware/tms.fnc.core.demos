@@ -205,6 +205,16 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
+      object PlayButton: TButton
+        Left = 0
+        Top = 0
+        Width = 232
+        Height = 32
+        Align = alClient
+        Caption = 'Play'
+        TabOrder = 0
+        OnClick = PlayClick
+      end
     end
     object QuietCaption: TLabel
       Left = 14

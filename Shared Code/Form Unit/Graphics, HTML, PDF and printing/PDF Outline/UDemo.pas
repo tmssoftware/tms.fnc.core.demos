@@ -52,7 +52,6 @@ type
     procedure BrowserInitialized(Sender: TObject);
     procedure BookmarkListClick(Sender: TObject);
     procedure SettingChange(Sender: TObject);
-    procedure CheckLabelClick(Sender: TObject);
     procedure CreateClick(Sender: TObject);
     procedure ReaderClick(Sender: TObject);
   private
@@ -99,7 +98,6 @@ type
   end;
 
 const
-  PageCount = 6;
   PageMargin = 56;
   Sections: array[0..6] of TSection = (
     (Title: '1 Safety'; Page: 0; Top: PageMargin; Chapter: -1;
@@ -122,14 +120,14 @@ const
     (Title: '3.2 Accident'; Page: 5; Top: PageMargin; Chapter: 4;
       Body: 'Fill it in on the same day, also when nobody was hurt.'));
 
+function PageCount: Integer;
+begin
+  Result := Sections[High(Sections)].Page + 1;
+end;
+
 function HandbookFile: string;
 begin
   Result := TTMSFNCUtils.AddBackslash(TTMSFNCUtils.GetTempPath) + 'Handbook.pdf';
-end;
-
-function IsChecked(ACheck: TCheckBox): Boolean;
-begin
-  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
 end;
 
 { a section on the page: its title, under the title of its chapter when that is on another page, and its text }
@@ -157,7 +155,7 @@ begin
     Result := '    ' + Result;
 end;
 
-{ the buttons of Core: the main one has the accent colour of the theme, which a standard button does not have }
+{ the buttons of Core: the main one has the accent color of the theme, which a standard button does not have }
 function AddButton(AParent: TDemoBox; const AText: string; AClick: TNotifyEvent): TTMSFNCEditorButton;
 begin
   Result := TTMSFNCEditorButton.Create(AParent);
@@ -217,7 +215,16 @@ begin
     end;
     if IsChecked(OutlineCheck) then
       pdf.PageMode := ppmUseOutlines;
-    pdf.EndDocument;
+    try
+      pdf.EndDocument;
+    except
+      { a PDF reader can keep the file for itself }
+      on EFCreateError do
+      begin
+        ShowLastAction('Close Handbook.pdf in the PDF reader first');
+        Exit;
+      end;
+    end;
   finally
     pdf.Free;
   end;
@@ -272,15 +279,6 @@ procedure TForm1.SettingChange(Sender: TObject);
 begin
   if not (csLoading in ComponentState) then
     CreateHandbook;
-end;
-
-{ the text of a check box is a label, which takes the text colour of the theme: a click on it is a click on the box }
-procedure TForm1.CheckLabelClick(Sender: TObject);
-var
-  check: TCheckBox;
-begin
-  check := (Sender as TLabel).FocusControl as TCheckBox;
-  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsChecked(check);
 end;
 
 procedure TForm1.CreateClick(Sender: TObject);

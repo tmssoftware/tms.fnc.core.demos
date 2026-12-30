@@ -8,7 +8,7 @@
   three lines of code that matter, as they stand in a unit (lines apart with #13#10, at most 100 characters each): they
   show in the card "The code" (CodeCard) under the subject; without them there is no card. Code calls ShowLastAction for
   the line at the bottom of the settings. The frame gives the rest: the theme family and the
-  Light / Dark / Auto mode, "About this demo" with the README of the demo and its family, and the text colours of
+  Light / Dark / Auto mode, "About this demo" with the README of the demo and its family, and the text colors of
   the theme. Core has no FNC label, button or combo box: the frame is made of native controls, the same parts and
   sizes as the UI Pack frame. VCL and WEB share the form file (the WEB classes TPanel, TLabel, TButton and TComboBox
   have the VCL names): it holds only properties both publish, and DoShow sets the rest (bevels, borders). On WEB
@@ -85,6 +85,7 @@ type
     procedure AboutCloseButtonClick(Sender: TObject);
     procedure AboutReadmeButtonClick(Sender: TObject);
     procedure DemoCrumbClick(Sender: TObject);
+    procedure CheckLabelClick(Sender: TObject);
     procedure ThemeFamilyComboChange(Sender: TObject);
     procedure ThemeModeComboChange(Sender: TObject);
   private
@@ -109,13 +110,15 @@ type
     {$ENDIF}
   protected
     procedure DoShow; override;
-    { the theme in effect changed: the frame colours its own texts and cards; a demo that has texts or cards of its
-      own overrides it and colours them with ColorTexts and ColorCards after inherited }
+    { the theme in effect changed: the frame colors its own texts and cards; a demo that has texts or cards of its
+      own overrides it and colors them with ColorTexts and ColorCards after inherited }
     procedure ThemeChanged(Sender: TObject); virtual;
-    { the text colour of the theme in effect, or its secondary text colour }
+    { the text color of the theme in effect, or its secondary text color }
     procedure ColorTexts(const ALabels: array of TDemoLabel; ASecondary: Boolean = False);
-    { the surface and border colours of the theme in effect }
+    { the surface and border colors of the theme in effect }
     procedure ColorCards(const ACards: array of TDemoCard);
+    { a color of the theme in effect for what a demo paints itself, ADefault without a theme }
+    function ThemeColor(AToken: TTMSFNCThemeToken; ADefault: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
   public
     destructor Destroy; override;
     { the line at the bottom of the settings: what the user did last }
@@ -131,6 +134,9 @@ function ThemeOf(AControl: TComponent): TTMSFNCResolvedTheme;
   pixels and scale with the form; a VCL or WEB font size is in points (a third larger) and a VCL font does not follow
   a form on another DPI, so there the height is set in pixels of the form that owns AControl }
 procedure DemoPixelFont(AFont: TTMSFNCGraphicsFont; ASize: Single; AControl: TControl);
+
+{ the state of a check box, which FMX names IsChecked }
+function IsChecked(ACheck: TCheckBox): Boolean;
 
 { a number with its noun, '1 page' or '3 pages', for a noun whose plural ends on s }
 function Counted(ACount: Integer; const ANoun: string): string;
@@ -219,7 +225,7 @@ begin
   {$IFDEF FMX}
   ALabel.TextSettings.FontColor := AColor;
   {$ELSE}
-  { a VCL project with a style keeps the colour of the theme }
+  { a VCL project with a style keeps the color of the theme }
   {$IFDEF VCL}
   ALabel.StyleElements := ALabel.StyleElements - [seFont];
   {$ENDIF}
@@ -268,6 +274,11 @@ begin
     Result := TTMSFNCTheme.Resolve(n)
   else
     Result := nil;
+end;
+
+function IsChecked(ACheck: TCheckBox): Boolean;
+begin
+  Result := ACheck.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF};
 end;
 
 function Counted(ACount: Integer; const ANoun: string): string;
@@ -326,7 +337,7 @@ end;
 
 {$IFNDEF FMX}
 { the look of the panels that only one of VCL and WEB publishes, so the form file they share leaves it out: no
-  bevel or border, and the colour of the parent until ThemeChanged gives the cards theirs }
+  bevel or border, and the color of the parent until ThemeChanged gives the cards theirs }
 procedure TDemoFrameForm.SetPanelLook;
 var
   I: Integer;
@@ -347,8 +358,10 @@ begin
       {$ENDIF}
     end;
   {$IFDEF WEBLIB}
-  { a page opens no file: the README is in the About pane }
+  { a page opens no file: the README is in the About pane, and the crumb is a text }
   AboutReadmeButton.Visible := False;
+  DemoCrumb.Cursor := crDefault;
+  DemoCrumb.Hint := '';
   { the anchors of a page move the pane by the whole size of the page: ShowAbout places it }
   AboutPane.Anchors := [];
   {$ENDIF}
@@ -356,7 +369,7 @@ end;
 {$ENDIF}
 
 {$IFDEF WEBLIB}
-{ a page paints a combo box and a button in the colour of the browser: the text colour of the theme keeps their text
+{ a page paints a combo box and a button in the color of the browser: the text color of the theme keeps their text
   readable on a dark surface }
 procedure TDemoFrameForm.ColorNativeControls(AColor: TTMSFNCGraphicsColor);
 var
@@ -400,7 +413,7 @@ begin
   CodeCard.Visible := True;
 end;
 
-{ the theme in effect: the text colours of the native labels, the cards and the theme choice }
+{ the theme in effect: the text colors of the native labels, the cards and the theme choice }
 procedure TDemoFrameForm.ThemeChanged(Sender: TObject);
 var
   t: TTMSFNCResolvedTheme;
@@ -464,6 +477,16 @@ begin
     SetTextColor(ALabels[I], c);
 end;
 
+function TDemoFrameForm.ThemeColor(AToken: TTMSFNCThemeToken; ADefault: TTMSFNCGraphicsColor): TTMSFNCGraphicsColor;
+var
+  t: TTMSFNCResolvedTheme;
+begin
+  Result := ADefault;
+  t := ThemeOf(Self);
+  if Assigned(t) then
+    Result := t[AToken];
+end;
+
 procedure TDemoFrameForm.ColorCards(const ACards: array of TDemoCard);
 var
   t: TTMSFNCResolvedTheme;
@@ -500,7 +523,7 @@ begin
   ThemeManager.Theme := TTMSFNCTheme.ThemeForMode(ThemeFamilies[ThemeFamilyCombo.ItemIndex] + ' Light', CurrentIsDark);
 end;
 
-{ the behaviour of the Light / Dark / Auto selector of the UI Pack: Light and Dark are a fixed choice }
+{ the behavior of the Light / Dark / Auto selector of the UI Pack: Light and Dark are a fixed choice }
 procedure TDemoFrameForm.ThemeModeComboChange(Sender: TObject);
 begin
   if FSyncing or (ThemeModeCombo.ItemIndex < 0) then
@@ -544,6 +567,16 @@ begin
   {$IFNDEF WEBLIB}
   OpenReadmeIn(RepositoryMarker);
   {$ENDIF}
+end;
+
+{ the text of a check box in a demo is a label, which takes the text color of the theme: a click on it is a click on
+  the box, the FocusControl of the label }
+procedure TDemoFrameForm.CheckLabelClick(Sender: TObject);
+var
+  check: TCheckBox;
+begin
+  check := (Sender as TLabel).FocusControl as TCheckBox;
+  check.{$IFDEF FMX}IsChecked{$ELSE}Checked{$ENDIF} := not IsChecked(check);
 end;
 
 procedure TDemoFrameForm.AboutReadmeButtonClick(Sender: TObject);

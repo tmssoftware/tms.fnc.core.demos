@@ -70,7 +70,7 @@ inherited Form1: TForm1
       Margins.Bottom = 0
       Text =
         'https://raw.githubusercontent.com/tmssoftware/tms.fnc.core.demos' +
-        '/5d0a7afcf35455834b0adfa4282ef86b22611696/Shared%20Code/Business' +
+        '/e1940a1af64a42f9b7a9cf6c1052cd1a4bf6b9ec/Shared%20Code/Business' +
         '%20Logic/Images%20from%20the%20Web/mountain.jpg'
       TabOrder = 2
     end
@@ -120,6 +120,16 @@ inherited Form1: TForm1
       Margins.Right = 14
       Margins.Bottom = 0
       ShowCaption = False
+      object AddButton: TButton
+        Left = 0
+        Top = 0
+        Width = 232
+        Height = 32
+        Align = alClient
+        Caption = 'Add'
+        TabOrder = 0
+        OnClick = AddClick
+      end
     end
     object LoadingCaption: TLabel
       Left = 14

@@ -1,0 +1,337 @@
+inherited Form1: TForm1
+  Caption = 'TMS FNC Core - Motion'
+  OnCreate = FormCreate
+  inherited DemoHeader: TLayout
+    inherited DemoTexts: TLayout
+      inherited DemoCrumb: TLabel
+        Text = 'Core / Theming and styles'
+      end
+      inherited DemoTitle: TLabel
+        Text = 'Motion'
+      end
+      inherited DemoDescription: TLabel
+        Text = 'The animations of the theme engine, for your own controls: from A to B in four ways.'
+      end
+    end
+  end
+  inherited SettingsPanel: TRectangle
+    object MovementCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 10.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Movement'
+    end
+    object WayComboLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 34.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Way'
+    end
+    object WayCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'All together'
+        'Eased'
+        'Standard spring'
+        'Expressive spring'
+        'Snappy spring')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 52.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      OnChange = SettingChange
+    end
+    object RoleComboLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 84.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'What moves'
+    end
+    object RoleCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Enter'
+        'Exit'
+        'Expand'
+        'Reorder')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      OnChange = SettingChange
+    end
+    object ChangeComboLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 134.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Changes'
+    end
+    object ChangeCombo: TComboBox
+      Align = Top
+      Items.Strings = (
+        'Place'
+        'Color')
+      ItemIndex = 0
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 152.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      OnChange = SettingChange
+    end
+    object SpeedEditLabel: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 184.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'Speed'
+    end
+    object SpeedEdit: TEdit
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 202.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '1.0'
+      OnChangeTracking = SettingChange
+      TabOrder = 8
+    end
+    object PlayRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 232.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+    end
+    object QuietCaption: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 272.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TextSettings.VertAlign = Center
+      TextSettings.WordWrap = False
+      TextSettings.Trimming = Character
+      Text = 'People who want no movement'
+    end
+    object FollowRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 298.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object FollowCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        IsChecked = True
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object FollowLabel: TLabel
+        FocusControl = FollowCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Follow the system setting'
+        OnClick = CheckLabelClick
+      end
+    end
+    object OffRow: TLayout
+      Align = Top
+      Margins.Left = 14.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 14.000000000000000000
+      Position.Y = 324.000000000000000000
+      Size.Width = 232.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      object OffCheck: TCheckBox
+        Align = Left
+        Position.X = 0.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 24.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        OnChange = SettingChange
+        TabOrder = 0
+      end
+      object OffLabel: TLabel
+        FocusControl = OffCheck
+        Align = Client
+        StyledSettings = [Family]
+        Cursor = crHandPoint
+        HitTest = True
+        Position.X = 24.000000000000000000
+        Position.Y = 0.000000000000000000
+        Size.Width = 208.000000000000000000
+        Size.Height = 26.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 13.000000000000000000
+        TextSettings.VertAlign = Center
+        TextSettings.WordWrap = False
+        TextSettings.Trimming = Character
+        Text = 'Turn all movement off'
+        OnClick = CheckLabelClick
+      end
+    end
+  end
+  inherited DemoContent: TLayout
+    inherited CodeCard: TRectangle
+      inherited CodeBox: TRectangle
+        inherited CodeText: TLabel
+          Text = 'Spec := TTMSFNCMotion.Timing(mosSpringExpressive, morEnter, mokSpatial, TTMSFNCMotion.Instant);'#13#10'TTMSFNCMotion.Animate(Self, 1, Spec, 0, 100, StepBox, BoxDone);'
+        end
+      end
+    end
+    object CurveCard: TRectangle
+      Align = Client
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 322.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object CurvePaint: TPaintBox
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Margins.Bottom = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 802.000000000000000000
+        Size.Height = 320.000000000000000000
+        Size.PlatformDefault = False
+        OnPaint = CurvePaintPaint
+      end
+    end
+    object TrackCard: TRectangle
+      Align = Bottom
+      Fill.Color = claWhite
+      Stroke.Color = xFFE0E0E0
+      Margins.Top = 12.000000000000000000
+      Position.X = 0.000000000000000000
+      Position.Y = 334.000000000000000000
+      Size.Width = 804.000000000000000000
+      Size.Height = 142.000000000000000000
+      Size.PlatformDefault = False
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+      object TrackPaint: TPaintBox
+        Align = Client
+        Margins.Left = 1.000000000000000000
+        Margins.Top = 1.000000000000000000
+        Margins.Right = 1.000000000000000000
+        Margins.Bottom = 1.000000000000000000
+        Position.X = 1.000000000000000000
+        Position.Y = 1.000000000000000000
+        Size.Width = 802.000000000000000000
+        Size.Height = 140.000000000000000000
+        Size.PlatformDefault = False
+        OnPaint = TrackPaintPaint
+      end
+    end
+  end
+end

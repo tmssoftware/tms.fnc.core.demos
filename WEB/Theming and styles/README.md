@@ -6,6 +6,7 @@ Start with [Theme Your Own Control](Theme%20Your%20Own%20Control/README.md).
 
 ## Demos
 
+- [Motion](Motion/README.md) - The animations of the theme engine.
 - [Theme Your Own Control](Theme%20Your%20Own%20Control/README.md) - Your own control that follows every theme.
 
 ## See also

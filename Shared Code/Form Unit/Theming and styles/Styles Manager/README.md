@@ -11,6 +11,7 @@ TTMSFNCStylesManager next to the theme engine: Style naming a theme, a legacy st
 ## Same family: Theming and styles
 
 - Brand Studio (UI Pack demos)
+- [Motion](../../../../FMX/Theming%20and%20styles/Motion/README.md)
 - Styles (UI Pack demos)
 - Surface Materials (UI Pack demos)
 - Theme Pickers (UI Pack demos)

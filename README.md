@@ -8,6 +8,7 @@ Every demo has a README with what it shows, the controls it uses and the other d
 Themes, brands, materials, styles and your own control under a theme.
 
 - [Brand Studio](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Brand%20Studio/README.md) (UI Pack demos)
+- [Motion](FMX/Theming%20and%20styles/Motion/README.md) - FMX, VCL, WEB
 - [Styles](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Styles/README.md) (UI Pack demos)
 - [Styles Manager](FMX/Theming%20and%20styles/Styles%20Manager/README.md) - FMX, VCL
 - [Surface Materials](https://github.com/tmssoftware/tms.fnc.uipack.demos/blob/main/FMX/Theming%20and%20styles/Surface%20Materials/README.md) (UI Pack demos)

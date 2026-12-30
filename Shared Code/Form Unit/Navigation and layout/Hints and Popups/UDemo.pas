@@ -11,14 +11,14 @@ interface
 uses
   {$IFDEF VCL}
   System.SysUtils, System.Classes, System.Types, Vcl.Controls, Vcl.Forms, Vcl.Graphics, Vcl.StdCtrls,
-  Vcl.ExtCtrls, Vcl.ComCtrls, VCL.TMSFNCThemeStyles, VCL.TMSFNCTypes, VCL.TMSFNCUtils, VCL.TMSFNCGraphics,
+  Vcl.ExtCtrls, Vcl.ComCtrls, VCL.TMSFNCThemeStyles, VCL.TMSFNCTypes, VCL.TMSFNCGraphics,
   VCL.TMSFNCGraphicsTypes, VCL.TMSFNCBitmapContainer, VCL.TMSFNCHint, VCL.TMSFNCPopup,
   {$ENDIF}
 
   {$IFDEF FMX}
   System.SysUtils, System.Classes, System.Types, System.UITypes, FMX.Types, FMX.Controls, FMX.Forms, FMX.StdCtrls,
-  FMX.Edit, FMX.Calendar, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation,
-  FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCBitmapContainer,
+  FMX.Edit, FMX.Calendar, FMX.Objects, FMX.Layouts, FMX.ListBox, FMX.Controls.Presentation, FMX.Platform.Win,
+  FMX.TMSFNCTypes, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes, FMX.TMSFNCBitmapContainer,
   FMX.TMSFNCHint, FMX.TMSFNCPopup,
   {$ENDIF}
 
@@ -245,26 +245,19 @@ end;
 procedure TForm1.ShowHint;
 var
   s: string;
-  {$IFDEF FMX}
-  at: TPointF;
-  scale: Single;
-  {$ELSE}
   at: TPoint;
-  {$ENDIF}
 begin
   HideHint;
   s := '<b>' + TextEdit.Text + '</b><br>Two sides, on the office printer';
   if IsChecked(PictureCheck) then
     s := '<img src="print"/> ' + s;
   {$IFDEF FMX}
-  at := PrintButton.LocalToScreen(PointF(0, PrintButton.Height + 6));
   { the hint takes its place in pixels of the screen, FMX counts in design units }
-  scale := TTMSFNCUtils.GetDPIScale(Self);
-  FHint.ShowHintAt(s, Round(at.X * scale), Round(at.Y * scale));
+  at := DpToPx(PrintButton.LocalToScreen(PointF(0, PrintButton.Height + 6)));
   {$ELSE}
   at := PrintButton.ClientToScreen(Point(0, PrintButton.Height + 6));
-  FHint.ShowHintAt(s, at.X, at.Y);
   {$ENDIF}
+  FHint.ShowHintAt(s, at.X, at.Y);
   HintButton.{$IFDEF FMX}Text{$ELSE}Caption{$ENDIF} := 'Hide the hint';
   ShowLastAction('Hint shown');
 end;
